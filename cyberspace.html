@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Introduction to Cyber Space | Cyber Security for Economics</title>
-<meta name="description" content="An interactive lesson on cyber space for BSc Economics students: meaning, history, features, layers, a UPI payment journey and the economics of networks.">
-<link rel="stylesheet" href="css/style.css?v=3">
+<meta name="description" content="An interactive lesson on cyber space for BSc Economics students: meaning, history, features, layers, a UPI payment journey, the economics of networks and detailed notes.">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
       <a href="#upi">UPI journey</a>
       <a href="#economy">Economy</a>
       <a href="#balance">Pros &amp; risks</a>
+      <a href="#notes">Notes</a>
       <a href="#quiz-sec">Quiz</a>
     </nav>
   </div>
@@ -33,14 +34,18 @@
     <div>
       <span class="eyebrow">Unit 1 · Topic 1</span>
       <h1>Introduction to Cyber Space</h1>
-      <p class="lead">Every UPI payment, Instagram post and Aadhaar check happens in a place you cannot touch. This lesson explains what that place is, how it is built, and why it now matters as much to an economy as roads and electricity.</p>
+      <ul class="pts">
+        <li>Every <strong>UPI payment</strong>, Instagram post and Aadhaar check happens in a <strong>place you cannot touch</strong>.</li>
+        <li>This lesson explains <strong>what that place is</strong>, <strong>how it is built</strong> and <strong>how it works</strong>.</li>
+        <li>It also shows why cyber space now matters to an economy as much as <strong>roads and electricity</strong>.</li>
+      </ul>
       <div class="chips">
-        <span class="chip">About 30 minutes</span>
+        <span class="chip">About 40 minutes</span>
         <span class="chip">7 interactive activities</span>
+        <span class="chip">Detailed notes</span>
         <span class="chip">Quiz at the end</span>
       </div>
     </div>
-    <!-- Animated network illustration -->
     <svg class="hero-art" viewBox="0 0 500 420" role="img" aria-label="Animated illustration of a global network with data packets moving between nodes">
       <defs>
         <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
@@ -55,7 +60,6 @@
         <ellipse cx="250" cy="210" rx="60" ry="150" fill="none" stroke="rgba(127,195,255,.2)"/>
         <ellipse cx="250" cy="210" rx="150" ry="110" fill="none" stroke="rgba(127,195,255,.15)" transform="rotate(35 250 210)"/>
       </g>
-      <!-- network links -->
       <g>
         <path id="p1" class="net-line" d="M110 150 Q 250 60 390 140" fill="none"/>
         <path id="p2" class="net-line" d="M390 140 Q 420 250 330 330" fill="none"/>
@@ -65,14 +69,12 @@
         <path id="p6" class="net-line" d="M140 290 Q 260 200 390 140" fill="none"/>
         <path class="net-line" d="M250 210 L110 150 M250 210 L390 140 M250 210 L330 330 M250 210 L140 290" fill="none"/>
       </g>
-      <!-- packets -->
       <circle r="5" fill="#f0a020"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
       <circle r="5" fill="#7fe0d8"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
       <circle r="5" fill="#f0a020"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
       <circle r="5" fill="#7fe0d8"><animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
       <circle r="4" fill="#ffffff"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
       <circle r="4" fill="#ffffff"><animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath href="#p6"/></animateMotion></circle>
-      <!-- nodes with icons -->
       <g class="floaty">
         <circle cx="250" cy="210" r="30" class="net-node big"/>
         <text x="250" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#3b2500">Cloud</text>
@@ -96,22 +98,36 @@
     <div class="section-head reveal">
       <span class="num">1 · MEANING</span>
       <h2>What is cyber space?</h2>
-      <p>Cyber space is the global, virtual environment created by interconnected computers, networks, software and data, in which people communicate, transact and store information.</p>
+      <ul class="pts">
+        <li><strong>Cyber space</strong> is the <strong>global, virtual environment</strong> created by <strong>interconnected computers, networks, software and data</strong>.</li>
+        <li>In it, people <strong>communicate</strong>, <strong>transact</strong> (buy, sell, pay) and <strong>store information</strong>.</li>
+      </ul>
     </div>
 
     <div class="grid g2 reveal">
       <div>
-        <p>When you send money on UPI, nothing physical moves. No cash leaves your pocket, and no clerk carries a cheque. Instead, a few kilobytes of data travel from your phone through mobile towers, optical fibre and bank servers, and the balances in two databases change. The "place" where all of this happens is <strong>cyber space</strong>.</p>
-        <p>Cyber space is <em>man-made</em>. Unlike land or the oceans, it exists only because people built hardware, wrote software and agreed on common rules (protocols) for exchanging data. It therefore keeps growing and changing as technology changes.</p>
-        <p class="keyline">Think of cyber space as a parallel marketplace, meeting room, library and post office, open to the whole world at once.</p>
+        <h3>Understanding it through a UPI payment</h3>
+        <ul class="pts">
+          <li>When you send money on UPI, <strong>nothing physical moves</strong>.
+            <ul><li>No cash leaves your pocket.</li><li>No clerk carries a cheque to another bank.</li></ul>
+          </li>
+          <li>Instead, a <strong>few kilobytes of data</strong> travel from your phone through <strong>mobile towers, optical fibre and bank servers</strong>.</li>
+          <li>The <strong>balances in two bank databases change</strong>, and the payment is complete.</li>
+          <li>The "place" where all of this happens is <strong>cyber space</strong>.</li>
+        </ul>
+        <h3>Cyber space is man-made</h3>
+        <ul class="pts">
+          <li>Land and oceans exist naturally; <strong>cyber space exists only because people built it</strong>.</li>
+          <li>It needs <strong>hardware</strong> (machines), <strong>software</strong> (programs) and <strong>protocols</strong> (common rules for exchanging data).</li>
+          <li>Because it is man-made, it <strong>keeps growing and changing</strong> as technology changes: 4G → 5G, websites → apps → AI.</li>
+        </ul>
+        <p class="keyline">Think of cyber space as a <strong>parallel marketplace, meeting room, library and post office</strong>, open to the whole world at once.</p>
       </div>
-      <!-- Illustration: physical world vs cyber space -->
       <svg viewBox="0 0 460 300" role="img" aria-label="Comparison of a physical market and cyber space">
         <rect x="0" y="0" width="460" height="300" rx="14" fill="#fff" stroke="#dde3ea"/>
         <text x="115" y="32" text-anchor="middle" font-weight="700" fill="#1b2430">Physical market</text>
         <text x="345" y="32" text-anchor="middle" font-weight="700" fill="#0e8a87">Cyber space</text>
         <line x1="230" y1="20" x2="230" y2="280" stroke="#dde3ea" stroke-dasharray="5 5"/>
-        <!-- shop -->
         <rect x="55" y="80" width="120" height="80" fill="#fff3dd" stroke="#f0a020" stroke-width="2"/>
         <path d="M45 80 L115 50 L185 80 Z" fill="#f0a020"/>
         <rect x="100" y="120" width="30" height="40" fill="#f0a020"/>
@@ -119,7 +135,6 @@
         <circle cx="160" cy="200" r="10" fill="#4a5666"/><rect x="152" y="212" width="16" height="26" rx="5" fill="#4a5666"/>
         <rect x="100" y="218" width="30" height="14" rx="3" fill="#2e9d5b"/><text x="115" y="229" text-anchor="middle" font-size="10" fill="#fff">₹</text>
         <text x="115" y="268" text-anchor="middle" font-size="12" fill="#4a5666">Fixed place, hours, cash</text>
-        <!-- cyber -->
         <circle cx="345" cy="135" r="30" fill="#e3f4f3" stroke="#0e8a87" stroke-width="2"/>
         <text x="345" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#0e8a87">Network</text>
         <g stroke="#0e8a87" stroke-width="1.5">
@@ -138,9 +153,26 @@
       </svg>
     </div>
 
+    <h3 class="reveal" style="margin-top:30px">Physical market vs cyber space</h3>
+    <div class="table-scroll reveal">
+      <table class="nice">
+        <tr><th>Basis</th><th>Physical market</th><th>Cyber space</th></tr>
+        <tr><td><strong>Location</strong></td><td>Fixed place (a mandi, a mall)</td><td><strong>No fixed place</strong>; anywhere with a connection</td></tr>
+        <tr><td><strong>Timing</strong></td><td>Opening and closing hours</td><td><strong>24 × 7 × 365</strong></td></tr>
+        <tr><td><strong>Reach</strong></td><td>Local customers</td><td><strong>National and global</strong> customers</td></tr>
+        <tr><td><strong>What moves</strong></td><td>Goods, people, cash</td><td><strong>Data</strong> (bits)</td></tr>
+        <tr><td><strong>Cost of reaching one more buyer</strong></td><td>High (travel, space, staff)</td><td><strong>Almost zero</strong></td></tr>
+        <tr><td><strong>Identity of trader</strong></td><td>Seen face to face</td><td><strong>Can be hidden or faked</strong></td></tr>
+      </table>
+    </div>
+
     <div class="callout econ reveal">
       <strong class="tag">Economics lens</strong>
-      A market is any arrangement that lets buyers and sellers exchange. Cyber space is the largest market arrangement ever built: it removes distance and opening hours, and lowers the cost of finding a buyer or a seller almost to zero.
+      <ul class="pts">
+        <li>A <strong>market</strong> is any arrangement that lets <strong>buyers and sellers exchange</strong>; it need not be a physical place.</li>
+        <li>Cyber space is the <strong>largest market arrangement ever built</strong>.</li>
+        <li>It <strong>removes distance and opening hours</strong>, and lowers the <strong>cost of finding a buyer or seller (search cost)</strong> almost to zero.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -151,7 +183,10 @@
     <div class="section-head reveal">
       <span class="num">2 · HISTORY</span>
       <h2>How cyber space grew</h2>
-      <p>Click each year to see what happened and why it matters.</p>
+      <ul class="pts">
+        <li><strong>Click each year</strong> to see what happened.</li>
+        <li>Each event has a <strong>"why it matters"</strong> note linking it to economics.</li>
+      </ul>
     </div>
     <div class="timeline reveal" id="timeline"></div>
     <div class="card t-detail reveal" id="tDetail"></div>
@@ -164,7 +199,10 @@
     <div class="section-head reveal">
       <span class="num">3 · DEFINITIONS</span>
       <h2>Three ways to define cyber space</h2>
-      <p>Different people look at cyber space from different angles. A good exam answer mentions all three.</p>
+      <ul class="pts">
+        <li>Different people look at cyber space from <strong>different angles</strong>: the general user, the lawyer and the defence planner.</li>
+        <li>A good exam answer <strong>mentions all three</strong>.</li>
+      </ul>
     </div>
     <div class="reveal">
       <div class="tabs" data-tabs="def">
@@ -176,11 +214,21 @@
         <div class="grid g2">
           <div class="card">
             <h3>A man-made, borderless domain</h3>
-            <p>Cyber space is the interdependent network of information technology infrastructure, including the internet, telecommunication networks, computer systems and embedded processors, together with the information stored in them and the people who use them.</p>
+            <ul class="pts">
+              <li>Cyber space is the <strong>interdependent network of information technology infrastructure</strong>.</li>
+              <li>It includes:
+                <ul>
+                  <li>the <strong>internet</strong> and <strong>telecommunication networks</strong>,</li>
+                  <li><strong>computer systems</strong> and <strong>embedded processors</strong> (chips inside ATMs, cars, smart meters),</li>
+                  <li>the <strong>information stored</strong> in them, and</li>
+                  <li>the <strong>people who use them</strong>.</li>
+                </ul>
+              </li>
+            </ul>
           </div>
           <div class="card">
             <h3>Four key words to remember</h3>
-            <ul>
+            <ul class="pts">
               <li><strong>Virtual:</strong> it has no physical location you can visit.</li>
               <li><strong>Interconnected:</strong> it exists only because devices are linked.</li>
               <li><strong>Global:</strong> it ignores national borders.</li>
@@ -192,25 +240,37 @@
       <div class="tab-panel" data-group="def" data-panel="legal">
         <div class="card">
           <h3>The Information Technology Act, 2000</h3>
-          <p>India's IT Act does not define the word "cyber space". Instead, Section 2(1) defines the building blocks of cyber space, and the Act governs activity that uses them:</p>
+          <ul class="pts">
+            <li>India's <strong>IT Act, 2000</strong> does <strong>not define the word "cyber space"</strong> directly.</li>
+            <li>Instead, <strong>Section 2(1)</strong> defines the <strong>building blocks</strong> of cyber space, and the Act governs any activity that uses them:</li>
+          </ul>
           <div class="table-scroll">
           <table class="nice">
             <tr><th>Term in the Act</th><th>Plain meaning</th></tr>
-            <tr><td>Computer</td><td>Any electronic, magnetic or optical device that processes data using logic, arithmetic and memory functions</td></tr>
-            <tr><td>Computer network</td><td>Computers connected to each other, by cable, wireless or satellite</td></tr>
-            <tr><td>Computer resource</td><td>A computer, a computer system or network, data, a database or software</td></tr>
-            <tr><td>Electronic record</td><td>Data, a record, an image or sound stored or sent in electronic form</td></tr>
+            <tr><td><strong>Computer</strong></td><td>Any electronic, magnetic or optical device that processes data using <strong>logic, arithmetic and memory</strong> functions</td></tr>
+            <tr><td><strong>Computer network</strong></td><td>Computers <strong>connected to each other</strong>, by cable, wireless or satellite</td></tr>
+            <tr><td><strong>Computer resource</strong></td><td>A computer, a computer system or network, <strong>data, a database or software</strong></td></tr>
+            <tr><td><strong>Electronic record</strong></td><td>Data, a record, an image or sound <strong>stored or sent in electronic form</strong></td></tr>
           </table>
           </div>
-          <p style="margin-top:14px">Because of these definitions, an electronic record can be legal evidence, a digital signature is as valid as a handwritten one, and damage to a "computer resource" is a punishable offence.</p>
+          <h3 style="margin-top:16px">What these definitions make possible</h3>
+          <ul class="pts">
+            <li>An <strong>electronic record can be legal evidence</strong> in court.</li>
+            <li>A <strong>digital signature is as valid</strong> as a handwritten one.</li>
+            <li><strong>Damage to a "computer resource"</strong> (hacking, viruses, data theft) is a <strong>punishable offence</strong>.</li>
+          </ul>
         </div>
       </div>
       <div class="tab-panel" data-group="def" data-panel="strategic">
         <div class="grid g2">
           <div class="card">
             <h3>The fifth domain</h3>
-            <p>Defence planners describe five domains in which a country must be secure: <strong>land, sea, air, outer space and cyber space</strong>. NATO formally recognised cyber space as a domain of operations in 2016.</p>
-            <p>An attack on a power grid, a stock exchange or a payment system can hurt a country without a single soldier crossing its border.</p>
+            <ul class="pts">
+              <li>Defence planners describe <strong>five domains</strong> in which a country must be secure: <strong>land, sea, air, outer space and cyber space</strong>.</li>
+              <li><strong>NATO</strong> formally recognised cyber space as a <strong>domain of operations in 2016</strong>.</li>
+              <li>An attack on a <strong>power grid, stock exchange or payment system</strong> can hurt a country <strong>without a single soldier crossing its border</strong>.</li>
+              <li>So cyber security is now part of <strong>national security</strong>, not just an IT problem.</li>
+            </ul>
           </div>
           <svg viewBox="0 0 360 240" role="img" aria-label="The five domains: land, sea, air, space and cyber space">
             <rect width="360" height="240" rx="14" fill="#fff" stroke="#dde3ea"/>
@@ -235,8 +295,11 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="num">4 · FEATURES</span>
-      <h2>Seven features of cyber space</h2>
-      <p>Click a card to flip it and see what the feature means for the economy. Notice that every feature cuts both ways: it helps honest business and it helps criminals.</p>
+      <h2>Eight features of cyber space</h2>
+      <ul class="pts">
+        <li><strong>Click a card to flip it</strong> and see what the feature means and its <strong>economic significance</strong>.</li>
+        <li>Notice that <strong>every feature cuts both ways</strong>: it helps honest business <strong>and</strong> it helps criminals.</li>
+      </ul>
     </div>
     <div class="grid g4 reveal" id="featureGrid"></div>
   </div>
@@ -248,7 +311,11 @@
     <div class="section-head reveal">
       <span class="num">5 · COMPONENTS</span>
       <h2>The four layers of cyber space</h2>
-      <p>Cyber space is easiest to understand as a stack of layers, like floors in a building. Each layer depends on the one below it. Click a layer to explore it.</p>
+      <ul class="pts">
+        <li>Cyber space is easiest to understand as a <strong>stack of layers</strong>, like <strong>floors in a building</strong>.</li>
+        <li>Each layer <strong>depends on the one below it</strong>: no data without software, no software without hardware.</li>
+        <li><strong>Click a layer</strong> to explore it.</li>
+      </ul>
     </div>
     <div class="layers-wrap reveal">
       <div class="layer-stack" id="layerStack">
@@ -261,7 +328,17 @@
     </div>
     <div class="callout reveal">
       <strong class="tag">Remember</strong>
-      An attack can target any layer. Cutting an undersea cable hits the physical layer; a virus hits the logical layer; a data leak hits the data layer; a fake call asking for your OTP hits the human layer. Most frauds in India target the human layer, because people are easier to trick than machines.
+      <ul class="pts">
+        <li>An attack can target <strong>any layer</strong>:
+          <ul>
+            <li>cutting an undersea cable → <strong>physical layer</strong>,</li>
+            <li>a virus → <strong>logical layer</strong>,</li>
+            <li>a data leak → <strong>data layer</strong>,</li>
+            <li>a fake call asking for your OTP → <strong>human layer</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Most frauds in India target the human layer</strong>, because <strong>people are easier to trick than machines</strong>.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -272,7 +349,11 @@
     <div class="section-head reveal">
       <span class="num">6 · CYBER SPACE IN ACTION</span>
       <h2>Journey of a ₹500 UPI payment</h2>
-      <p>You scan a shopkeeper's QR code and pay ₹500. It takes about two seconds. Press <strong>Play</strong> to follow the money through cyber space, or step through it yourself.</p>
+      <ul class="pts">
+        <li>You scan a shopkeeper's QR code and pay <strong>₹500</strong>; it takes about <strong>two seconds</strong>.</li>
+        <li>Press <strong>Play</strong> to follow the money through cyber space, or use <strong>Next</strong> to step through it yourself.</li>
+        <li>Watch which <strong>layer of cyber space</strong> is at work in each step.</li>
+      </ul>
     </div>
     <div class="journey reveal">
       <svg viewBox="0 0 900 300" id="upiSvg" role="img" aria-label="Animated path of a UPI payment from phone to shopkeeper through banks and NPCI">
@@ -300,7 +381,13 @@
     </div>
     <div class="callout econ reveal">
       <strong class="tag">Economics lens</strong>
-      UPI handled about 17,000 crore (172 billion) transactions in 2024 (approximate, NPCI). Each one would once have needed cash, a cheque or a bank visit. By cutting the cost of a payment to almost zero, cyber space brought millions of small traders and customers into the formal financial system. That is <strong>financial inclusion</strong> driven by lower transaction costs.
+      <ul class="pts">
+        <li>UPI handled about <strong>17,000 crore (172 billion) transactions in 2024</strong> (approximate, NPCI).</li>
+        <li>Each one would once have needed <strong>cash, a cheque or a bank visit</strong>.</li>
+        <li>By cutting the <strong>cost of a payment to almost zero</strong>, cyber space brought millions of <strong>small traders and customers</strong> into the formal financial system.</li>
+        <li>This is <strong>financial inclusion driven by lower transaction costs</strong>.</li>
+        <li>But a <strong>bigger flow of digital money</strong> also makes <strong>payment fraud more attractive</strong> to criminals.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -311,7 +398,11 @@
     <div class="section-head reveal">
       <span class="num">7 · CYBER SPACE AND THE ECONOMY</span>
       <h2>Why a network becomes more valuable as it grows</h2>
-      <p>Metcalfe's law says the value of a network grows roughly with the square of its number of users, because every new user can connect with every existing user. Move the slider to add users.</p>
+      <ul class="pts">
+        <li><strong>Metcalfe's law:</strong> the <strong>value of a network grows roughly with the square</strong> of its number of users (n²).</li>
+        <li>Reason: every new user can <strong>connect with every existing user</strong>.</li>
+        <li><strong>Move the slider</strong> to add users and watch the connections multiply.</li>
+      </ul>
     </div>
     <div class="metcalfe reveal">
       <div>
@@ -322,22 +413,26 @@
         </div>
         <div class="stat-row">
           <div><span class="big-num" id="links">10</span><small>possible connections</small></div>
-          <div><span class="big-num" id="perUser" style="color:var(--amber)">2.0</span><small>connections per user</small></div>
+          <div><span class="big-num" id="perUser" style="color:var(--amber)">4</span><small>connections per user</small></div>
         </div>
-        <p style="margin-top:16px">Possible connections = n(n − 1) / 2. Doubling users from 10 to 20 raises connections from 45 to 190, more than four times.</p>
-        <p class="keyline" style="font-size:1.05rem">This is a <em>network externality</em>: each new user adds value for everyone else. It explains why WhatsApp, UPI and Amazon grew so fast, and why one platform often dominates a market.</p>
+        <ul class="pts" style="margin-top:16px">
+          <li><strong>Formula:</strong> possible connections = <strong>n(n − 1) / 2</strong>.</li>
+          <li><strong>Example:</strong> doubling users from <strong>10 to 20</strong> raises connections from <strong>45 to 190</strong>, more than <strong>four times</strong>.</li>
+          <li>This is a <strong>network externality</strong> (network effect): <strong>each new user adds value for everyone else</strong>.</li>
+          <li>It explains why <strong>WhatsApp, UPI and Amazon grew so fast</strong>, and why <strong>one platform often dominates</strong> a market ("winner takes all").</li>
+        </ul>
       </div>
       <svg id="metcalfeSvg" viewBox="0 0 400 320" role="img" aria-label="Network diagram that grows as users are added"></svg>
     </div>
 
-    <h3 style="margin-top:44px" class="reveal">Five ways cyber space changes the economy</h3>
+    <h3 style="margin-top:44px" class="reveal">Six ways cyber space changes the economy</h3>
     <div class="grid g3 reveal" style="margin-top:14px">
-      <div class="card"><h3>Lower transaction costs</h3><p>Searching, comparing prices, bargaining and paying all cost less online. Ronald Coase showed that firms and markets are shaped by these costs.</p></div>
-      <div class="card"><h3>Less information asymmetry</h3><p>Online reviews, price comparison and credit scores tell buyers and lenders more about sellers and borrowers, so markets work better.</p></div>
-      <div class="card"><h3>Digital public infrastructure</h3><p>Aadhaar (identity), UPI (payments), DigiLocker (documents), GSTN (tax) and ONDC (commerce) are India's public "roads" in cyber space.</p></div>
-      <div class="card"><h3>Services exports</h3><p>IT and IT-enabled services are among India's largest export earners, and they depend entirely on cyber space.</p></div>
-      <div class="card"><h3>New business models</h3><p>Platforms, the gig economy (Swiggy, Ola, Urban Company), online education and fintech exist only because of cyber space.</p></div>
-      <div class="card"><h3>Scale for small firms</h3><p>A weaver in Varanasi can sell to a buyer in Canada. Cyber space lets small producers reach national and global markets.</p></div>
+      <div class="card"><h3>Lower transaction costs</h3><ul class="pts"><li><strong>Searching, comparing prices, bargaining and paying</strong> all cost less online.</li><li><strong>Ronald Coase</strong> showed that firms and markets are shaped by these costs.</li><li>Lower costs mean <strong>more trade</strong> takes place.</li></ul></div>
+      <div class="card"><h3>Less information asymmetry</h3><ul class="pts"><li><strong>Online reviews, price comparison and credit scores</strong> give buyers and lenders more information.</li><li>When both sides know more, <strong>markets work better</strong> and cheating is harder.</li></ul></div>
+      <div class="card"><h3>Digital public infrastructure</h3><ul class="pts"><li><strong>Aadhaar</strong> (identity), <strong>UPI</strong> (payments), <strong>DigiLocker</strong> (documents), <strong>GSTN</strong> (tax) and <strong>ONDC</strong> (commerce).</li><li>These are India's <strong>public "roads" in cyber space</strong>, open to all firms.</li></ul></div>
+      <div class="card"><h3>Services exports</h3><ul class="pts"><li><strong>IT and IT-enabled services</strong> are among India's <strong>largest export earners</strong>.</li><li>They depend <strong>entirely on cyber space</strong>.</li></ul></div>
+      <div class="card"><h3>New business models</h3><ul class="pts"><li><strong>Platforms, the gig economy</strong> (Swiggy, Ola, Urban Company), <strong>ed-tech and fintech</strong>.</li><li>These exist <strong>only because of cyber space</strong>.</li></ul></div>
+      <div class="card"><h3>Scale for small firms</h3><ul class="pts"><li>A <strong>weaver in Varanasi</strong> can sell to a buyer in Canada.</li><li>Small producers reach <strong>national and global markets</strong> without shops or middlemen.</li></ul></div>
     </div>
   </div>
 </section>
@@ -348,15 +443,19 @@
     <div class="section-head reveal">
       <span class="num">8 · ADVANTAGES AND RISKS</span>
       <h2>Weighing the benefits against the risks</h2>
-      <p>Click items on either side to put them on the scale. Cyber space is not good or bad in itself; society gains only if the benefits outweigh the risks, and security is what keeps the risks down.</p>
+      <ul class="pts">
+        <li><strong>Click items on either side</strong> to put them on the scale.</li>
+        <li>Cyber space is <strong>not good or bad in itself</strong>.</li>
+        <li>Society gains only if the <strong>benefits outweigh the risks</strong>, and <strong>security is what keeps the risks down</strong>.</li>
+      </ul>
     </div>
     <div class="scale-wrap reveal">
       <ul class="scale-list adv" id="advList">
-        <li>Faster communication and trade</li>
-        <li>Financial inclusion through digital payments</li>
-        <li>Access to education, health and government services</li>
-        <li>New jobs and start-ups</li>
-        <li>Lower transaction costs</li>
+        <li><strong>Faster</strong> communication and trade</li>
+        <li><strong>Financial inclusion</strong> through digital payments</li>
+        <li>Access to <strong>education, health and government services</strong></li>
+        <li>New <strong>jobs and start-ups</strong></li>
+        <li>Lower <strong>transaction costs</strong></li>
       </ul>
       <svg viewBox="0 0 300 230" role="img" aria-label="Balance scale comparing advantages and risks">
         <rect x="140" y="70" width="20" height="130" fill="#4a5666"/>
@@ -371,17 +470,224 @@
         <text x="255" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#d64545">Risks</text>
       </svg>
       <ul class="scale-list risk" id="riskList">
-        <li>Cybercrime and online fraud</li>
-        <li>Loss of privacy and data misuse</li>
-        <li>Misinformation and fake news</li>
-        <li>Cyberbullying and harassment</li>
-        <li>Dependence on systems that can fail</li>
+        <li><strong>Cybercrime</strong> and online fraud</li>
+        <li>Loss of <strong>privacy</strong> and data misuse</li>
+        <li><strong>Misinformation</strong> and fake news</li>
+        <li><strong>Cyberbullying</strong> and harassment</li>
+        <li><strong>Dependence</strong> on systems that can fail</li>
       </ul>
     </div>
     <div class="callout warn reveal">
       <strong class="tag">Link to the next topics</strong>
-      The same features that make cyber space valuable (speed, scale, anonymity, low cost) make it attractive to criminals. That is why the rest of this unit studies information systems, the rise of cybercrime and its cost to business.
+      <ul class="pts">
+        <li>The <strong>same features</strong> that make cyber space valuable (<strong>speed, scale, anonymity, low cost</strong>) make it <strong>attractive to criminals</strong>.</li>
+        <li>That is why the rest of this unit studies <strong>information systems</strong>, the <strong>rise of cybercrime</strong> and its <strong>cost to business</strong>.</li>
+      </ul>
     </div>
+  </div>
+</section>
+
+<!-- ============ DETAILED NOTES ============ -->
+<section class="block" id="notes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">9 · DETAILED NOTES</span>
+      <h2>Study notes: Introduction to Cyber Space</h2>
+      <ul class="pts">
+        <li>Complete, exam-ready notes for this topic, arranged <strong>question by question</strong>.</li>
+        <li>Click a heading to open it, use <strong>Open all</strong> to read everything, or <strong>Print / save as PDF</strong> to keep a copy.</li>
+      </ul>
+    </div>
+    <div class="notes-tools">
+      <button class="btn small" id="notesExpand">Open all</button>
+      <button class="btn ghost small" id="notesCollapse">Close all</button>
+      <button class="btn amber small" id="notesPrint">🖨 Print / save as PDF</button>
+    </div>
+
+    <details class="note" open>
+      <summary>1. Meaning and definition of cyber space</summary>
+      <div class="note-body">
+        <h4>Meaning</h4>
+        <ul class="pts">
+          <li><strong>Cyber space</strong> is the <strong>virtual, man-made, global environment</strong> formed by <strong>interconnected computers, networks, software, data and users</strong>.</li>
+          <li>It is the space in which <strong>digital communication, transactions and storage of information</strong> take place.</li>
+          <li>The word combines <strong>"cyber"</strong> (from <em>cybernetics</em>, the science of control and communication, from the Greek <em>kybernetes</em>, "steersman") and <strong>"space"</strong> (a place where things happen).</li>
+        </ul>
+        <h4>Origin of the term</h4>
+        <ul class="pts">
+          <li>Coined by <strong>William Gibson</strong>, a science fiction writer, in his short story <em>Burning Chrome</em> (<strong>1982</strong>).</li>
+          <li>Made famous by his novel <strong><em>Neuromancer</em> (1984)</strong>, where he described it as a shared "hallucination" of linked computers.</li>
+        </ul>
+        <h4>Definitions</h4>
+        <ul class="pts">
+          <li><strong>General:</strong> the <strong>interdependent network of IT infrastructure</strong>, including the internet, telecom networks, computer systems and embedded processors, together with the <strong>information and users</strong>.</li>
+          <li><strong>Legal (India):</strong> the <strong>IT Act, 2000</strong> does not use the word directly but defines its building blocks: <strong>computer, computer network, computer resource, electronic record</strong> (Section 2(1)).</li>
+          <li><strong>Strategic:</strong> the <strong>fifth domain</strong> of national security after <strong>land, sea, air and outer space</strong> (recognised by NATO in 2016).</li>
+        </ul>
+        <h4>Key characteristics in the definition</h4>
+        <ul class="pts">
+          <li><strong>Man-made:</strong> exists only because of human-built technology.</li>
+          <li><strong>Virtual:</strong> no physical location, yet it relies on physical equipment.</li>
+          <li><strong>Global:</strong> not limited by national boundaries.</li>
+          <li><strong>Includes people:</strong> users and their digital identities are part of cyber space.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Start a definition answer with the <strong>general definition</strong>, then add the <strong>legal view (IT Act)</strong> and the <strong>"fifth domain"</strong> view. Give one Indian example such as <strong>UPI</strong>.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>2. Evolution (history) of cyber space</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Year</th><th>Event</th><th>Significance</th></tr>
+          <tr><td><strong>1969</strong></td><td><strong>ARPANET</strong> (US defence research network) sends its first message</td><td>Ancestor of the internet; built by <strong>public investment</strong></td></tr>
+          <tr><td><strong>1982–84</strong></td><td>William Gibson coins and popularises <strong>"cyberspace"</strong></td><td>The network begins to be seen as a <strong>place</strong></td></tr>
+          <tr><td><strong>1983</strong></td><td>ARPANET adopts <strong>TCP/IP</strong></td><td>Common rules let <strong>any network talk to any other</strong>: the "inter-net"</td></tr>
+          <tr><td><strong>1991</strong></td><td><strong>World Wide Web</strong> opens to the public (Tim Berners-Lee, CERN)</td><td>Web pages and browsers make the internet <strong>easy for ordinary people</strong></td></tr>
+          <tr><td><strong>1995</strong></td><td><strong>VSNL</strong> launches public internet in India (15 August)</td><td>Start of the <strong>Indian internet</strong>; slow, costly dial-up</td></tr>
+          <tr><td><strong>2000</strong></td><td><strong>IT Act, 2000</strong> passed; amended in <strong>2008</strong></td><td><strong>Legal recognition</strong> of e-records and digital signatures; cyber offences defined</td></tr>
+          <tr><td><strong>2009–10</strong></td><td><strong>Aadhaar</strong> launched</td><td>Digital identity for over a billion people</td></tr>
+          <tr><td><strong>2016</strong></td><td><strong>UPI</strong> launched (April); <strong>Jio</strong> cuts data prices (September)</td><td><strong>Mass adoption</strong> of the internet and digital payments in India</td></tr>
+          <tr><td><strong>2023</strong></td><td><strong>Digital Personal Data Protection Act</strong></td><td>India's first full <strong>data protection</strong> law</td></tr>
+        </table>
+        </div>
+        <ul class="pts">
+          <li><strong>Pattern to note:</strong> each stage combined <strong>new technology</strong>, <strong>lower costs</strong> and <strong>new rules</strong>.</li>
+          <li>Growth came fastest when <strong>prices fell</strong> (Jio, 2016): demand for data proved highly <strong>price elastic</strong>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>3. Features (characteristics) of cyber space</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Feature</th><th>Explanation</th><th>Positive effect</th><th>Negative effect</th></tr>
+          <tr><td><strong>Borderless</strong></td><td>Data crosses countries in seconds</td><td>Global trade for small firms</td><td><strong>Jurisdiction problems</strong>: criminals sit abroad</td></tr>
+          <tr><td><strong>Anonymity</strong></td><td>Identity can be hidden or faked</td><td>Free expression, privacy</td><td>Offenders are <strong>hard to trace</strong></td></tr>
+          <tr><td><strong>Speed and scale</strong></td><td>One action reaches millions instantly</td><td>Cheap marketing and service</td><td>Scams and malware <strong>spread fast</strong></td></tr>
+          <tr><td><strong>Always on</strong></td><td>Works 24 × 7 × 365</td><td>Continuous trade and services</td><td><strong>Continuous exposure</strong> to attack</td></tr>
+          <tr><td><strong>Intangible</strong></td><td>Value lies in data and code</td><td>Copied and shared at zero cost</td><td>Hard to <strong>value, insure and protect</strong>; piracy</td></tr>
+          <tr><td><strong>Interdependent</strong></td><td>Systems rely on each other</td><td>Integration, efficiency</td><td>One failure <strong>spreads to others</strong></td></tr>
+          <tr><td><strong>Low cost of entry</strong></td><td>A phone and data pack are enough</td><td><strong>Inclusion</strong> of the poor and rural users</td><td>Easy entry for <strong>criminals</strong></td></tr>
+          <tr><td><strong>Dynamic</strong></td><td>Changes constantly with new technology</td><td>Innovation (AI, 5G, cloud)</td><td><strong>Laws lag behind</strong> technology</td></tr>
+        </table>
+        </div>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>For a 5-mark question, explain any <strong>five features</strong>, each with <strong>one line of meaning</strong> and <strong>one example</strong>. Mention that features <strong>cut both ways</strong>.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>4. Components (layers) of cyber space</summary>
+      <div class="note-body">
+        <ul class="pts">
+          <li>Cyber space can be studied as <strong>four layers</strong>, each resting on the one below.</li>
+        </ul>
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Layer</th><th>What it contains</th><th>Example</th><th>Typical attack</th></tr>
+          <tr><td><strong>1. Physical</strong></td><td>Hardware: computers, phones, servers, routers, <strong>optical fibre, undersea cables, satellites, data centres</strong></td><td>Mobile tower near your home</td><td>Theft, cable cuts, power failure, infected USB</td></tr>
+          <tr><td><strong>2. Logical</strong></td><td><strong>Software and protocols</strong>: operating systems, apps, TCP/IP, HTTPS, DNS, IP addresses</td><td>HTTPS padlock on a banking site</td><td><strong>Viruses, ransomware</strong>, exploiting software bugs, fake websites</td></tr>
+          <tr><td><strong>3. Data</strong></td><td>The <strong>information</strong> itself: balances, medical files, emails, posts</td><td>Your bank balance</td><td><strong>Data theft, leaks, tampering</strong></td></tr>
+          <tr><td><strong>4. Human (persona)</strong></td><td><strong>Users and digital identities</strong>: email IDs, UPI IDs, profiles</td><td>Your UPI ID</td><td><strong>Phishing, fake calls, identity theft</strong>, "digital arrest" scams</td></tr>
+        </table>
+        </div>
+        <ul class="pts">
+          <li><strong>Why layers matter:</strong> security must protect <strong>every layer</strong>; one weak layer is enough for an attacker.</li>
+          <li><strong>Weakest layer:</strong> usually the <strong>human layer</strong>, which is why awareness and training matter.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>5. How cyber space works: the UPI example</summary>
+      <div class="note-body">
+        <ol>
+          <li><strong>You</strong> scan the QR code, enter <strong>₹500</strong> and your secret <strong>UPI PIN</strong> (human + physical layer).</li>
+          <li>The <strong>payment app</strong> encrypts the PIN and sends the request through its <strong>partner bank</strong> (logical layer).</li>
+          <li>The <strong>NPCI UPI switch</strong> receives and routes the request; it connects <strong>all UPI banks</strong>.</li>
+          <li><strong>Your bank</strong> verifies the PIN and balance and <strong>debits ₹500</strong> (data layer).</li>
+          <li>NPCI instructs the <strong>shopkeeper's bank</strong>, which <strong>credits ₹500</strong>.</li>
+          <li><strong>Both parties get confirmation</strong> within about <strong>two seconds</strong>.</li>
+        </ol>
+        <ul class="pts">
+          <li><strong>Lesson:</strong> a single everyday payment uses <strong>all four layers</strong> and <strong>several organisations</strong>; a failure or attack at any point stops it.</li>
+          <li><strong>Security point:</strong> the <strong>PIN is needed only to send money, never to receive it</strong>; anyone asking for it to "receive" money is a fraudster.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>6. Importance of cyber space for the economy</summary>
+      <div class="note-body">
+        <ul class="pts">
+          <li><strong>Lower transaction costs:</strong> search, comparison, negotiation and payment are cheaper online (<strong>Coase</strong>), so <strong>more trade</strong> takes place.</li>
+          <li><strong>Less information asymmetry:</strong> reviews, ratings and credit scores reduce the information gap between buyers and sellers (<strong>Akerlof's "lemons" problem</strong>).</li>
+          <li><strong>Network externalities:</strong> value rises with users (<strong>Metcalfe's law</strong>, connections = <strong>n(n − 1)/2</strong>); leads to fast growth and <strong>dominant platforms</strong>.</li>
+          <li><strong>Financial inclusion:</strong> UPI, Jan Dhan and Aadhaar-based payments bring the <strong>unbanked</strong> into the formal system.</li>
+          <li><strong>Digital public infrastructure (DPI):</strong> Aadhaar, UPI, DigiLocker, GSTN, ONDC, Account Aggregator act as <strong>public goods</strong> on which firms build.</li>
+          <li><strong>Productivity and employment:</strong> IT services exports, start-ups, the gig economy and e-governance.</li>
+          <li><strong>Better governance:</strong> <strong>Direct Benefit Transfer (DBT)</strong> sends subsidies straight to bank accounts, cutting <strong>leakages and middlemen</strong>.</li>
+          <li><strong>Market access for small firms:</strong> e-commerce and ONDC let MSMEs and artisans sell nationally and globally.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Link each point to an <strong>economic concept</strong> (transaction cost, information asymmetry, externality, public good). This is what makes an economics answer stand out.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>7. Advantages and risks of cyber space</summary>
+      <div class="note-body">
+        <div class="grid g2">
+          <div>
+            <h4>Advantages</h4>
+            <ul class="pts">
+              <li><strong>Speed:</strong> instant communication and payments.</li>
+              <li><strong>Inclusion:</strong> banking, education and health for remote areas.</li>
+              <li><strong>Efficiency:</strong> lower transaction and administrative costs.</li>
+              <li><strong>Jobs:</strong> IT, start-ups, gig work, digital marketing.</li>
+              <li><strong>Transparency:</strong> online tenders, DBT, RTI portals.</li>
+              <li><strong>Knowledge:</strong> free access to information and learning.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Risks</h4>
+            <ul class="pts">
+              <li><strong>Cybercrime:</strong> fraud, hacking, ransomware.</li>
+              <li><strong>Privacy loss:</strong> data collection and misuse.</li>
+              <li><strong>Misinformation:</strong> fake news, deepfakes.</li>
+              <li><strong>Social harms:</strong> cyberbullying, addiction, harassment.</li>
+              <li><strong>Dependence:</strong> outages stop payments and services.</li>
+              <li><strong>Digital divide:</strong> those offline are left further behind.</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="pts">
+          <li><strong>Conclusion:</strong> the benefits are large, but they last only if <strong>trust</strong> is maintained; <strong>cyber security protects that trust</strong>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>8. Key terms (glossary)</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td><strong>Internet</strong></td><td>A global <strong>network of networks</strong> using TCP/IP</td></tr>
+          <tr><td><strong>World Wide Web</strong></td><td>A system of <strong>linked web pages</strong> accessed through the internet; not the same as the internet</td></tr>
+          <tr><td><strong>Protocol</strong></td><td>An <strong>agreed set of rules</strong> for exchanging data (TCP/IP, HTTP)</td></tr>
+          <tr><td><strong>IP address</strong></td><td>A <strong>numeric address</strong> identifying a device on a network</td></tr>
+          <tr><td><strong>Cloud</strong></td><td>Computing and storage <strong>rented over the internet</strong> from remote data centres</td></tr>
+          <tr><td><strong>Encryption</strong></td><td>Scrambling data so <strong>only authorised people can read it</strong></td></tr>
+          <tr><td><strong>Digital identity</strong></td><td>The <strong>online identity</strong> of a person or organisation (email, UPI ID)</td></tr>
+          <tr><td><strong>Network externality</strong></td><td>When <strong>each new user raises the value</strong> of a network for others</td></tr>
+          <tr><td><strong>Digital public infrastructure</strong></td><td><strong>Shared digital systems</strong> provided for all, such as Aadhaar and UPI</td></tr>
+        </table>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -389,28 +695,29 @@
 <section class="block" id="quiz-sec">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="num">9 · REVISE</span>
+      <span class="num">10 · REVISE</span>
       <h2>Summary and quick quiz</h2>
     </div>
     <div class="grid g2 reveal">
       <div class="card">
         <h3>Key points</h3>
-        <ul>
-          <li>Cyber space is a man-made, global, virtual domain of networks, devices, data and users.</li>
-          <li>The word comes from William Gibson's science fiction (1982, popularised by <em>Neuromancer</em> in 1984).</li>
-          <li>India's IT Act, 2000 defines its building blocks: computer, network, computer resource, electronic record.</li>
-          <li>Features: borderless, anonymous, fast, always on, intangible, interdependent, low cost of entry.</li>
-          <li>Four layers: physical, logical, data, human.</li>
-          <li>Economically, it cuts transaction costs, reduces information asymmetry and creates network effects.</li>
+        <ul class="pts">
+          <li>Cyber space is a <strong>man-made, global, virtual domain</strong> of networks, devices, data and users.</li>
+          <li>The word comes from <strong>William Gibson</strong>'s science fiction (1982; <em>Neuromancer</em>, 1984).</li>
+          <li>The <strong>IT Act, 2000</strong> defines its building blocks: <strong>computer, network, computer resource, electronic record</strong>.</li>
+          <li><strong>Features:</strong> borderless, anonymous, fast, always on, intangible, interdependent, low cost of entry, dynamic.</li>
+          <li><strong>Four layers:</strong> physical, logical, data, human.</li>
+          <li><strong>Economically</strong>, it cuts transaction costs, reduces information asymmetry and creates <strong>network effects</strong>.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Exam practice</h3>
         <ol>
-          <li>Define cyber space. Explain any five of its features. <em>(5 marks)</em></li>
-          <li>Describe the layers of cyber space with examples. <em>(5 marks)</em></li>
-          <li>"Cyber space is basic economic infrastructure." Discuss with reference to India. <em>(10 marks)</em></li>
-          <li>Explain network externalities using Metcalfe's law. <em>(5 marks)</em></li>
+          <li><strong>Define cyber space.</strong> Explain any five of its features. <em>(5 marks)</em></li>
+          <li>Describe the <strong>layers of cyber space</strong> with examples. <em>(5 marks)</em></li>
+          <li>"Cyber space is <strong>basic economic infrastructure</strong>." Discuss with reference to India. <em>(10 marks)</em></li>
+          <li>Explain <strong>network externalities</strong> using Metcalfe's law. <em>(5 marks)</em></li>
+          <li>Trace the <strong>evolution of cyber space</strong> in India. <em>(5 marks)</em></li>
         </ol>
       </div>
     </div>
@@ -432,15 +739,17 @@
 
 <script>
 window.QUIZ = [
-  { q: "Who first used the word \"cyberspace\"?", options: ["Tim Berners-Lee", "William Gibson", "Bill Gates", "Ronald Coase"], answer: 1, why: "The science fiction writer William Gibson coined it in 1982 and made it famous in his 1984 novel Neuromancer. Tim Berners-Lee invented the World Wide Web." },
-  { q: "Which feature of cyber space makes it hard for police to catch offenders in another country?", options: ["Speed", "Intangibility", "Borderless nature", "Always on"], answer: 2, why: "Data crosses national borders in seconds, but police powers stop at the border. This creates jurisdiction problems." },
-  { q: "A fraudster calls you pretending to be from your bank and asks for your OTP. Which layer of cyber space is being attacked?", options: ["Physical layer", "Logical layer", "Data layer", "Human layer"], answer: 3, why: "The attacker is tricking a person, not breaking a machine. This is social engineering, an attack on the human layer." },
-  { q: "If a network has 10 users, how many possible two-way connections are there?", options: ["10", "20", "45", "100"], answer: 2, why: "n(n − 1) / 2 = 10 × 9 / 2 = 45." },
-  { q: "Which Indian law gives legal recognition to electronic records?", options: ["Companies Act, 2013", "Information Technology Act, 2000", "RBI Act, 1934", "Consumer Protection Act, 2019"], answer: 1, why: "The IT Act, 2000 gives legal recognition to electronic records and digital signatures and defines cyber offences." },
-  { q: "Which organisation routes UPI payments between banks?", options: ["SEBI", "NPCI", "CERT-In", "TRAI"], answer: 1, why: "The National Payments Corporation of India (NPCI) runs the UPI switch that connects all participating banks." }
+  { q: "Who first used the word \"cyberspace\"?", options: ["Tim Berners-Lee", "William Gibson", "Bill Gates", "Ronald Coase"], answer: 1, why: "The science fiction writer <strong>William Gibson</strong> coined it in 1982 and made it famous in <em>Neuromancer</em> (1984). Tim Berners-Lee invented the <strong>World Wide Web</strong>." },
+  { q: "Which feature of cyber space makes it hard for police to catch offenders in another country?", options: ["Speed", "Intangibility", "Borderless nature", "Always on"], answer: 2, why: "Data crosses borders in seconds, but <strong>police powers stop at the border</strong>. This creates <strong>jurisdiction problems</strong>." },
+  { q: "A fraudster calls you pretending to be from your bank and asks for your OTP. Which layer of cyber space is being attacked?", options: ["Physical layer", "Logical layer", "Data layer", "Human layer"], answer: 3, why: "The attacker is <strong>tricking a person</strong>, not breaking a machine. This is <strong>social engineering</strong>, an attack on the <strong>human layer</strong>." },
+  { q: "If a network has 10 users, how many possible two-way connections are there?", options: ["10", "20", "45", "100"], answer: 2, why: "<strong>n(n − 1) / 2</strong> = 10 × 9 / 2 = <strong>45</strong>." },
+  { q: "Which Indian law gives legal recognition to electronic records?", options: ["Companies Act, 2013", "Information Technology Act, 2000", "RBI Act, 1934", "Consumer Protection Act, 2019"], answer: 1, why: "The <strong>IT Act, 2000</strong> gives legal recognition to <strong>electronic records and digital signatures</strong> and defines cyber offences." },
+  { q: "Which organisation routes UPI payments between banks?", options: ["SEBI", "NPCI", "CERT-In", "TRAI"], answer: 1, why: "The <strong>National Payments Corporation of India (NPCI)</strong> runs the UPI switch that connects all participating banks." },
+  { q: "Cyber space is often called the \"fifth domain\". Which are the other four?", options: ["Land, sea, air, outer space", "Banks, firms, households, government", "Hardware, software, data, people", "Local, state, national, global"], answer: 0, why: "Defence planners speak of <strong>land, sea, air, outer space and cyber space</strong>." }
 ];
 </script>
-<script src="js/common.js?v=3"></script>
-<script src="js/cyberspace.js?v=3"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/cyberspace.js?v=4"></script>
+<script src="js/notes.js?v=4"></script>
 </body>
 </html>
