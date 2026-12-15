@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Cyber Space | Cyber Security for Economics</title>
+<meta name="description" content="An interactive lesson on cyber space for BSc Economics students: meaning, history, features, layers, a UPI payment journey and the economics of networks.">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav">
+      <a href="#meaning">Meaning</a>
+      <a href="#history">History</a>
+      <a href="#definitions">Definitions</a>
+      <a href="#features">Features</a>
+      <a href="#layers">Layers</a>
+      <a href="#upi">UPI journey</a>
+      <a href="#economy">Economy</a>
+      <a href="#balance">Pros &amp; risks</a>
+      <a href="#quiz-sec">Quiz</a>
+    </nav>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 1 · Topic 1</span>
+      <h1>Introduction to Cyber Space</h1>
+      <p class="lead">Every UPI payment, Instagram post and Aadhaar check happens in a place you cannot touch. This lesson explains what that place is, how it is built, and why it now matters as much to an economy as roads and electricity.</p>
+      <div class="chips">
+        <span class="chip">About 30 minutes</span>
+        <span class="chip">7 interactive activities</span>
+        <span class="chip">Quiz at the end</span>
+      </div>
+    </div>
+    <!-- Animated network illustration -->
+    <svg class="hero-art" viewBox="0 0 500 420" role="img" aria-label="Animated illustration of a global network with data packets moving between nodes">
+      <defs>
+        <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#2b77b5" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#0d2b45" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="250" cy="210" r="200" fill="url(#globeGlow)"/>
+      <g class="orbit">
+        <circle cx="250" cy="210" r="150" fill="none" stroke="rgba(127,195,255,.25)" stroke-width="1.2"/>
+        <ellipse cx="250" cy="210" rx="150" ry="60" fill="none" stroke="rgba(127,195,255,.2)"/>
+        <ellipse cx="250" cy="210" rx="60" ry="150" fill="none" stroke="rgba(127,195,255,.2)"/>
+        <ellipse cx="250" cy="210" rx="150" ry="110" fill="none" stroke="rgba(127,195,255,.15)" transform="rotate(35 250 210)"/>
+      </g>
+      <!-- network links -->
+      <g>
+        <path id="p1" class="net-line" d="M110 150 Q 250 60 390 140" fill="none"/>
+        <path id="p2" class="net-line" d="M390 140 Q 420 250 330 330" fill="none"/>
+        <path id="p3" class="net-line" d="M330 330 Q 200 380 140 290" fill="none"/>
+        <path id="p4" class="net-line" d="M140 290 Q 80 220 110 150" fill="none"/>
+        <path id="p5" class="net-line" d="M110 150 Q 250 220 330 330" fill="none"/>
+        <path id="p6" class="net-line" d="M140 290 Q 260 200 390 140" fill="none"/>
+        <path class="net-line" d="M250 210 L110 150 M250 210 L390 140 M250 210 L330 330 M250 210 L140 290" fill="none"/>
+      </g>
+      <!-- packets -->
+      <circle r="5" fill="#f0a020"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <circle r="5" fill="#7fe0d8"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+      <circle r="5" fill="#f0a020"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+      <circle r="5" fill="#7fe0d8"><animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+      <circle r="4" fill="#ffffff"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+      <circle r="4" fill="#ffffff"><animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath href="#p6"/></animateMotion></circle>
+      <!-- nodes with icons -->
+      <g class="floaty">
+        <circle cx="250" cy="210" r="30" class="net-node big"/>
+        <text x="250" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#3b2500">Cloud</text>
+      </g>
+      <g><circle cx="110" cy="150" r="22" class="net-node"/><rect x="99" y="140" width="22" height="16" rx="2" fill="#0d2b45"/><rect x="104" y="157" width="12" height="3" fill="#0d2b45"/></g>
+      <g><circle cx="390" cy="140" r="22" class="net-node"/><rect x="383" y="128" width="14" height="24" rx="3" fill="#0d2b45"/><circle cx="390" cy="148" r="1.6" fill="#7fc3ff"/></g>
+      <g><circle cx="330" cy="330" r="22" class="net-node"/><path d="M318 338 L330 322 L342 338 Z M322 338 V344 H338 V338" fill="#0d2b45"/></g>
+      <g><circle cx="140" cy="290" r="22" class="net-node"/><circle cx="140" cy="284" r="6" fill="#0d2b45"/><path d="M128 302 Q140 288 152 302 Z" fill="#0d2b45"/></g>
+      <g class="net-pulse"><circle cx="110" cy="150" r="30" fill="none" stroke="#7fc3ff"/><circle cx="330" cy="330" r="30" fill="none" stroke="#7fc3ff"/></g>
+      <text x="110" y="192" text-anchor="middle" font-size="12" fill="#cfe0ef">Computer</text>
+      <text x="390" y="182" text-anchor="middle" font-size="12" fill="#cfe0ef">Smartphone</text>
+      <text x="330" y="372" text-anchor="middle" font-size="12" fill="#cfe0ef">Bank / firm</text>
+      <text x="140" y="332" text-anchor="middle" font-size="12" fill="#cfe0ef">Person</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 1. MEANING ============ -->
+<section class="block" id="meaning">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">1 · MEANING</span>
+      <h2>What is cyber space?</h2>
+      <p>Cyber space is the global, virtual environment created by interconnected computers, networks, software and data, in which people communicate, transact and store information.</p>
+    </div>
+
+    <div class="grid g2 reveal">
+      <div>
+        <p>When you send money on UPI, nothing physical moves. No cash leaves your pocket, and no clerk carries a cheque. Instead, a few kilobytes of data travel from your phone through mobile towers, optical fibre and bank servers, and the balances in two databases change. The "place" where all of this happens is <strong>cyber space</strong>.</p>
+        <p>Cyber space is <em>man-made</em>. Unlike land or the oceans, it exists only because people built hardware, wrote software and agreed on common rules (protocols) for exchanging data. It therefore keeps growing and changing as technology changes.</p>
+        <p class="keyline">Think of cyber space as a parallel marketplace, meeting room, library and post office, open to the whole world at once.</p>
+      </div>
+      <!-- Illustration: physical world vs cyber space -->
+      <svg viewBox="0 0 460 300" role="img" aria-label="Comparison of a physical market and cyber space">
+        <rect x="0" y="0" width="460" height="300" rx="14" fill="#fff" stroke="#dde3ea"/>
+        <text x="115" y="32" text-anchor="middle" font-weight="700" fill="#1b2430">Physical market</text>
+        <text x="345" y="32" text-anchor="middle" font-weight="700" fill="#0e8a87">Cyber space</text>
+        <line x1="230" y1="20" x2="230" y2="280" stroke="#dde3ea" stroke-dasharray="5 5"/>
+        <!-- shop -->
+        <rect x="55" y="80" width="120" height="80" fill="#fff3dd" stroke="#f0a020" stroke-width="2"/>
+        <path d="M45 80 L115 50 L185 80 Z" fill="#f0a020"/>
+        <rect x="100" y="120" width="30" height="40" fill="#f0a020"/>
+        <circle cx="70" cy="200" r="10" fill="#4a5666"/><rect x="62" y="212" width="16" height="26" rx="5" fill="#4a5666"/>
+        <circle cx="160" cy="200" r="10" fill="#4a5666"/><rect x="152" y="212" width="16" height="26" rx="5" fill="#4a5666"/>
+        <rect x="100" y="218" width="30" height="14" rx="3" fill="#2e9d5b"/><text x="115" y="229" text-anchor="middle" font-size="10" fill="#fff">₹</text>
+        <text x="115" y="268" text-anchor="middle" font-size="12" fill="#4a5666">Fixed place, hours, cash</text>
+        <!-- cyber -->
+        <circle cx="345" cy="135" r="30" fill="#e3f4f3" stroke="#0e8a87" stroke-width="2"/>
+        <text x="345" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#0e8a87">Network</text>
+        <g stroke="#0e8a87" stroke-width="1.5">
+          <line x1="345" y1="105" x2="345" y2="70"/><line x1="375" y1="135" x2="420" y2="135"/>
+          <line x1="315" y1="135" x2="270" y2="135"/><line x1="345" y1="165" x2="345" y2="205"/>
+          <line x1="366" y1="114" x2="400" y2="85"/><line x1="324" y1="156" x2="290" y2="190"/>
+        </g>
+        <rect x="333" y="50" width="24" height="20" rx="3" fill="#163d5f"/>
+        <rect x="420" y="124" width="16" height="24" rx="3" fill="#163d5f"/>
+        <rect x="250" y="124" width="20" height="24" rx="3" fill="#163d5f"/>
+        <rect x="333" y="205" width="24" height="20" rx="3" fill="#163d5f"/>
+        <rect x="398" y="72" width="16" height="22" rx="3" fill="#163d5f"/>
+        <rect x="278" y="188" width="16" height="22" rx="3" fill="#163d5f"/>
+        <circle r="4" fill="#f0a020"><animate attributeName="cx" values="345;345;420;345" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="70;135;135;135" dur="3s" repeatCount="indefinite"/></circle>
+        <text x="345" y="268" text-anchor="middle" font-size="12" fill="#4a5666">Everywhere, 24 × 7, data</text>
+      </svg>
+    </div>
+
+    <div class="callout econ reveal">
+      <strong class="tag">Economics lens</strong>
+      A market is any arrangement that lets buyers and sellers exchange. Cyber space is the largest market arrangement ever built: it removes distance and opening hours, and lowers the cost of finding a buyer or a seller almost to zero.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. HISTORY ============ -->
+<section class="block" id="history">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">2 · HISTORY</span>
+      <h2>How cyber space grew</h2>
+      <p>Click each year to see what happened and why it matters.</p>
+    </div>
+    <div class="timeline reveal" id="timeline"></div>
+    <div class="card t-detail reveal" id="tDetail"></div>
+  </div>
+</section>
+
+<!-- ============ 3. DEFINITIONS ============ -->
+<section class="block" id="definitions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">3 · DEFINITIONS</span>
+      <h2>Three ways to define cyber space</h2>
+      <p>Different people look at cyber space from different angles. A good exam answer mentions all three.</p>
+    </div>
+    <div class="reveal">
+      <div class="tabs" data-tabs="def">
+        <button class="active" data-tab="general">General</button>
+        <button data-tab="legal">Legal (India)</button>
+        <button data-tab="strategic">Strategic</button>
+      </div>
+      <div class="tab-panel active" data-group="def" data-panel="general">
+        <div class="grid g2">
+          <div class="card">
+            <h3>A man-made, borderless domain</h3>
+            <p>Cyber space is the interdependent network of information technology infrastructure, including the internet, telecommunication networks, computer systems and embedded processors, together with the information stored in them and the people who use them.</p>
+          </div>
+          <div class="card">
+            <h3>Four key words to remember</h3>
+            <ul>
+              <li><strong>Virtual:</strong> it has no physical location you can visit.</li>
+              <li><strong>Interconnected:</strong> it exists only because devices are linked.</li>
+              <li><strong>Global:</strong> it ignores national borders.</li>
+              <li><strong>Human:</strong> it includes the users, not only the machines.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" data-group="def" data-panel="legal">
+        <div class="card">
+          <h3>The Information Technology Act, 2000</h3>
+          <p>India's IT Act does not define the word "cyber space". Instead, Section 2(1) defines the building blocks of cyber space, and the Act governs activity that uses them:</p>
+          <div class="table-scroll">
+          <table class="nice">
+            <tr><th>Term in the Act</th><th>Plain meaning</th></tr>
+            <tr><td>Computer</td><td>Any electronic, magnetic or optical device that processes data using logic, arithmetic and memory functions</td></tr>
+            <tr><td>Computer network</td><td>Computers connected to each other, by cable, wireless or satellite</td></tr>
+            <tr><td>Computer resource</td><td>A computer, a computer system or network, data, a database or software</td></tr>
+            <tr><td>Electronic record</td><td>Data, a record, an image or sound stored or sent in electronic form</td></tr>
+          </table>
+          </div>
+          <p style="margin-top:14px">Because of these definitions, an electronic record can be legal evidence, a digital signature is as valid as a handwritten one, and damage to a "computer resource" is a punishable offence.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-group="def" data-panel="strategic">
+        <div class="grid g2">
+          <div class="card">
+            <h3>The fifth domain</h3>
+            <p>Defence planners describe five domains in which a country must be secure: <strong>land, sea, air, outer space and cyber space</strong>. NATO formally recognised cyber space as a domain of operations in 2016.</p>
+            <p>An attack on a power grid, a stock exchange or a payment system can hurt a country without a single soldier crossing its border.</p>
+          </div>
+          <svg viewBox="0 0 360 240" role="img" aria-label="The five domains: land, sea, air, space and cyber space">
+            <rect width="360" height="240" rx="14" fill="#fff" stroke="#dde3ea"/>
+            <g font-size="13" font-weight="700" text-anchor="middle">
+              <circle cx="60" cy="90" r="34" fill="#e4f5ea"/><text x="60" y="95" fill="#2e9d5b">Land</text>
+              <circle cx="130" cy="160" r="34" fill="#e3eefb"/><text x="130" y="165" fill="#1f6fb2">Sea</text>
+              <circle cx="180" cy="70" r="34" fill="#ecebfb"/><text x="180" y="75" fill="#6b5bd2">Air</text>
+              <circle cx="230" cy="160" r="34" fill="#f2f4f7"/><text x="230" y="165" fill="#4a5666">Space</text>
+              <circle cx="300" cy="90" r="40" fill="#fff3dd" stroke="#f0a020" stroke-width="3"><animate attributeName="r" values="38;43;38" dur="2.2s" repeatCount="indefinite"/></circle>
+              <text x="300" y="95" fill="#9a5b00">Cyber</text>
+            </g>
+            <text x="180" y="222" text-anchor="middle" font-size="12" fill="#7a8696">Cyber space runs through all the others</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. FEATURES ============ -->
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">4 · FEATURES</span>
+      <h2>Seven features of cyber space</h2>
+      <p>Click a card to flip it and see what the feature means for the economy. Notice that every feature cuts both ways: it helps honest business and it helps criminals.</p>
+    </div>
+    <div class="grid g4 reveal" id="featureGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 5. LAYERS ============ -->
+<section class="block" id="layers">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">5 · COMPONENTS</span>
+      <h2>The four layers of cyber space</h2>
+      <p>Cyber space is easiest to understand as a stack of layers, like floors in a building. Each layer depends on the one below it. Click a layer to explore it.</p>
+    </div>
+    <div class="layers-wrap reveal">
+      <div class="layer-stack" id="layerStack">
+        <button class="layer l-human" data-layer="human"><div><span class="n">LAYER 4</span><br><strong>Human (persona) layer</strong></div><span>Users and identities</span></button>
+        <button class="layer l-data" data-layer="data"><div><span class="n">LAYER 3</span><br><strong>Data (information) layer</strong></div><span>The content</span></button>
+        <button class="layer l-logical" data-layer="logical"><div><span class="n">LAYER 2</span><br><strong>Logical layer</strong></div><span>Software and protocols</span></button>
+        <button class="layer l-physical" data-layer="physical"><div><span class="n">LAYER 1</span><br><strong>Physical layer</strong></div><span>Hardware and cables</span></button>
+      </div>
+      <div class="card layer-info" id="layerInfo"></div>
+    </div>
+    <div class="callout reveal">
+      <strong class="tag">Remember</strong>
+      An attack can target any layer. Cutting an undersea cable hits the physical layer; a virus hits the logical layer; a data leak hits the data layer; a fake call asking for your OTP hits the human layer. Most frauds in India target the human layer, because people are easier to trick than machines.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. UPI JOURNEY ============ -->
+<section class="block" id="upi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">6 · CYBER SPACE IN ACTION</span>
+      <h2>Journey of a ₹500 UPI payment</h2>
+      <p>You scan a shopkeeper's QR code and pay ₹500. It takes about two seconds. Press <strong>Play</strong> to follow the money through cyber space, or step through it yourself.</p>
+    </div>
+    <div class="journey reveal">
+      <svg viewBox="0 0 900 300" id="upiSvg" role="img" aria-label="Animated path of a UPI payment from phone to shopkeeper through banks and NPCI">
+        <path class="j-path" id="jp0" d="M135 190 H230"/>
+        <path class="j-path" id="jp1" d="M360 190 H395"/>
+        <path class="j-path" id="jp2" d="M460 158 V112"/>
+        <path class="j-path" id="jp3" d="M525 190 H565"/>
+        <path class="j-path" id="jp4" d="M695 190 H760"/>
+        <g class="j-node" data-n="0"><rect x="15" y="158" width="120" height="64" rx="10"/><text x="75" y="186" text-anchor="middle">Your phone</text><text class="sub" x="75" y="204" text-anchor="middle">UPI app, PIN entered</text></g>
+        <g class="j-node" data-n="1"><rect x="230" y="158" width="130" height="64" rx="10"/><text x="295" y="186" text-anchor="middle">Payment app</text><text class="sub" x="295" y="204" text-anchor="middle">and its partner bank</text></g>
+        <g class="j-node" data-n="2"><rect x="395" y="158" width="130" height="64" rx="10"/><text x="460" y="186" text-anchor="middle">NPCI UPI switch</text><text class="sub" x="460" y="204" text-anchor="middle">routes every request</text></g>
+        <g class="j-node" data-n="3"><rect x="395" y="48" width="130" height="64" rx="10"/><text x="460" y="76" text-anchor="middle">Your bank</text><text class="sub" x="460" y="94" text-anchor="middle">checks PIN, debits ₹500</text></g>
+        <g class="j-node" data-n="4"><rect x="565" y="158" width="130" height="64" rx="10"/><text x="630" y="186" text-anchor="middle">Shop's bank</text><text class="sub" x="630" y="204" text-anchor="middle">credits ₹500</text></g>
+        <g class="j-node" data-n="5"><rect x="760" y="158" width="125" height="64" rx="10"/><text x="822" y="186" text-anchor="middle">Shopkeeper</text><text class="sub" x="822" y="204" text-anchor="middle">"₹500 received"</text></g>
+        <text x="450" y="270" text-anchor="middle" font-size="13" fill="#7a8696">Data travels over mobile towers, optical fibre and data centres (physical layer) using encrypted protocols (logical layer)</text>
+        <circle id="coin" r="11" cx="75" cy="158" fill="#f0a020" stroke="#fff" stroke-width="3"/>
+        <text id="coinTxt" x="75" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#3b2500">₹</text>
+      </svg>
+      <div class="btn-row">
+        <button class="btn" id="upiPlay">▶ Play</button>
+        <button class="btn ghost small" id="upiPrev">◀ Back</button>
+        <button class="btn ghost small" id="upiNext">Next ▶</button>
+      </div>
+      <div class="card step-text" id="upiText"></div>
+    </div>
+    <div class="callout econ reveal">
+      <strong class="tag">Economics lens</strong>
+      UPI handled about 17,000 crore (172 billion) transactions in 2024 (approximate, NPCI). Each one would once have needed cash, a cheque or a bank visit. By cutting the cost of a payment to almost zero, cyber space brought millions of small traders and customers into the formal financial system. That is <strong>financial inclusion</strong> driven by lower transaction costs.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ECONOMY ============ -->
+<section class="block" id="economy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">7 · CYBER SPACE AND THE ECONOMY</span>
+      <h2>Why a network becomes more valuable as it grows</h2>
+      <p>Metcalfe's law says the value of a network grows roughly with the square of its number of users, because every new user can connect with every existing user. Move the slider to add users.</p>
+    </div>
+    <div class="metcalfe reveal">
+      <div>
+        <div class="slider-row">
+          <label for="users"><strong>Users</strong></label>
+          <input type="range" id="users" min="2" max="24" value="5">
+          <span class="big-num" id="uCount">5</span>
+        </div>
+        <div class="stat-row">
+          <div><span class="big-num" id="links">10</span><small>possible connections</small></div>
+          <div><span class="big-num" id="perUser" style="color:var(--amber)">2.0</span><small>connections per user</small></div>
+        </div>
+        <p style="margin-top:16px">Possible connections = n(n − 1) / 2. Doubling users from 10 to 20 raises connections from 45 to 190, more than four times.</p>
+        <p class="keyline" style="font-size:1.05rem">This is a <em>network externality</em>: each new user adds value for everyone else. It explains why WhatsApp, UPI and Amazon grew so fast, and why one platform often dominates a market.</p>
+      </div>
+      <svg id="metcalfeSvg" viewBox="0 0 400 320" role="img" aria-label="Network diagram that grows as users are added"></svg>
+    </div>
+
+    <h3 style="margin-top:44px" class="reveal">Five ways cyber space changes the economy</h3>
+    <div class="grid g3 reveal" style="margin-top:14px">
+      <div class="card"><h3>Lower transaction costs</h3><p>Searching, comparing prices, bargaining and paying all cost less online. Ronald Coase showed that firms and markets are shaped by these costs.</p></div>
+      <div class="card"><h3>Less information asymmetry</h3><p>Online reviews, price comparison and credit scores tell buyers and lenders more about sellers and borrowers, so markets work better.</p></div>
+      <div class="card"><h3>Digital public infrastructure</h3><p>Aadhaar (identity), UPI (payments), DigiLocker (documents), GSTN (tax) and ONDC (commerce) are India's public "roads" in cyber space.</p></div>
+      <div class="card"><h3>Services exports</h3><p>IT and IT-enabled services are among India's largest export earners, and they depend entirely on cyber space.</p></div>
+      <div class="card"><h3>New business models</h3><p>Platforms, the gig economy (Swiggy, Ola, Urban Company), online education and fintech exist only because of cyber space.</p></div>
+      <div class="card"><h3>Scale for small firms</h3><p>A weaver in Varanasi can sell to a buyer in Canada. Cyber space lets small producers reach national and global markets.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. BALANCE ============ -->
+<section class="block" id="balance">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">8 · ADVANTAGES AND RISKS</span>
+      <h2>Weighing the benefits against the risks</h2>
+      <p>Click items on either side to put them on the scale. Cyber space is not good or bad in itself; society gains only if the benefits outweigh the risks, and security is what keeps the risks down.</p>
+    </div>
+    <div class="scale-wrap reveal">
+      <ul class="scale-list adv" id="advList">
+        <li>Faster communication and trade</li>
+        <li>Financial inclusion through digital payments</li>
+        <li>Access to education, health and government services</li>
+        <li>New jobs and start-ups</li>
+        <li>Lower transaction costs</li>
+      </ul>
+      <svg viewBox="0 0 300 230" role="img" aria-label="Balance scale comparing advantages and risks">
+        <rect x="140" y="70" width="20" height="130" fill="#4a5666"/>
+        <rect x="95" y="196" width="110" height="14" rx="4" fill="#4a5666"/>
+        <g id="beam">
+          <rect x="30" y="64" width="240" height="10" rx="5" fill="#0d2b45"/>
+          <circle cx="150" cy="70" r="9" fill="#f0a020"/>
+          <g id="panL"><line x1="45" y1="74" x2="25" y2="130" stroke="#7a8696"/><line x1="45" y1="74" x2="65" y2="130" stroke="#7a8696"/><path d="M15 130 H75 Q70 150 45 150 Q20 150 15 130 Z" fill="#2e9d5b"/><text id="advN" x="45" y="145" text-anchor="middle" font-weight="800" fill="#fff" font-size="14">0</text></g>
+          <g id="panR"><line x1="255" y1="74" x2="235" y2="130" stroke="#7a8696"/><line x1="255" y1="74" x2="275" y2="130" stroke="#7a8696"/><path d="M225 130 H285 Q280 150 255 150 Q230 150 225 130 Z" fill="#d64545"/><text id="riskN" x="255" y="145" text-anchor="middle" font-weight="800" fill="#fff" font-size="14">0</text></g>
+        </g>
+        <text x="45" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9d5b">Advantages</text>
+        <text x="255" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#d64545">Risks</text>
+      </svg>
+      <ul class="scale-list risk" id="riskList">
+        <li>Cybercrime and online fraud</li>
+        <li>Loss of privacy and data misuse</li>
+        <li>Misinformation and fake news</li>
+        <li>Cyberbullying and harassment</li>
+        <li>Dependence on systems that can fail</li>
+      </ul>
+    </div>
+    <div class="callout warn reveal">
+      <strong class="tag">Link to the next topics</strong>
+      The same features that make cyber space valuable (speed, scale, anonymity, low cost) make it attractive to criminals. That is why the rest of this unit studies information systems, the rise of cybercrime and its cost to business.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUMMARY + QUIZ ============ -->
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">9 · REVISE</span>
+      <h2>Summary and quick quiz</h2>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="card">
+        <h3>Key points</h3>
+        <ul>
+          <li>Cyber space is a man-made, global, virtual domain of networks, devices, data and users.</li>
+          <li>The word comes from William Gibson's science fiction (1982, popularised by <em>Neuromancer</em> in 1984).</li>
+          <li>India's IT Act, 2000 defines its building blocks: computer, network, computer resource, electronic record.</li>
+          <li>Features: borderless, anonymous, fast, always on, intangible, interdependent, low cost of entry.</li>
+          <li>Four layers: physical, logical, data, human.</li>
+          <li>Economically, it cuts transaction costs, reduces information asymmetry and creates network effects.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Exam practice</h3>
+        <ol>
+          <li>Define cyber space. Explain any five of its features. <em>(5 marks)</em></li>
+          <li>Describe the layers of cyber space with examples. <em>(5 marks)</em></li>
+          <li>"Cyber space is basic economic infrastructure." Discuss with reference to India. <em>(10 marks)</em></li>
+          <li>Explain network externalities using Metcalfe's law. <em>(5 marks)</em></li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:36px">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+    <div class="quiz-score" id="quizScore"></div>
+    <div class="pager" style="margin-top:30px">
+      <a class="btn ghost" href="index.html">◀ All topics</a>
+      <a class="btn" href="information-systems.html">Next: Information Systems ▶</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Learning material for BSc Economics, Fundamentals of Cyber Security, Unit 1. Figures marked approximate should be checked against the latest official source before use in exams or projects.
+  </div>
+</footer>
+
+<script>
+window.QUIZ = [
+  { q: "Who first used the word \"cyberspace\"?", options: ["Tim Berners-Lee", "William Gibson", "Bill Gates", "Ronald Coase"], answer: 1, why: "The science fiction writer William Gibson coined it in 1982 and made it famous in his 1984 novel Neuromancer. Tim Berners-Lee invented the World Wide Web." },
+  { q: "Which feature of cyber space makes it hard for police to catch offenders in another country?", options: ["Speed", "Intangibility", "Borderless nature", "Always on"], answer: 2, why: "Data crosses national borders in seconds, but police powers stop at the border. This creates jurisdiction problems." },
+  { q: "A fraudster calls you pretending to be from your bank and asks for your OTP. Which layer of cyber space is being attacked?", options: ["Physical layer", "Logical layer", "Data layer", "Human layer"], answer: 3, why: "The attacker is tricking a person, not breaking a machine. This is social engineering, an attack on the human layer." },
+  { q: "If a network has 10 users, how many possible two-way connections are there?", options: ["10", "20", "45", "100"], answer: 2, why: "n(n − 1) / 2 = 10 × 9 / 2 = 45." },
+  { q: "Which Indian law gives legal recognition to electronic records?", options: ["Companies Act, 2013", "Information Technology Act, 2000", "RBI Act, 1934", "Consumer Protection Act, 2019"], answer: 1, why: "The IT Act, 2000 gives legal recognition to electronic records and digital signatures and defines cyber offences." },
+  { q: "Which organisation routes UPI payments between banks?", options: ["SEBI", "NPCI", "CERT-In", "TRAI"], answer: 1, why: "The National Payments Corporation of India (NPCI) runs the UPI switch that connects all participating banks." }
+];
+</script>
+<script src="js/common.js?v=3"></script>
+<script src="js/cyberspace.js?v=3"></script>
+</body>
+</html>

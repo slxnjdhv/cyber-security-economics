@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conceptual Framework of Information Systems | Cyber Security for Economics</title>
+<meta name="description" content="An interactive lesson on information systems for BSc Economics students: data and information, the input-process-output cycle, components, types of systems and the CIA triad.">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav">
+      <a href="#meaning">Meaning</a>
+      <a href="#dikw">Data → Info</a>
+      <a href="#system">System</a>
+      <a href="#cycle">IPO cycle</a>
+      <a href="#components">Components</a>
+      <a href="#types">Types</a>
+      <a href="#cia">CIA triad</a>
+      <a href="#econ">Economics</a>
+      <a href="#quiz-sec">Quiz</a>
+    </nav>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 1 · Topic 2</span>
+      <h1>Conceptual Framework of Information Systems</h1>
+      <p class="lead">A railway booking site, a bank's ATM network and the GST portal all do the same basic job: they turn raw data into information that people use to make decisions. This lesson explains how, and why protecting these systems is the whole point of cyber security.</p>
+      <div class="chips">
+        <span class="chip">About 35 minutes</span>
+        <span class="chip">8 interactive activities</span>
+        <span class="chip">Sorting game and quiz</span>
+      </div>
+    </div>
+    <!-- Animated illustration: data in, information out -->
+    <svg class="hero-art" viewBox="0 0 500 380" role="img" aria-label="Animation of raw data entering a system and coming out as a chart">
+      <defs>
+        <path id="inPath" d="M20 190 C 90 190, 110 190, 190 190"/>
+        <path id="outPath" d="M310 190 C 380 190, 400 190, 470 190"/>
+      </defs>
+      <!-- incoming data bits -->
+      <g font-family="Consolas, monospace" font-size="13" fill="#7fc3ff">
+        <text><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#inPath"/></animateMotion>101</text>
+        <text><animateMotion dur="3s" begin="-1s" repeatCount="indefinite"><mpath href="#inPath"/></animateMotion>₹350</text>
+        <text><animateMotion dur="3s" begin="-2s" repeatCount="indefinite"><mpath href="#inPath"/></animateMotion>5kg</text>
+      </g>
+      <text x="70" y="150" text-anchor="middle" fill="#cfe0ef" font-size="13">Raw data</text>
+      <!-- system box with gears -->
+      <rect x="190" y="110" width="120" height="160" rx="16" fill="#163d5f" stroke="#7fc3ff" stroke-width="2"/>
+      <g transform="translate(250 170)">
+        <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+          <circle r="22" fill="none" stroke="#f0a020" stroke-width="8" stroke-dasharray="8 6"/><circle r="10" fill="#f0a020"/></g>
+      </g>
+      <g transform="translate(272 218)">
+        <g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="4s" repeatCount="indefinite"/>
+          <circle r="14" fill="none" stroke="#7fe0d8" stroke-width="6" stroke-dasharray="6 5"/><circle r="6" fill="#7fe0d8"/></g>
+      </g>
+      <text x="250" y="295" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="14">Information system</text>
+      <!-- outgoing chart -->
+      <g transform="translate(360 120)">
+        <rect width="120" height="110" rx="10" fill="#ffffff"/>
+        <rect x="16" y="70" width="16" height="25" fill="#0e8a87"><animate attributeName="height" values="5;25;25" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="90;70;70" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="40" y="50" width="16" height="45" fill="#0e8a87"><animate attributeName="height" values="5;45;45" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="90;50;50" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="64" y="38" width="16" height="57" fill="#0e8a87"><animate attributeName="height" values="5;57;57" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="90;38;38" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="88" y="20" width="16" height="75" fill="#f0a020"><animate attributeName="height" values="5;75;75" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="90;20;20" dur="3s" repeatCount="indefinite"/></rect>
+      </g>
+      <text x="420" y="255" text-anchor="middle" fill="#cfe0ef" font-size="13">Information</text>
+      <path d="M312 190 H355" stroke="#7fc3ff" stroke-width="2" marker-end="url(#ah)"/>
+      <path d="M150 190 H186" stroke="#7fc3ff" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 1. MEANING ============ -->
+<section class="block" id="meaning">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">1 · MEANING</span>
+      <h2>What is an information system?</h2>
+      <p>An information system (IS) is an organised combination of people, hardware, software, data, networks and procedures that collects, processes, stores and distributes information to support decision-making and control in an organisation.</p>
+    </div>
+    <div class="grid g2 reveal">
+      <div>
+        <p>Notice three things in this definition.</p>
+        <ol>
+          <li><strong>It is a combination.</strong> A computer alone is not an information system. You also need data, software, people who use it and rules for how to use it.</li>
+          <li><strong>It has a purpose.</strong> The system exists to help someone decide or control something: how much stock to order, whether to give a loan, how much tax is due.</li>
+          <li><strong>It need not be digital.</strong> A shopkeeper's handwritten ledger is an information system too. Computers simply make it faster, larger and cheaper, and also open to cyber attack.</li>
+        </ol>
+        <p class="keyline">Cyber security exists to protect information systems. To understand what we protect, we first need to understand how these systems work.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>IRCTC</h3><p>Books more than 10 lakh railway tickets on a busy day; seat data must be correct to the second.</p></div>
+        <div class="card"><h3>ATM network</h3><p>Checks your PIN and balance and updates your account in seconds.</p></div>
+        <div class="card"><h3>GST Network</h3><p>Matches invoices of crores of businesses to calculate tax and input credit.</p></div>
+        <div class="card"><h3>Kirana billing app</h3><p>Scans items, prints bills, accepts UPI and tracks stock for a small shop.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. DIKW ============ -->
+<section class="block" id="dikw">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">2 · DATA, INFORMATION, KNOWLEDGE</span>
+      <h2>From raw facts to wise decisions</h2>
+      <p>Data and information are not the same thing. The DIKW pyramid shows how value is added at each step. Click a level to see an example from a kirana (grocery) shop.</p>
+    </div>
+    <div class="dikw reveal">
+      <svg viewBox="0 0 400 330" role="img" aria-label="DIKW pyramid: data, information, knowledge, wisdom">
+        <g class="dikw-level" data-k="w"><polygon points="200,15 245,90 155,90" fill="#6b5bd2"/><text x="200" y="74" text-anchor="middle" font-size="13">Wisdom</text></g>
+        <g class="dikw-level" data-k="k"><polygon points="155,94 245,94 290,169 110,169" fill="#1f6fb2"/><text x="200" y="138" text-anchor="middle">Knowledge</text></g>
+        <g class="dikw-level" data-k="i"><polygon points="110,173 290,173 335,248 65,248" fill="#0e8a87"/><text x="200" y="217" text-anchor="middle">Information</text></g>
+        <g class="dikw-level" data-k="d"><polygon points="65,252 335,252 380,327 20,327" fill="#4b5563"/><text x="200" y="296" text-anchor="middle">Data</text></g>
+      </svg>
+      <div class="card" id="dikwInfo"></div>
+    </div>
+
+    <h3 style="margin-top:44px" class="reveal">Watch data become information</h3>
+    <div class="transform-demo reveal">
+      <p style="margin-top:0">Here are a week's raw sales slips from the kirana shop. On their own they say little. Press the button to let the information system process them.</p>
+      <div class="raw-bills" id="rawBills"></div>
+      <div class="btn-row"><button class="btn" id="processBtn">⚙ Process the data</button><button class="btn ghost small" id="resetBtn">Reset</button></div>
+      <div class="bars" id="bars"></div>
+      <div class="bar-labels" id="barLabels"></div>
+      <div class="insight" id="insight">Knowledge: rice sales are highest and rising before the festival. Decision: order 50 kg more rice this week.</div>
+    </div>
+
+    <h3 style="margin-top:44px" class="reveal">Qualities of good information</h3>
+    <p class="reveal">Information is valuable only if it has these qualities. Remember them with the word <strong>"ACTRC"</strong>.</p>
+    <div class="grid g3 reveal">
+      <div class="card"><h3>Accurate</h3><p>Free from errors. A wrong stock figure leads to the wrong order.</p></div>
+      <div class="card"><h3>Complete</h3><p>Contains everything needed. Sales without returns overstate revenue.</p></div>
+      <div class="card"><h3>Timely</h3><p>Available when the decision is made. Yesterday's share price is useless to a trader today.</p></div>
+      <div class="card"><h3>Relevant</h3><p>Related to the decision at hand. A CEO does not need every bill, only the summary.</p></div>
+      <div class="card"><h3>Cost-effective</h3><p>Worth more than it costs to produce. Collecting data has a cost; its value must exceed it.</p></div>
+      <div class="card"><h3>Secure and verifiable</h3><p>Protected from tampering and traceable to its source. This is where cyber security comes in.</p></div>
+    </div>
+    <div class="callout econ reveal">
+      <strong class="tag">Economics lens</strong>
+      Information is an <strong>economic good</strong>. It costs money to produce, it has value because it reduces uncertainty, and it has unusual properties: it can be copied at almost zero cost and one person's use does not reduce another's (it is <em>non-rival</em>). The <strong>value of information</strong> equals the improvement in the outcome of a decision made with it compared with one made without it.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. SYSTEM CONCEPTS ============ -->
+<section class="block" id="system">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">3 · SYSTEM CONCEPTS</span>
+      <h2>What makes something a "system"?</h2>
+      <p>A system is a set of interrelated parts working together towards a common goal. Information systems borrow their vocabulary from general systems theory.</p>
+    </div>
+    <div class="grid g2 reveal">
+      <svg viewBox="0 0 460 320" role="img" aria-label="A system with subsystems inside a boundary, surrounded by its environment">
+        <rect x="5" y="5" width="450" height="310" rx="16" fill="#fff3dd" stroke="#f0a020" stroke-dasharray="6 5"/>
+        <text x="20" y="30" font-weight="700" fill="#9a5b00" font-size="14">Environment</text>
+        <text x="20" y="48" fill="#9a5b00" font-size="12">customers · suppliers · government · competitors · banks</text>
+        <rect x="70" y="70" width="320" height="200" rx="16" fill="#ffffff" stroke="#0d2b45" stroke-width="3"/>
+        <text x="230" y="95" text-anchor="middle" font-weight="700" fill="#0d2b45">System (the firm) · boundary</text>
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <rect x="95" y="115" width="120" height="56" rx="10" fill="#e3f4f3"/><text x="155" y="148" fill="#0e8a87">Sales subsystem</text>
+          <rect x="245" y="115" width="120" height="56" rx="10" fill="#e3f4f3"/><text x="305" y="148" fill="#0e8a87">Finance subsystem</text>
+          <rect x="95" y="190" width="120" height="56" rx="10" fill="#e3f4f3"/><text x="155" y="223" fill="#0e8a87">Production</text>
+          <rect x="245" y="190" width="120" height="56" rx="10" fill="#e3f4f3"/><text x="305" y="223" fill="#0e8a87">HR subsystem</text>
+        </g>
+        <g stroke="#0e8a87" stroke-width="2"><line x1="215" y1="143" x2="245" y2="143"/><line x1="155" y1="171" x2="155" y2="190"/><line x1="305" y1="171" x2="305" y2="190"/><line x1="215" y1="218" x2="245" y2="218"/></g>
+        <g stroke="#f0a020" stroke-width="2.5" fill="none">
+          <path d="M20 160 H68"><animate attributeName="stroke-dashoffset" values="20;0" dur="1s" repeatCount="indefinite"/></path>
+          <path d="M392 160 H440"/>
+        </g>
+        <text x="22" y="180" font-size="11" fill="#9a5b00">orders in</text>
+        <text x="395" y="180" font-size="11" fill="#9a5b00">goods out</text>
+        <circle r="5" fill="#f0a020"><animate attributeName="cx" values="20;68" dur="1.6s" repeatCount="indefinite"/><animate attributeName="cy" values="160;160" dur="1.6s" repeatCount="indefinite"/></circle>
+        <circle r="5" fill="#f0a020"><animate attributeName="cx" values="392;440" dur="1.6s" repeatCount="indefinite"/><animate attributeName="cy" values="160;160" dur="1.6s" repeatCount="indefinite"/></circle>
+      </svg>
+      <div>
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td><strong>Subsystem</strong></td><td>A smaller system inside a bigger one (sales, finance, HR inside a firm).</td></tr>
+          <tr><td><strong>Boundary</strong></td><td>The line that separates the system from everything outside it.</td></tr>
+          <tr><td><strong>Environment</strong></td><td>Everything outside the boundary that affects the system: customers, suppliers, government, competitors.</td></tr>
+          <tr><td><strong>Interface</strong></td><td>The point where two systems or subsystems connect and exchange data.</td></tr>
+          <tr><td><strong>Open system</strong></td><td>Exchanges inputs and outputs with its environment. Every business IS is open.</td></tr>
+          <tr><td><strong>Closed system</strong></td><td>Has no exchange with its environment. Rare in practice.</td></tr>
+        </table>
+        </div>
+        <div class="callout warn">
+          <strong class="tag">Security link</strong>
+          Every interface is a possible entry point for an attacker. The more open a system is (online customers, suppliers, cloud services), the larger its "attack surface".
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. IPO CYCLE ============ -->
+<section class="block" id="cycle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">4 · THE BASIC FRAMEWORK</span>
+      <h2>Input → Processing → Output, with storage and feedback</h2>
+      <p>Every information system, from a kirana app to the GST Network, follows the same cycle. Choose an example and press <strong>Run the cycle</strong>, or click any stage.</p>
+    </div>
+    <div class="pill-select reveal" id="ipoExamples">
+      <button class="active" data-ex="kirana">Kirana shop billing</button>
+      <button data-ex="atm">ATM withdrawal</button>
+      <button data-ex="irctc">IRCTC ticket booking</button>
+      <button data-ex="gst">GST return filing</button>
+    </div>
+    <div class="ipo reveal">
+      <svg viewBox="0 0 620 440" id="ipoSvg" role="img" aria-label="Input, processing, output cycle with storage and feedback">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa7b5"/></marker>
+        </defs>
+        <rect x="10" y="10" width="600" height="420" rx="16" fill="none" stroke="#dde3ea" stroke-dasharray="6 5"/>
+        <text x="26" y="34" font-size="12" fill="#7a8696">System boundary · environment outside</text>
+        <!-- arrows -->
+        <path class="ipo-arrow" d="M180 210 H232" marker-end="url(#ah)"/>
+        <path class="ipo-arrow" d="M388 210 H440" marker-end="url(#ah)"/>
+        <path class="ipo-arrow" d="M300 252 V318" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ipo-arrow" d="M520 168 V112 H392" marker-end="url(#ah)" stroke-dasharray="7 5"/>
+        <path class="ipo-arrow" d="M208 112 H100 V168" marker-end="url(#ah)" stroke-dasharray="7 5"/>
+        <!-- boxes -->
+        <g class="ipo-box" data-s="input"><rect x="30" y="170" width="150" height="80" rx="12"/><text x="105" y="205" text-anchor="middle">1. Input</text><text class="sub" x="105" y="225" text-anchor="middle">capture data</text></g>
+        <g class="ipo-box" data-s="process"><rect x="234" y="170" width="152" height="80" rx="12"/><text x="310" y="205" text-anchor="middle">2. Processing</text><text class="sub" x="310" y="225" text-anchor="middle">convert to information</text></g>
+        <g class="ipo-box" data-s="output"><rect x="442" y="170" width="150" height="80" rx="12"/><text x="517" y="205" text-anchor="middle">3. Output</text><text class="sub" x="517" y="225" text-anchor="middle">deliver to users</text></g>
+        <g class="ipo-box" data-s="storage"><rect x="225" y="320" width="170" height="80" rx="12"/><text x="310" y="355" text-anchor="middle">4. Storage</text><text class="sub" x="310" y="375" text-anchor="middle">save for later use</text></g>
+        <g class="ipo-box" data-s="feedback"><rect x="210" y="74" width="180" height="76" rx="12"/><text x="300" y="107" text-anchor="middle">5. Feedback &amp; control</text><text class="sub" x="300" y="127" text-anchor="middle">compare with goals, correct</text></g>
+        <circle id="packet" r="10" cx="105" cy="210" fill="#f0a020" stroke="#fff" stroke-width="3" opacity="0"/>
+      </svg>
+      <div>
+        <div class="card ipo-panel" id="ipoPanel"></div>
+        <div class="btn-row"><button class="btn" id="ipoRun">▶ Run the cycle</button></div>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <strong class="tag">Remember</strong>
+      Feedback is what turns a machine into a <em>control</em> system. Without it, the system just repeats itself; with it, management can compare results with goals and correct course. Economists will recognise the idea from adjustment towards equilibrium.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. COMPONENTS ============ -->
+<section class="block" id="components">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">5 · COMPONENTS</span>
+      <h2>The six components of an information system</h2>
+      <p>Click each part of the wheel. For each component you will see what it is, examples, and the security risk attached to it, because each one is a different way in for an attacker.</p>
+    </div>
+    <div class="wheel-wrap reveal">
+      <svg viewBox="0 0 400 400" id="wheel" role="img" aria-label="Wheel of six information system components"></svg>
+      <div class="card" id="wheelInfo"></div>
+    </div>
+    <div class="callout warn reveal">
+      <strong class="tag">Key insight</strong>
+      People are usually the weakest component. Most successful attacks begin by tricking a person (phishing, fake calls) rather than by breaking a machine. Training users is often the cheapest security investment a firm can make.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. TYPES ============ -->
+<section class="block" id="types">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">6 · TYPES OF INFORMATION SYSTEMS</span>
+      <h2>The information systems pyramid</h2>
+      <p>Different levels of management make different kinds of decisions, so they need different systems. Lower levels handle many routine transactions; higher levels need summaries and "what if" analysis. Click a level.</p>
+    </div>
+    <div class="pyr-wrap reveal">
+      <svg viewBox="0 0 400 340" role="img" aria-label="Pyramid of information systems: EIS, DSS, MIS, TPS">
+        <g class="pyr-level" data-t="eis"><polygon points="200,20 245,95 155,95" fill="#6b5bd2"/><text x="200" y="80" text-anchor="middle" font-size="15">EIS</text></g>
+        <g class="pyr-level" data-t="dss"><polygon points="155,95 245,95 290,170 110,170" fill="#1f6fb2"/><text x="200" y="138" text-anchor="middle" font-size="16">DSS</text></g>
+        <g class="pyr-level" data-t="mis"><polygon points="110,170 290,170 335,245 65,245" fill="#0e8a87"/><text x="200" y="213" text-anchor="middle" font-size="16">MIS</text></g>
+        <g class="pyr-level" data-t="tps"><polygon points="65,245 335,245 380,320 20,320" fill="#4b5563"/><text x="200" y="288" text-anchor="middle" font-size="16">TPS</text></g>
+        <g font-size="11" fill="#7a8696">
+          <text x="262" y="60">Top management</text>
+          <text x="300" y="138">Middle</text>
+          <text x="345" y="213">Middle</text>
+          <text x="20" y="336">Operations: many routine transactions</text>
+        </g>
+      </svg>
+      <div class="card" id="pyrInfo"></div>
+    </div>
+
+    <h3 style="margin-top:40px" class="reveal">Compare them at a glance</h3>
+    <div class="table-scroll reveal">
+      <table class="nice">
+        <tr><th>System</th><th>Users</th><th>Type of decision</th><th>Input</th><th>Output</th></tr>
+        <tr><td><strong>TPS</strong> Transaction Processing System</td><td>Clerks, cashiers, operators</td><td>Structured (routine, rules known)</td><td>Individual transactions</td><td>Receipts, updated records</td></tr>
+        <tr><td><strong>MIS</strong> Management Information System</td><td>Middle managers</td><td>Structured, for planning and control</td><td>Summarised TPS data</td><td>Scheduled and exception reports</td></tr>
+        <tr><td><strong>DSS</strong> Decision Support System</td><td>Managers and analysts</td><td>Semi-structured ("what if")</td><td>TPS/MIS data plus models</td><td>Scenarios, forecasts, simulations</td></tr>
+        <tr><td><strong>EIS</strong> Executive Information System</td><td>CEO, board, senior executives</td><td>Unstructured, strategic</td><td>Internal summaries plus external data</td><td>Dashboards, trends, key indicators</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:40px" class="reveal">Systems that cut across the pyramid</h3>
+    <div class="grid g3 reveal">
+      <div class="card"><h3>ERP</h3><p><strong>Enterprise Resource Planning</strong> links finance, sales, production, HR and purchasing on one shared database (SAP, Oracle, Tally Prime for smaller firms).</p></div>
+      <div class="card"><h3>CRM</h3><p><strong>Customer Relationship Management</strong> stores every interaction with customers to improve sales and service (Salesforce, Zoho CRM).</p></div>
+      <div class="card"><h3>SCM</h3><p><strong>Supply Chain Management</strong> links a firm with its suppliers and distributors to manage inventory and delivery.</p></div>
+      <div class="card"><h3>Expert systems</h3><p>Capture an expert's rules so that non-experts can use them, such as a crop disease diagnosis app for farmers.</p></div>
+      <div class="card"><h3>Office automation</h3><p>Email, word processing, spreadsheets and video calls that make office work faster.</p></div>
+      <div class="card"><h3>AI-based systems</h3><p>Machine learning for credit scoring, fraud detection and chatbots: a modern extension of the DSS idea.</p></div>
+    </div>
+
+    <h3 style="margin-top:44px" class="reveal">Game: which system is it?</h3>
+    <div class="sort-game reveal">
+      <span class="sg-score" id="sgScore">0 / 0</span>
+      <p style="margin-top:0;color:var(--ink-soft)">Read the example and pick the right type of system.</p>
+      <div class="sg-item" id="sgItem"></div>
+      <div class="sg-opts" id="sgOpts">
+        <button data-a="TPS">TPS</button><button data-a="MIS">MIS</button><button data-a="DSS">DSS</button><button data-a="EIS">EIS</button>
+      </div>
+      <div class="sg-feedback" id="sgFeedback"></div>
+      <button class="btn small" id="sgNext" style="display:none">Next example ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. CIA ============ -->
+<section class="block" id="cia">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">7 · GOALS OF INFORMATION SECURITY</span>
+      <h2>The CIA triad</h2>
+      <p>Security protects three properties of an information system. Pick an attack to see which property it breaks.</p>
+    </div>
+    <div class="cia-wrap reveal">
+      <svg viewBox="0 0 400 330" role="img" aria-label="CIA triad: confidentiality, integrity, availability">
+        <polygon points="200,50 60,280 340,280" fill="#e3f4f3" stroke="#0e8a87" stroke-width="3"/>
+        <text x="200" y="200" text-anchor="middle" font-weight="800" fill="#0d2b45" font-size="18">Secure</text>
+        <text x="200" y="222" text-anchor="middle" fill="#4a5666" font-size="13">information</text>
+        <g class="cia-vertex" data-v="C"><circle cx="200" cy="50" r="34" fill="#0e8a87"/><text x="200" y="57" text-anchor="middle" font-weight="800" fill="#fff" font-size="22">C</text><text x="242" y="45" font-size="13" font-weight="700" fill="#0d2b45">Confidentiality</text></g>
+        <g class="cia-vertex" data-v="I"><circle cx="60" cy="280" r="34" fill="#1f6fb2"/><text x="60" y="287" text-anchor="middle" font-weight="800" fill="#fff" font-size="22">I</text><text x="60" y="326" text-anchor="middle" font-size="13" font-weight="700" fill="#0d2b45">Integrity</text></g>
+        <g class="cia-vertex" data-v="A"><circle cx="340" cy="280" r="34" fill="#6b5bd2"/><text x="340" y="287" text-anchor="middle" font-weight="800" fill="#fff" font-size="22">A</text><text x="340" y="326" text-anchor="middle" font-size="13" font-weight="700" fill="#0d2b45">Availability</text></g>
+      </svg>
+      <div>
+        <div class="grid g3" style="margin-bottom:16px">
+          <div class="card" style="padding:14px"><strong style="color:#0e8a87">Confidentiality</strong><br><small>Only authorised people can see the data.</small></div>
+          <div class="card" style="padding:14px"><strong style="color:#1f6fb2">Integrity</strong><br><small>Data is accurate and not changed without permission.</small></div>
+          <div class="card" style="padding:14px"><strong style="color:#6b5bd2">Availability</strong><br><small>Systems and data work when needed.</small></div>
+        </div>
+        <div class="attack-btns" id="attackBtns"></div>
+        <div class="card cia-result" id="ciaResult"><p style="margin:0;color:var(--muted)">Choose an attack above.</p></div>
+      </div>
+    </div>
+    <div class="grid g2 reveal" style="margin-top:22px">
+      <div class="card"><h3>Authentication</h3><p>Proving that a user is who they claim to be: something you <em>know</em> (password, PIN), something you <em>have</em> (phone for OTP), or something you <em>are</em> (fingerprint, face). Using two of these is multi-factor authentication.</p></div>
+      <div class="card"><h3>Non-repudiation</h3><p>A sender cannot later deny having sent a message or signed a document. Digital signatures, recognised under the IT Act, 2000, make this possible, which is why e-contracts and e-filed tax returns are legally binding.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. ECONOMICS ============ -->
+<section class="block" id="econ">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">8 · WHY ECONOMISTS CARE</span>
+      <h2>Information systems through an economist's eyes</h2>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="card"><h3>Lower transaction and coordination costs</h3><p>Ronald Coase argued that firms exist because organising activity inside them can be cheaper than buying everything in the market. Information systems lower the cost of coordinating inside firms (ERP) and between firms (SCM, e-commerce), and so change what firms do in-house and what they outsource.</p></div>
+      <div class="card"><h3>Less information asymmetry</h3><p>George Akerlof's "market for lemons" shows how markets fail when sellers know more than buyers. Credit bureaus such as CIBIL, online reviews and GST invoice matching give the less-informed side more information, so markets work better.</p></div>
+      <div class="card"><h3>Productivity growth</h3><p>Information systems raise output per worker, especially in services. Robert Solow once joked that "you can see the computer age everywhere but in the productivity statistics"; the gains came later, once firms reorganised around the new systems.</p></div>
+      <div class="card"><h3>A new asset to protect</h3><p>Because so much value now sits inside information systems (data, customer trust, digital money), they become targets. Spending on their protection is now a normal cost of doing business, and a failure imposes costs on customers too: a negative externality.</p></div>
+    </div>
+    <div class="callout econ reveal">
+      <strong class="tag">Case study: mobile phones and fish prices in Kerala</strong>
+      Economist Robert Jensen (2007) studied fishermen in Kerala after mobile phones arrived in the late 1990s. Before phones, fishermen could not know which beach market had buyers, so prices varied widely and fish was sometimes thrown away. With phones, they called ahead and sailed to the market with the best price. Price differences between markets fell sharply, waste almost disappeared, and both fishermen's profits and consumers' welfare rose. A simple information system made the market more efficient: the law of one price in action.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUMMARY + QUIZ ============ -->
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">9 · REVISE</span>
+      <h2>Summary and quick quiz</h2>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="card">
+        <h3>Key points</h3>
+        <ul>
+          <li>An IS combines people, hardware, software, data, networks and procedures to produce information for decisions.</li>
+          <li>Data are raw facts; information is processed data; knowledge adds experience; wisdom adds judgement.</li>
+          <li>Every IS follows input → processing → output, with storage and feedback and control.</li>
+          <li>Business systems are open systems that interact with their environment through interfaces.</li>
+          <li>Types: TPS (operations), MIS and DSS (middle management), EIS (top management), plus ERP, CRM and SCM across levels.</li>
+          <li>Security protects confidentiality, integrity and availability, supported by authentication and non-repudiation.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Exam practice</h3>
+        <ol>
+          <li>Define an information system. Explain its components with examples. <em>(5 marks)</em></li>
+          <li>Distinguish between data and information. What are the qualities of good information? <em>(5 marks)</em></li>
+          <li>Explain the conceptual framework of an IS with a neat diagram. <em>(10 marks)</em></li>
+          <li>Compare TPS, MIS, DSS and EIS. <em>(10 marks)</em></li>
+          <li>What is the CIA triad? Give one attack that breaks each property. <em>(5 marks)</em></li>
+          <li>How do information systems reduce information asymmetry? Give Indian examples. <em>(5 marks)</em></li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:36px">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+    <div class="quiz-score" id="quizScore"></div>
+    <div class="pager" style="margin-top:30px">
+      <a class="btn ghost" href="cyberspace.html">◀ Previous: Cyber Space</a>
+      <a class="btn" href="index.html">All topics ▶</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Learning material for BSc Economics, Fundamentals of Cyber Security, Unit 1. Figures marked approximate should be checked against the latest official source before use in exams or projects.
+  </div>
+</footer>
+
+<script>
+window.QUIZ = [
+  { q: "\"Rice sales rose 18% this month\" is an example of:", options: ["Data", "Information", "Hardware", "A procedure"], answer: 1, why: "It is processed data: individual bills have been added up and compared, so it is information." },
+  { q: "Which stage of an information system compares results with goals and corrects the system?", options: ["Input", "Processing", "Storage", "Feedback and control"], answer: 3, why: "Feedback and control compares outputs with objectives and adjusts inputs or processes." },
+  { q: "An ATM recording a cash withdrawal is an example of a:", options: ["TPS", "MIS", "DSS", "EIS"], answer: 0, why: "It records a routine, day-to-day transaction, which is the job of a Transaction Processing System." },
+  { q: "A model that answers \"what happens to profit if we cut prices by 10%?\" is a:", options: ["TPS", "MIS", "DSS", "Office automation system"], answer: 2, why: "\"What if\" analysis for semi-structured decisions is the job of a Decision Support System." },
+  { q: "Ransomware locks a hospital's patient records. Which part of the CIA triad is mainly broken?", options: ["Confidentiality", "Integrity", "Availability", "Non-repudiation"], answer: 2, why: "Doctors cannot reach the records when needed, so availability is lost. If the attackers also copy the data, confidentiality is broken too." },
+  { q: "Which component of an information system is usually the weakest from a security point of view?", options: ["Hardware", "Software", "People", "Networks"], answer: 2, why: "Most attacks begin by tricking a person, through phishing or fake calls, rather than by breaking technology." },
+  { q: "Credit bureaus like CIBIL mainly help to reduce:", options: ["Transaction volume", "Information asymmetry", "Inflation", "Network effects"], answer: 1, why: "They tell lenders about a borrower's past repayment, reducing the information gap between borrower and lender." }
+];
+</script>
+<script src="js/common.js?v=3"></script>
+<script src="js/information-systems.js?v=3"></script>
+</body>
+</html>
