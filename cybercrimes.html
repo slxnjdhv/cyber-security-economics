@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Increased Number of Cybercrimes | Cyber Security for Economics</title>
+<meta name="description" content="An interactive lesson for BSc Economics students on why cybercrime keeps rising: meaning, types, data, the economics of crime, scale economies, crime-as-a-service and policy levers, with detailed notes.">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav">
+      <a href="#meaning">Meaning</a>
+      <a href="#trend">The rise</a>
+      <a href="#types">Types</a>
+      <a href="#why">Why rising</a>
+      <a href="#becker">Does crime pay?</a>
+      <a href="#scale">Scale</a>
+      <a href="#concepts">Economics</a>
+      <a href="#policy">Policy</a>
+      <a href="#notes">Notes</a>
+      <a href="#quiz-sec">Quiz</a>
+    </nav>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 1 · Topic 3</span>
+      <h1>Increased Number of Cybercrimes</h1>
+      <ul class="pts">
+        <li>Cybercrime is the <strong>fastest-growing category of crime</strong> in India and in the world.</li>
+        <li>Registered cases in India rose about <strong>sevenfold between 2016 and 2023</strong>.</li>
+        <li>This lesson explains <strong>what cybercrime is</strong>, <strong>what forms it takes</strong>, and above all <strong>why it keeps rising</strong>, using the tools of <strong>economics</strong>.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">About 50 minutes</span>
+        <span class="chip">8 interactive activities</span>
+        <span class="chip">Economics of crime</span>
+        <span class="chip">Detailed notes and quiz</span>
+      </div>
+    </div>
+    <!-- Animated rising bars with an alert icon -->
+    <svg class="hero-art" viewBox="0 0 500 380" role="img" aria-label="Animated bar chart rising year after year with a warning sign">
+      <g stroke="rgba(127,195,255,.18)"><line x1="40" y1="320" x2="470" y2="320"/><line x1="40" y1="250" x2="470" y2="250"/><line x1="40" y1="180" x2="470" y2="180"/><line x1="40" y1="110" x2="470" y2="110"/></g>
+      <g>
+        <rect x="60" width="36" rx="4" fill="#7fc3ff" y="320" height="0"><animate attributeName="height" from="0" to="35" dur="1s" begin=".1s" fill="freeze"/><animate attributeName="y" from="320" to="285" dur="1s" begin=".1s" fill="freeze"/></rect>
+        <rect x="110" width="36" rx="4" fill="#7fc3ff" y="320" height="0"><animate attributeName="height" from="0" to="62" dur="1s" begin=".25s" fill="freeze"/><animate attributeName="y" from="320" to="258" dur="1s" begin=".25s" fill="freeze"/></rect>
+        <rect x="160" width="36" rx="4" fill="#7fc3ff" y="320" height="0"><animate attributeName="height" from="0" to="77" dur="1s" begin=".4s" fill="freeze"/><animate attributeName="y" from="320" to="243" dur="1s" begin=".4s" fill="freeze"/></rect>
+        <rect x="210" width="36" rx="4" fill="#7fc3ff" y="320" height="0"><animate attributeName="height" from="0" to="127" dur="1s" begin=".55s" fill="freeze"/><animate attributeName="y" from="320" to="193" dur="1s" begin=".55s" fill="freeze"/></rect>
+        <rect x="260" width="36" rx="4" fill="#7fc3ff" y="320" height="0"><animate attributeName="height" from="0" to="142" dur="1s" begin=".7s" fill="freeze"/><animate attributeName="y" from="320" to="178" dur="1s" begin=".7s" fill="freeze"/></rect>
+        <rect x="310" width="36" rx="4" fill="#7fc3ff" y="320" height="0"><animate attributeName="height" from="0" to="150" dur="1s" begin=".85s" fill="freeze"/><animate attributeName="y" from="320" to="170" dur="1s" begin=".85s" fill="freeze"/></rect>
+        <rect x="360" width="36" rx="4" fill="#7fc3ff" y="320" height="0"><animate attributeName="height" from="0" to="187" dur="1s" begin="1s" fill="freeze"/><animate attributeName="y" from="320" to="133" dur="1s" begin="1s" fill="freeze"/></rect>
+        <rect x="410" width="36" rx="4" fill="#f0a020" y="320" height="0"><animate attributeName="height" from="0" to="245" dur="1s" begin="1.15s" fill="freeze"/><animate attributeName="y" from="320" to="75" dur="1s" begin="1.15s" fill="freeze"/></rect>
+      </g>
+      <g font-size="11" fill="#cfe0ef" text-anchor="middle">
+        <text x="78" y="338">2016</text><text x="128" y="338">2017</text><text x="178" y="338">2018</text><text x="228" y="338">2019</text><text x="278" y="338">2020</text><text x="328" y="338">2021</text><text x="378" y="338">2022</text><text x="428" y="338">2023</text>
+      </g>
+      <path d="M78 280 L128 254 L178 239 L228 189 L278 174 L328 166 L378 129 L428 71" fill="none" stroke="#f0a020" stroke-width="2.5" stroke-dasharray="600" stroke-dashoffset="600"><animate attributeName="stroke-dashoffset" from="600" to="0" dur="1.6s" begin="1.2s" fill="freeze"/></path>
+      <g class="floaty">
+        <path d="M110 40 L140 92 H80 Z" fill="#d64545"/>
+        <rect x="107" y="58" width="6" height="18" rx="2" fill="#fff"/><circle cx="110" cy="83" r="3.5" fill="#fff"/>
+      </g>
+      <text x="150" y="70" fill="#ffffff" font-weight="700" font-size="15">Cybercrime cases, India</text>
+      <text x="150" y="90" fill="#cfe0ef" font-size="12">NCRB, registered cases</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 1. MEANING ============ -->
+<section class="block" id="meaning">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">1 · MEANING</span>
+      <h2>What is cybercrime?</h2>
+      <ul class="pts">
+        <li><strong>Cybercrime</strong> is any <strong>unlawful act</strong> in which a <strong>computer, network or digital device</strong> is the <strong>tool</strong>, the <strong>target</strong>, or <strong>both</strong>.</li>
+        <li>India has <strong>no single legal definition</strong>; offences are listed in the <strong>IT Act, 2000</strong> and the <strong>Bharatiya Nyaya Sanhita (BNS), 2023</strong>.</li>
+        <li><strong>Click each card</strong> to see the three roles a computer can play in a crime.</li>
+      </ul>
+    </div>
+    <div class="grid g3 reveal" id="roleCards">
+      <button class="crime-card" data-role="target"><span class="tag t-org">Role 1</span><h3>Computer as the target</h3><small>The system itself is attacked.</small></button>
+      <button class="crime-card" data-role="tool"><span class="tag t-fin">Role 2</span><h3>Computer as the tool</h3><small>The system is used to commit an old crime.</small></button>
+      <button class="crime-card" data-role="incidental"><span class="tag t-ind">Role 3</span><h3>Computer as incidental</h3><small>The device holds evidence.</small></button>
+    </div>
+    <div class="card crime-detail reveal" id="roleInfo"></div>
+
+    <h3 style="margin-top:38px" class="reveal">How cybercrime differs from traditional crime</h3>
+    <div class="table-scroll reveal">
+      <table class="nice">
+        <tr><th>Basis</th><th>Traditional crime</th><th>Cybercrime</th></tr>
+        <tr><td><strong>Place</strong></td><td>A physical location</td><td><strong>Cyber space</strong>; offender and victim may be <strong>thousands of km apart</strong></td></tr>
+        <tr><td><strong>Physical presence</strong></td><td>Offender must be present</td><td><strong>No physical contact</strong> needed</td></tr>
+        <tr><td><strong>Scale</strong></td><td>One victim at a time</td><td><strong>Millions of targets at once</strong></td></tr>
+        <tr><td><strong>Cost of committing</strong></td><td>High (travel, tools, risk of injury)</td><td><strong>Very low</strong> (phone, SIM, kit)</td></tr>
+        <tr><td><strong>Evidence</strong></td><td>Physical: fingerprints, weapons</td><td><strong>Digital</strong>: logs, IP addresses; easily <strong>deleted or hidden</strong></td></tr>
+        <tr><td><strong>Jurisdiction</strong></td><td>Usually one police station</td><td>Often <strong>several states or countries</strong></td></tr>
+        <tr><td><strong>Detection</strong></td><td>Often noticed at once</td><td>May go <strong>unnoticed for months</strong></td></tr>
+        <tr><td><strong>Skill needed</strong></td><td>Varies</td><td>Falling, thanks to <strong>ready-made criminal tools</strong></td></tr>
+      </table>
+    </div>
+    <div class="callout econ reveal">
+      <strong class="tag">Economics lens</strong>
+      <ul class="pts">
+        <li>Look at the table as an economist: cybercrime has a <strong>lower cost of production</strong>, a <strong>larger market</strong> (more targets) and a <strong>lower chance of punishment</strong>.</li>
+        <li>Any activity with <strong>higher returns and lower costs</strong> will <strong>attract more suppliers</strong>.</li>
+        <li>That single idea explains most of this lesson.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. TREND ============ -->
+<section class="block" id="trend">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">2 · THE RISE IN NUMBERS</span>
+      <h2>How fast is cybercrime growing?</h2>
+      <ul class="pts">
+        <li>The chart shows <strong>cybercrime cases registered by police</strong> in India (<strong>NCRB, Crime in India</strong> reports).</li>
+        <li><strong>Click or hover over a bar</strong> to see that year's number and its growth.</li>
+      </ul>
+    </div>
+    <div class="trend reveal">
+      <svg viewBox="0 0 760 340" id="trendSvg" role="img" aria-label="Bar chart of cybercrime cases registered in India, 2016 to 2023"></svg>
+      <div class="trend-info" id="trendInfo"></div>
+    </div>
+    <div class="stat-tiles reveal">
+      <div class="stat-tile"><span class="v">86,420</span><small><strong>Cases registered in 2023</strong>, up <strong>31%</strong> on 2022 (NCRB)</small></div>
+      <div class="stat-tile"><span class="v" id="cagrTile">32%</span><small><strong>Average yearly growth</strong>, 2016–2023 (compound rate)</small></div>
+      <div class="stat-tile"><span class="v red">₹22,845 cr</span><small><strong>Reported lost to cyber fraud in 2024</strong>, about <strong>3×</strong> the 2023 figure (MHA)</small></div>
+      <div class="stat-tile"><span class="v">≈ 21%</span><small>Share of cybercrime cases in which police <strong>filed a chargesheet</strong> in 2023</small></div>
+    </div>
+    <div class="grid g2 reveal" style="margin-top:22px">
+      <div class="callout" style="margin:0">
+        <strong class="tag">Reading the data carefully</strong>
+        <ul class="pts">
+          <li><strong>Registered cases (FIRs)</strong> are only the <strong>tip of the iceberg</strong>.</li>
+          <li>The national reporting portal received <strong>over 22 lakh complaints</strong> in 2024, but only a <strong>small share become FIRs</strong>.</li>
+          <li>Many victims <strong>never report</strong> at all: the <strong>"dark figure" of crime</strong>.</li>
+          <li>Part of the rise also reflects <strong>better reporting</strong> (the 1930 helpline, online portal), not only more crime.</li>
+        </ul>
+      </div>
+      <div class="callout warn" style="margin:0">
+        <strong class="tag">The world picture</strong>
+        <ul class="pts">
+          <li>Industry estimates (Cybersecurity Ventures) put the <strong>global cost of cybercrime</strong> at about <strong>US$10.5 trillion a year by 2025</strong>.</li>
+          <li>If it were a country, that would be the <strong>world's third-largest economy</strong>, after the USA and China.</li>
+          <li>Treat such figures as <strong>rough estimates</strong>: losses are hard to measure and often hidden.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. TYPES ============ -->
+<section class="block" id="types">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">3 · TYPES OF CYBERCRIME</span>
+      <h2>Crime explorer</h2>
+      <ul class="pts">
+        <li>Cybercrimes are classified by <strong>who the victim is</strong>: <strong>individuals</strong>, their <strong>money</strong>, <strong>organisations</strong>, or <strong>society and the state</strong>.</li>
+        <li><strong>Filter by category</strong>, then <strong>click a crime</strong> to see how it works, an example, the warning signs and its <strong>economic angle</strong>.</li>
+      </ul>
+    </div>
+    <div class="pill-select reveal" id="crimeFilter">
+      <button class="active" data-f="all">All</button>
+      <button data-f="ind">Against individuals</button>
+      <button data-f="fin">Financial</button>
+      <button data-f="org">Against organisations</button>
+      <button data-f="soc">Against society and the state</button>
+    </div>
+    <div class="crime-grid reveal" id="crimeGrid"></div>
+    <div class="card crime-detail reveal" id="crimeDetail"></div>
+  </div>
+</section>
+
+<!-- ============ 4. WHY RISING ============ -->
+<section class="block" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">4 · WHY CYBERCRIMES ARE INCREASING</span>
+      <h2>Three forces pushing cybercrime up</h2>
+      <ul class="pts">
+        <li>Economists sort the causes into three groups, like the forces in any market:</li>
+        <li><strong>More targets</strong> (the "demand side": more people and money online),</li>
+        <li><strong>Cheaper to commit</strong> (the "supply side": lower cost of producing crime), and</li>
+        <li><strong>Lower risk of punishment</strong> (the "enforcement side": weak deterrence).</li>
+      </ul>
+    </div>
+    <div class="drivers reveal">
+      <div class="driver-col">
+        <h3><span class="badge" style="background:var(--violet)">A</span> More targets</h3>
+        <ul class="pts">
+          <li><strong>Rapid digitisation:</strong> over <strong>95 crore internet subscribers</strong> in India (approx., TRAI); every new user is a potential victim.</li>
+          <li><strong>Boom in digital payments:</strong> UPI, cards and wallets move <strong>lakhs of crores</strong> every month, so the <strong>reward from fraud rises</strong>.</li>
+          <li><strong>First-time users</strong> with <strong>low digital literacy</strong> cannot spot fake links, apps or calls.</li>
+          <li><strong>More data stored online:</strong> Aadhaar-linked services, health, telecom and e-commerce records.</li>
+          <li><strong>Work from home and cloud use</strong> since 2020: more business on less-protected home networks.</li>
+        </ul>
+      </div>
+      <div class="driver-col">
+        <h3><span class="badge" style="background:var(--amber);color:#3b2500">B</span> Cheaper to commit</h3>
+        <ul class="pts">
+          <li><strong>Cheap smartphones and data</strong>: the tools of crime cost very little.</li>
+          <li><strong>Crime-as-a-service:</strong> phishing kits, malware and stolen data are <strong>sold ready-made</strong>, so <strong>little skill is needed</strong>.</li>
+          <li><strong>Scale:</strong> one message can reach <strong>lakhs of people</strong> at almost <strong>zero extra cost</strong>.</li>
+          <li><strong>Easy money laundering:</strong> rented <strong>mule bank accounts</strong>, fake SIMs and <strong>cryptocurrency</strong>.</li>
+          <li><strong>New technology:</strong> <strong>AI voice cloning and deepfakes</strong> make impersonation cheap and convincing.</li>
+        </ul>
+      </div>
+      <div class="driver-col">
+        <h3><span class="badge" style="background:var(--red)">C</span> Lower risk of punishment</h3>
+        <ul class="pts">
+          <li><strong>Anonymity:</strong> fake identities, VPNs and burner phones hide the offender.</li>
+          <li><strong>Cross-border operation:</strong> scam centres abroad target Indians; <strong>police powers stop at the border</strong>.</li>
+          <li><strong>Low chargesheeting and conviction rates</strong>: only about <strong>1 in 5</strong> registered cases is chargesheeted.</li>
+          <li><strong>Shortage</strong> of trained cyber police, forensic labs and experts.</li>
+          <li><strong>Under-reporting:</strong> victims (especially firms protecting their reputation) stay silent, so <strong>deterrence weakens</strong>.</li>
+          <li><strong>Laws lag behind technology</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px" class="reveal">A criminologist's view: routine activity theory</h3>
+    <div class="cia-wrap reveal">
+      <svg viewBox="0 0 400 330" role="img" aria-label="Routine activity triangle: motivated offender, suitable target, absence of a capable guardian">
+        <polygon points="200,55 55,275 345,275" fill="#fde8e8" stroke="#d64545" stroke-width="3"/>
+        <text x="200" y="195" text-anchor="middle" font-weight="800" fill="#8a1f1f" font-size="18">Crime</text>
+        <text x="200" y="216" text-anchor="middle" fill="#4a5666" font-size="12">happens when all three meet</text>
+        <g class="rat-vertex" data-v="offender"><circle cx="200" cy="55" r="36" fill="#d64545"/><text x="200" y="61" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">Offender</text><text x="244" y="48" font-size="12.5" font-weight="700" fill="#0d2b45">Motivated offender</text></g>
+        <g class="rat-vertex" data-v="target"><circle cx="55" cy="275" r="36" fill="#6b5bd2"/><text x="55" y="281" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">Target</text><text x="55" y="325" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d2b45">Suitable target</text></g>
+        <g class="rat-vertex" data-v="guardian"><circle cx="345" cy="275" r="36" fill="#0e8a87"/><text x="345" y="281" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">Guardian</text><text x="345" y="325" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d2b45">No capable guardian</text></g>
+      </svg>
+      <div>
+        <ul class="pts">
+          <li><strong>Routine activity theory</strong> (Cohen and Felson, <strong>1979</strong>): a crime occurs when three things <strong>meet in time and space</strong>.</li>
+          <li>Cyber space makes these meetings <strong>far more frequent</strong>.</li>
+          <li><strong>Click each corner</strong> to see how.</li>
+        </ul>
+        <div class="card" id="ratInfo" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. BECKER ============ -->
+<section class="block" id="becker">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">5 · THE ECONOMICS OF CRIME</span>
+      <h2>Does crime pay? Becker's model</h2>
+      <ul class="pts">
+        <li><strong>Gary Becker</strong> (Nobel Prize, 1992) argued in <strong>"Crime and Punishment: An Economic Approach" (1968)</strong> that offenders behave like <strong>rational decision-makers</strong>.</li>
+        <li>A person commits a crime when the <strong>expected benefit exceeds the expected cost</strong>.</li>
+        <li>Rule: <strong>commit the crime if B &gt; p × F + C</strong>.</li>
+      </ul>
+    </div>
+    <div class="grid g4 reveal" style="margin-bottom:22px">
+      <div class="card"><h3 style="color:var(--teal)">B</h3><ul class="pts"><li><strong>Benefit</strong> (gain) from the crime.</li><li>Money stolen, data sold.</li></ul></div>
+      <div class="card"><h3 style="color:var(--teal)">p</h3><ul class="pts"><li><strong>Probability</strong> of being <strong>caught and convicted</strong>.</li></ul></div>
+      <div class="card"><h3 style="color:var(--teal)">F</h3><ul class="pts"><li><strong>Fine or penalty</strong> if convicted.</li><li>Includes the cost of <strong>jail time</strong>.</li></ul></div>
+      <div class="card"><h3 style="color:var(--teal)">C</h3><ul class="pts"><li><strong>Cost of committing</strong> the crime.</li><li>Tools, time, effort, risk.</li></ul></div>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-panel">
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn small ghost" data-preset="street">Street theft</button>
+          <button class="btn small ghost" data-preset="online">Online scam</button>
+          <button class="btn small ghost" data-preset="policy">Online scam after policy action</button>
+        </div>
+        <div class="calc-row"><label for="bB">Benefit from crime, B <b id="bBv"></b></label><input type="range" id="bB" min="0" max="500" step="5"></div>
+        <div class="calc-row"><label for="bP">Probability of conviction, p <b id="bPv"></b></label><input type="range" id="bP" min="0" max="60" step="1"></div>
+        <div class="calc-row"><label for="bF">Penalty if convicted, F <b id="bFv"></b></label><input type="range" id="bF" min="0" max="1000" step="10"></div>
+        <div class="calc-row"><label for="bC">Cost of committing, C <b id="bCv"></b></label><input type="range" id="bC" min="0" max="200" step="5"></div>
+        <ul class="pts" style="font-size:.88rem;color:var(--ink-soft);margin:0"><li>All amounts in <strong>₹ thousand</strong>; numbers are <strong>illustrative</strong>, for learning only.</li></ul>
+      </div>
+      <div class="calc-panel">
+        <h3 style="margin-top:0">Expected payoff to the offender</h3>
+        <div class="eq-bars">
+          <div class="eq-bar"><span>Benefit B</span><div class="track"><div class="fill" id="barB" style="background:var(--green)"></div></div><span class="num" id="numB"></span></div>
+          <div class="eq-bar"><span>Expected penalty p × F</span><div class="track"><div class="fill" id="barPF" style="background:var(--red)"></div></div><span class="num" id="numPF"></span></div>
+          <div class="eq-bar"><span>Cost C</span><div class="track"><div class="fill" id="barC" style="background:var(--amber)"></div></div><span class="num" id="numC"></span></div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+        <div id="presetNote" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <div class="callout econ reveal">
+      <strong class="tag">What the model teaches</strong>
+      <ul class="pts">
+        <li>Cyber space moves <strong>every term in the criminal's favour</strong>:
+          <ul>
+            <li><strong>B rises</strong>: one scheme reaches lakhs of victims.</li>
+            <li><strong>p falls</strong>: anonymity, foreign bases and slow investigation.</li>
+            <li><strong>C falls</strong>: cheap tools, crime-as-a-service.</li>
+          </ul>
+        </li>
+        <li>So the <strong>supply of cybercrime rises</strong>, exactly as the model predicts.</li>
+        <li><strong>Policy lesson:</strong> to reduce crime, <strong>raise p</strong>, <strong>raise F</strong>, <strong>raise C</strong> or <strong>cut B</strong>. Becker stressed that raising <strong>p (certainty)</strong> often deters more than raising <strong>F (severity)</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. SCALE ============ -->
+<section class="block" id="scale">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">6 · ECONOMIES OF SCALE IN CRIME</span>
+      <h2>Scam at scale: why a tiny success rate is enough</h2>
+      <ul class="pts">
+        <li>A street thief can rob <strong>one person at a time</strong>. A scammer can message <strong>lakhs at once</strong>.</li>
+        <li>Most of the cost is a <strong>fixed cost</strong> (kit, SIMs, mule accounts); the <strong>marginal cost</strong> of one more message is almost <strong>zero</strong>.</li>
+        <li><strong>Move the sliders</strong> to see how scale turns a <strong>0.05% success rate</strong> into a big profit.</li>
+      </ul>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-panel">
+        <div class="calc-row"><label for="sN">Messages or calls sent <b id="sNv"></b></label><input type="range" id="sN" min="3" max="6" step="0.1" value="5"></div>
+        <div class="calc-row"><label for="sR">Share of people who fall for it <b id="sRv"></b></label><input type="range" id="sR" min="1" max="100" step="1" value="5"></div>
+        <div class="calc-row"><label for="sL">Average loss per victim <b id="sLv"></b></label><input type="range" id="sL" min="1" max="100" step="1" value="20"></div>
+        <div class="calc-row"><label for="sF">Fixed cost (kit, SIMs, mule accounts) <b id="sFv"></b></label><input type="range" id="sF" min="10" max="500" step="10" value="50"></div>
+        <ul class="pts" style="font-size:.88rem;color:var(--ink-soft);margin:0"><li>Each message costs about <strong>₹0.10</strong>. Numbers are <strong>illustrative</strong>.</li></ul>
+      </div>
+      <div class="calc-panel">
+        <h3 style="margin-top:0">The scammer's accounts</h3>
+        <div class="stat-row" style="margin-top:0">
+          <div><span class="big-num" id="sVict">50</span><small>victims</small></div>
+          <div><span class="big-num" id="sRev" style="color:var(--red)">₹10 L</span><small>money taken</small></div>
+          <div><span class="big-num" id="sCost" style="color:var(--amber)">₹0.6 L</span><small>total cost</small></div>
+        </div>
+        <div class="eq-bars" style="margin-top:16px">
+          <div class="eq-bar"><span>Average cost per victim</span><div class="track"><div class="fill" id="sAcBar" style="background:var(--amber)"></div></div><span class="num" id="sAc"></span></div>
+        </div>
+        <div class="verdict" id="sVerdict"></div>
+      </div>
+    </div>
+    <div class="callout econ reveal">
+      <strong class="tag">Economic concepts at work</strong>
+      <ul class="pts">
+        <li><strong>Economies of scale:</strong> as messages rise, the <strong>average cost per victim falls</strong>, because the fixed cost is spread over more victims.</li>
+        <li><strong>Near-zero marginal cost:</strong> sending the next message costs almost nothing, so scammers send <strong>as many as possible</strong>.</li>
+        <li><strong>Why awareness matters:</strong> cutting the success rate from 0.05% to 0.01% cuts revenue by <strong>80%</strong> and can make the scheme <strong>unprofitable</strong>. Try it with the slider.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ECONOMIC CONCEPTS ============ -->
+<section class="block" id="concepts">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">7 · MORE ECONOMICS OF CYBERCRIME</span>
+      <h2>Cybercrime as an industry</h2>
+      <ul class="pts">
+        <li>Modern cybercrime is <strong>organised like a business</strong>, with <strong>suppliers, specialists and markets</strong>.</li>
+        <li>This is <strong>crime-as-a-service</strong>: <strong>Adam Smith's division of labour</strong>, applied to fraud.</li>
+        <li><strong>Click each link in the chain</strong> to see its role.</li>
+      </ul>
+    </div>
+    <div class="chain reveal">
+      <svg viewBox="0 0 900 230" role="img" aria-label="Crime-as-a-service chain from tool makers to cash-out">
+        <defs><marker id="chainArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa7b5"/></marker></defs>
+        <g stroke="#9aa7b5" stroke-width="2.5" fill="none">
+          <path d="M160 100 H188" marker-end="url(#chainArrow)"/><path d="M340 100 H368" marker-end="url(#chainArrow)"/><path d="M520 100 H548" marker-end="url(#chainArrow)"/><path d="M700 100 H728" marker-end="url(#chainArrow)"/>
+        </g>
+        <circle r="7" fill="#f0a020"><animate attributeName="cx" values="85;265;445;625;805" dur="5s" repeatCount="indefinite"/><animate attributeName="cy" values="64;64;64;64;64" dur="5s" repeatCount="indefinite"/></circle>
+        <g class="chain-node" data-c="0"><rect x="10" y="64" width="150" height="72" rx="12"/><text x="85" y="95" text-anchor="middle">Tool makers</text><text class="sub" x="85" y="114" text-anchor="middle">malware, phishing kits</text></g>
+        <g class="chain-node" data-c="1"><rect x="190" y="64" width="150" height="72" rx="12"/><text x="265" y="95" text-anchor="middle">Data brokers</text><text class="sub" x="265" y="114" text-anchor="middle">stolen numbers, IDs</text></g>
+        <g class="chain-node" data-c="2"><rect x="370" y="64" width="150" height="72" rx="12"/><text x="445" y="95" text-anchor="middle">Scam operators</text><text class="sub" x="445" y="114" text-anchor="middle">call centres, chats</text></g>
+        <g class="chain-node" data-c="3"><rect x="550" y="64" width="150" height="72" rx="12"/><text x="625" y="95" text-anchor="middle">Money mules</text><text class="sub" x="625" y="114" text-anchor="middle">rented accounts, SIMs</text></g>
+        <g class="chain-node" data-c="4"><rect x="730" y="64" width="160" height="72" rx="12"/><text x="810" y="95" text-anchor="middle">Cash-out</text><text class="sub" x="810" y="114" text-anchor="middle">crypto, ATMs, gold</text></g>
+        <text x="450" y="190" text-anchor="middle" font-size="13" fill="#7a8696">Each specialist sells a service to the next, just like a supply chain in a legal industry</text>
+      </svg>
+      <div class="card" id="chainInfo" style="margin-top:14px"></div>
+    </div>
+
+    <h3 style="margin-top:44px" class="reveal">Six more economic ideas that explain the rise</h3>
+    <div class="grid g3 reveal">
+      <div class="card"><h3>Negative externality</h3><ul class="pts"><li>A firm that <strong>under-invests in security</strong> exposes its <strong>customers and partners</strong> too.</li><li>It does <strong>not bear the full cost</strong> of a breach, so it spends <strong>too little</strong> on security.</li><li>Result: <strong>more successful attacks</strong> across the economy.</li></ul></div>
+      <div class="card"><h3>Information asymmetry</h3><ul class="pts"><li>The <strong>scammer knows the call is fake</strong>; the victim does not.</li><li>Customers <strong>cannot judge how secure</strong> a bank or app is, so firms have <strong>weak market incentives</strong> to invest.</li><li>Fraud <strong>exploits the information gap</strong>.</li></ul></div>
+      <div class="card"><h3>Public good problem</h3><ul class="pts"><li>National cyber security is <strong>non-rival and non-excludable</strong>, like defence.</li><li>Everyone benefits, so each <strong>free-rides</strong> on others.</li><li>The <strong>market supplies too little</strong>; the state must step in.</li></ul></div>
+      <div class="card"><h3>Weak deterrence from under-reporting</h3><ul class="pts"><li>Firms hide breaches to protect <strong>reputation and share price</strong>.</li><li>Individuals feel <strong>embarrassed</strong> or think police cannot help.</li><li>Fewer reports → lower <strong>p</strong> → <strong>more crime</strong>: a vicious circle.</li></ul></div>
+      <div class="card"><h3>Moral hazard</h3><ul class="pts"><li>When losses are covered by <strong>insurance or refunds</strong>, people and firms may take <strong>less care</strong>.</li><li>Paying ransoms <strong>rewards attackers</strong> and <strong>funds the next attack</strong>.</li></ul></div>
+      <div class="card"><h3>Opportunity cost and labour markets</h3><ul class="pts"><li>Where <strong>legal jobs are scarce</strong>, the opportunity cost of crime is <strong>low</strong>.</li><li>Fraud hubs such as <strong>Jamtara</strong> grew where young people had <strong>few alternatives</strong>.</li><li>Some victims of trafficking are even <strong>forced to work</strong> in scam centres abroad.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. POLICY ============ -->
+<section class="block" id="policy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">8 · REVERSING THE TREND</span>
+      <h2>Policy levers: using Becker's model to fight back</h2>
+      <ul class="pts">
+        <li>Each policy works by changing <strong>one term</strong> of the offender's calculation.</li>
+        <li><strong>Pick a lever</strong> to see what India is doing.</li>
+      </ul>
+    </div>
+    <div class="lever-row reveal" id="levers">
+      <button class="active" data-l="p">Raise p<small>catch more offenders</small></button>
+      <button data-l="F">Raise F<small>tougher penalties</small></button>
+      <button data-l="C">Raise C<small>make crime harder</small></button>
+      <button data-l="B">Cut B<small>reduce the gain</small></button>
+    </div>
+    <div class="card reveal" id="leverInfo"></div>
+    <div class="callout warn reveal">
+      <strong class="tag">What every citizen can do</strong>
+      <ul class="pts">
+        <li><strong>Never share an OTP, PIN or password</strong> with anyone, even "bank staff" or "police".</li>
+        <li>You need your UPI PIN <strong>only to send money</strong>, <strong>never to receive it</strong>.</li>
+        <li><strong>No police officer arrests anyone over a video call</strong> ("digital arrest" is always a scam).</li>
+        <li>Report fraud <strong>at once</strong> on <strong>1930</strong> or <strong>cybercrime.gov.in</strong>: the <strong>first few hours</strong> decide whether money can be frozen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAILED NOTES ============ -->
+<section class="block" id="notes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">9 · DETAILED NOTES</span>
+      <h2>Study notes: Increased Number of Cybercrimes</h2>
+      <ul class="pts">
+        <li>Complete, exam-ready notes for this topic, arranged <strong>question by question</strong>.</li>
+        <li>Click a heading to open it, use <strong>Open all</strong> to read everything, or <strong>Print / save as PDF</strong> to keep a copy.</li>
+      </ul>
+    </div>
+    <div class="notes-tools">
+      <button class="btn small" id="notesExpand">Open all</button>
+      <button class="btn ghost small" id="notesCollapse">Close all</button>
+      <button class="btn amber small" id="notesPrint">🖨 Print / save as PDF</button>
+    </div>
+
+    <details class="note" open>
+      <summary>1. Meaning, definition and classification of cybercrime</summary>
+      <div class="note-body">
+        <h4>Meaning</h4>
+        <ul class="pts">
+          <li><strong>Cybercrime</strong> is any <strong>illegal act</strong> committed using a <strong>computer, network or digital device</strong>, or directed against one.</li>
+          <li>Also called <strong>computer crime</strong>, <strong>e-crime</strong> or <strong>digital crime</strong>.</li>
+          <li>India has <strong>no single statutory definition</strong>; offences are defined in the <strong>IT Act, 2000</strong> (Sections 43, 65–67, 66C, 66D, 66F) and the <strong>Bharatiya Nyaya Sanhita, 2023</strong> (cheating, extortion, organised crime).</li>
+        </ul>
+        <h4>Role of the computer</h4>
+        <ul class="pts">
+          <li><strong>As target:</strong> hacking, malware, ransomware, DDoS, data theft.</li>
+          <li><strong>As tool:</strong> online fraud, phishing, identity theft, cyberstalking, child sexual abuse material, sale of illegal goods.</li>
+          <li><strong>As incidental:</strong> a phone or laptop holds <strong>evidence</strong> of an ordinary crime.</li>
+        </ul>
+        <h4>Classification by victim</h4>
+        <ul class="pts">
+          <li><strong>Against individuals:</strong> phishing, identity theft, cyberstalking, sextortion, "digital arrest".</li>
+          <li><strong>Against property / financial:</strong> UPI and card fraud, investment and job scams, SIM-swap fraud, IP theft.</li>
+          <li><strong>Against organisations:</strong> hacking, ransomware, data breaches, DDoS, business email compromise.</li>
+          <li><strong>Against society and the state:</strong> cyber terrorism, attacks on critical infrastructure, misinformation, deepfakes.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Define cybercrime, then give the <strong>three roles of the computer</strong> and the <strong>four victim categories</strong>, each with one example. Add the <strong>difference from traditional crime</strong> for full marks.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>2. Evidence that cybercrime is increasing</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Year</th><th>Cybercrime cases registered (NCRB)</th><th>Change on previous year</th></tr>
+          <tr><td>2016</td><td>12,317</td><td>–</td></tr>
+          <tr><td>2017</td><td>21,796</td><td>+77%</td></tr>
+          <tr><td>2018</td><td>27,248</td><td>+25%</td></tr>
+          <tr><td>2019</td><td>44,735</td><td>+64%</td></tr>
+          <tr><td>2020</td><td>50,035</td><td>+12%</td></tr>
+          <tr><td>2021</td><td>52,974</td><td>+6%</td></tr>
+          <tr><td>2022</td><td>65,893</td><td>+24%</td></tr>
+          <tr><td><strong>2023</strong></td><td><strong>86,420</strong></td><td><strong>+31%</strong></td></tr>
+        </table>
+        </div>
+        <ul class="pts">
+          <li><strong>Growth:</strong> about <strong>7 times</strong> in 7 years; a <strong>compound annual growth rate of about 32%</strong>.</li>
+          <li><strong>Main motive:</strong> <strong>fraud</strong> accounts for the large majority of cases.</li>
+          <li><strong>Leading states (2023):</strong> <strong>Karnataka (21,889)</strong> and <strong>Telangana (18,236)</strong>.</li>
+          <li><strong>Money lost:</strong> about <strong>₹22,845 crore in 2024</strong>, against about <strong>₹7,465 crore in 2023</strong> (+206%), as reported by the Ministry of Home Affairs.</li>
+          <li><strong>Complaints:</strong> over <strong>22 lakh</strong> on the National Cyber Crime Reporting Portal in 2024; far more than FIRs.</li>
+          <li><strong>Enforcement gap:</strong> chargesheets filed in only about <strong>21%</strong> of cases (2023).</li>
+          <li><strong>Global:</strong> industry estimate of about <strong>US$10.5 trillion a year</strong> by 2025.</li>
+        </ul>
+        <h4>Cautions in reading the data</h4>
+        <ul class="pts">
+          <li><strong>Under-reporting:</strong> the true number is much higher ("dark figure").</li>
+          <li><strong>Better reporting</strong> (1930, online portal) explains part of the rise.</li>
+          <li>2016–2022 NCRB figures here are <strong>approximate</strong>; check the latest <em>Crime in India</em> report.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>3. Common types of cybercrime</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Type</th><th>How it works</th><th>Key warning sign</th></tr>
+          <tr><td><strong>Phishing / vishing / smishing</strong></td><td>Fake email / call / SMS steals passwords, OTPs</td><td>Urgency, unknown links</td></tr>
+          <tr><td><strong>UPI and QR fraud</strong></td><td>Fake "collect" requests, QR codes, customer-care numbers</td><td>Asked for PIN to <strong>receive</strong> money</td></tr>
+          <tr><td><strong>Investment and task scams</strong></td><td>Fake trading apps, "like and earn" jobs</td><td><strong>Guaranteed high returns</strong></td></tr>
+          <tr><td><strong>"Digital arrest"</strong></td><td>Fake police on video call demand money</td><td>Threats, isolation, "stay on call"</td></tr>
+          <tr><td><strong>Identity theft / SIM swap</strong></td><td>Stolen KYC used for loans, SIMs, accounts</td><td>Sudden loss of mobile signal</td></tr>
+          <tr><td><strong>Sextortion / cyberstalking</strong></td><td>Threats to publish private images; online harassment</td><td>Video call from a stranger</td></tr>
+          <tr><td><strong>Hacking</strong></td><td>Unauthorised access to systems</td><td>Unknown logins</td></tr>
+          <tr><td><strong>Ransomware</strong></td><td>Encrypts data, demands ransom</td><td>Files renamed, ransom note</td></tr>
+          <tr><td><strong>Data breach</strong></td><td>Mass theft or leak of customer data</td><td>Data offered for sale online</td></tr>
+          <tr><td><strong>DDoS</strong></td><td>Traffic flood makes a site unavailable</td><td>Sudden outage</td></tr>
+          <tr><td><strong>Business email compromise</strong></td><td>Fake invoice or CEO email diverts payments</td><td>Changed bank details</td></tr>
+          <tr><td><strong>Cyber terrorism</strong></td><td>Attacks on power, banking, defence systems</td><td>National-level disruption</td></tr>
+        </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>4. Reasons for the increase in cybercrime</summary>
+      <div class="note-body">
+        <h4>A. More targets (demand side)</h4>
+        <ul class="pts">
+          <li><strong>Rapid digitisation:</strong> 95+ crore internet subscribers; cheap 4G since 2016.</li>
+          <li><strong>Digital payments boom:</strong> UPI, cards, wallets; more money moves online.</li>
+          <li><strong>Low digital and financial literacy</strong> among first-time users, the elderly and rural users.</li>
+          <li><strong>More personal data online</strong>: Aadhaar-linked services, health, telecom.</li>
+          <li><strong>Remote work and cloud</strong> since COVID-19.</li>
+        </ul>
+        <h4>B. Cheaper to commit (supply side)</h4>
+        <ul class="pts">
+          <li><strong>Low cost of tools</strong>: phones, SIMs, data.</li>
+          <li><strong>Crime-as-a-service</strong>: ready-made kits and stolen data; little skill needed.</li>
+          <li><strong>Economies of scale</strong>: near-zero marginal cost per target.</li>
+          <li><strong>Easy laundering</strong>: mule accounts, fake SIMs, cryptocurrency.</li>
+          <li><strong>AI and deepfakes</strong>: cheap, convincing impersonation.</li>
+        </ul>
+        <h4>C. Lower risk (enforcement side)</h4>
+        <ul class="pts">
+          <li><strong>Anonymity</strong> and <strong>cross-border</strong> operation; slow international cooperation.</li>
+          <li><strong>Low chargesheeting and conviction rates</strong>.</li>
+          <li><strong>Shortage</strong> of cyber police, forensic labs and experts.</li>
+          <li><strong>Under-reporting</strong> weakens deterrence.</li>
+          <li><strong>Laws lag</strong> behind new technology.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Grouping reasons under <strong>more targets / cheaper to commit / lower risk</strong> shows analytical thinking. Link group C to <strong>p</strong> and group B to <strong>C</strong> in Becker's model.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>5. Economics of crime: Becker's model</summary>
+      <div class="note-body">
+        <ul class="pts">
+          <li><strong>Gary Becker (1968)</strong>, "Crime and Punishment: An Economic Approach"; Nobel Prize in Economics, <strong>1992</strong>.</li>
+          <li>Offenders are treated as <strong>rational agents</strong> who compare <strong>expected benefits and expected costs</strong>.</li>
+          <li><strong>Decision rule:</strong> commit the crime if <strong>B &gt; p × F + C</strong>, where
+            <ul>
+              <li><strong>B</strong> = benefit (gain) from crime,</li>
+              <li><strong>p</strong> = probability of being caught and convicted,</li>
+              <li><strong>F</strong> = penalty if convicted (fine, jail),</li>
+              <li><strong>C</strong> = cost of committing the crime (tools, time, effort).</li>
+            </ul>
+          </li>
+          <li><strong>p × F</strong> = the <strong>expected punishment</strong>.</li>
+        </ul>
+        <h4>Applying it to cybercrime</h4>
+        <ul class="pts">
+          <li><strong>B is higher:</strong> scale lets one scheme reach lakhs of victims.</li>
+          <li><strong>p is lower:</strong> anonymity, foreign bases, low chargesheeting.</li>
+          <li><strong>C is lower:</strong> cheap tools and crime-as-a-service.</li>
+          <li>Therefore the <strong>net expected return is high</strong> and the <strong>supply of cybercrime rises</strong>.</li>
+        </ul>
+        <h4>Illustration (₹ thousand)</h4>
+        <ul class="pts">
+          <li><strong>Street theft:</strong> B = 50, p = 30%, F = 500, C = 10 → 50 − 150 − 10 = <strong>−110: does not pay</strong>.</li>
+          <li><strong>Online scam:</strong> B = 250, p = 2%, F = 500, C = 5 → 250 − 10 − 5 = <strong>+235: pays</strong>.</li>
+        </ul>
+        <h4>Policy implications</h4>
+        <ul class="pts">
+          <li><strong>Raise p:</strong> better detection, faster reporting, trained police.</li>
+          <li><strong>Raise F:</strong> stronger penalties, asset seizure.</li>
+          <li><strong>Raise C:</strong> multi-factor authentication, SIM and KYC checks, awareness.</li>
+          <li><strong>Cut B:</strong> freeze stolen money quickly, transaction limits.</li>
+          <li><strong>Certainty (p) usually deters more than severity (F).</strong></li>
+        </ul>
+        <h4>Limitations of the model</h4>
+        <ul class="pts">
+          <li>Not all offenders are rational; some act on impulse, revenge or ideology (hacktivists, terrorists).</li>
+          <li>Offenders may <strong>misjudge p</strong>.</li>
+          <li><strong>Coerced workers</strong> in scam centres do not choose freely.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Write the inequality <strong>B &gt; pF + C</strong>, explain each term, show <strong>how cyber space shifts each term</strong>, then give <strong>policy levers</strong>. This structure fits a 10-mark answer.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>6. Other economic concepts that explain the rise</summary>
+      <div class="note-body">
+        <ul class="pts">
+          <li><strong>Economies of scale and near-zero marginal cost:</strong> a fixed cost spread over lakhs of targets makes even a <strong>0.05% success rate</strong> profitable.</li>
+          <li><strong>Division of labour (crime-as-a-service):</strong> tool makers, data brokers, scam operators, money mules and cash-out specialists form a <strong>criminal supply chain</strong>; specialisation raises productivity, as Adam Smith described.</li>
+          <li><strong>Negative externality:</strong> weak security in one firm harms customers and partners; firms <strong>under-invest</strong> because they do not bear the full social cost.</li>
+          <li><strong>Information asymmetry:</strong> victims cannot verify callers or apps; customers cannot judge a firm's security; fraud exploits the gap.</li>
+          <li><strong>Public good:</strong> national cyber security is non-rival and non-excludable; <strong>free-riding</strong> leads to under-provision.</li>
+          <li><strong>Under-reporting and deterrence:</strong> fewer reports lower <strong>p</strong>, encouraging more crime.</li>
+          <li><strong>Moral hazard:</strong> insurance and refunds may reduce care; paying ransoms <strong>funds further attacks</strong>.</li>
+          <li><strong>Opportunity cost:</strong> where legal jobs are scarce (fraud hubs such as Jamtara), the cost of choosing crime is low.</li>
+          <li><strong>Network externality in reverse:</strong> the larger the digital network, the more targets each criminal can reach.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>7. Routine activity theory (criminology)</summary>
+      <div class="note-body">
+        <ul class="pts">
+          <li>Proposed by <strong>Lawrence Cohen and Marcus Felson (1979)</strong>.</li>
+          <li>Crime occurs when three elements meet: a <strong>motivated offender</strong>, a <strong>suitable target</strong> and the <strong>absence of a capable guardian</strong>.</li>
+          <li><strong>In cyber space:</strong>
+            <ul>
+              <li><strong>Offenders</strong> can operate from anywhere, at low cost.</li>
+              <li><strong>Targets</strong> are everywhere: crores of users online 24 × 7.</li>
+              <li><strong>Guardians</strong> (security software, aware users, police) are often missing.</li>
+            </ul>
+          </li>
+          <li><strong>Prevention:</strong> remove any one element, especially by <strong>adding guardians</strong> (MFA, awareness, monitoring).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>8. Measures to control the rise of cybercrime</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Lever</th><th>Indian measures</th></tr>
+          <tr><td><strong>Raise p</strong> (detection)</td><td><strong>I4C</strong> (Indian Cyber Crime Coordination Centre), <strong>cybercrime.gov.in</strong>, state cyber police stations, forensic labs, <strong>Suspect Registry</strong></td></tr>
+          <tr><td><strong>Raise F</strong> (penalty)</td><td><strong>IT Act</strong> offences, <strong>BNS 2023</strong> provisions on organised crime, <strong>DPDP Act</strong> penalties up to ₹250 crore for firms</td></tr>
+          <tr><td><strong>Raise C</strong> (difficulty)</td><td><strong>MFA</strong>, RBI security rules, <strong>Sanchar Saathi</strong> (blocking fraudulent SIMs and handsets), KYC checks on mule accounts, awareness campaigns</td></tr>
+          <tr><td><strong>Cut B</strong> (gain)</td><td><strong>Helpline 1930</strong> and the <strong>Citizen Financial Cyber Fraud Reporting and Management System</strong>, which froze about <strong>₹5,489 crore</strong> by mid-2025</td></tr>
+        </table>
+        </div>
+        <ul class="pts">
+          <li><strong>Citizens:</strong> never share OTP or PIN, verify callers, use MFA, report within the "golden hour".</li>
+          <li><strong>Firms:</strong> patch software, train staff, keep backups, report incidents to <strong>CERT-In within 6 hours</strong>.</li>
+          <li><strong>International:</strong> mutual legal assistance and cooperation against scam centres abroad.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>9. Key terms (glossary) and sources</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+        <table class="nice">
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td><strong>Phishing</strong></td><td>Fraudulent messages to steal credentials; <strong>vishing</strong> (voice), <strong>smishing</strong> (SMS)</td></tr>
+          <tr><td><strong>Money mule</strong></td><td>A person whose bank account is used to <strong>move stolen money</strong></td></tr>
+          <tr><td><strong>Crime-as-a-service</strong></td><td>Selling ready-made <strong>criminal tools and services</strong> to other criminals</td></tr>
+          <tr><td><strong>Dark figure of crime</strong></td><td>Crime that is <strong>never reported or recorded</strong></td></tr>
+          <tr><td><strong>Chargesheet</strong></td><td>Police report filed in court after investigation, starting the trial</td></tr>
+          <tr><td><strong>CAGR</strong></td><td><strong>Compound annual growth rate</strong>: the steady yearly rate that links start and end values</td></tr>
+          <tr><td><strong>Expected punishment</strong></td><td><strong>p × F</strong>: chance of conviction times the penalty</td></tr>
+          <tr><td><strong>Deepfake</strong></td><td>AI-generated fake audio or video of a real person</td></tr>
+        </table>
+        </div>
+        <h4>Sources</h4>
+        <ul class="pts">
+          <li>NCRB, <em>Crime in India 2023</em>, as reported by <a href="https://www.thenewsminute.com/news/cybercrime-soars-by-31-in-india-karnataka-tops-with-21889-cases" target="_blank" rel="noopener">The News Minute</a> and <a href="https://visionias.in/current-affairs/news-today/2025-09-30/social-issues/national-crime-records-bureau-ncrb-releases-crime-in-india-2023-report" target="_blank" rel="noopener">Vision IAS</a>.</li>
+          <li>Ministry of Home Affairs reply in the Lok Sabha (July 2025) on 2024 fraud losses, as reported by <a href="https://scroll.in/latest/1084796/indians-lost-rs-22845-crore-to-cyber-fraud-in-2024-a-206-rise-from-previous-year-centre" target="_blank" rel="noopener">Scroll</a> and <a href="https://inc42.com/buzz/indians-lost-inr-22845-cr-to-cyber-fraud-in-2024-govt" target="_blank" rel="noopener">Inc42</a>.</li>
+          <li>Gary S. Becker (1968), "Crime and Punishment: An Economic Approach", <em>Journal of Political Economy</em>.</li>
+          <li>Cohen, L. and Felson, M. (1979), "Social Change and Crime Rate Trends: A Routine Activity Approach", <em>American Sociological Review</em>.</li>
+          <li>2016–2022 NCRB figures and the global cost estimate are approximate.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ SUMMARY + QUIZ ============ -->
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">10 · REVISE</span>
+      <h2>Summary and quick quiz</h2>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="card">
+        <h3>Key points</h3>
+        <ul class="pts">
+          <li>Cybercrime uses a computer as <strong>target, tool or incidental</strong> evidence.</li>
+          <li>Registered cases in India rose from <strong>12,317 (2016)</strong> to <strong>86,420 (2023)</strong>; reported fraud losses reached <strong>₹22,845 crore in 2024</strong>.</li>
+          <li>Causes: <strong>more targets</strong>, <strong>cheaper to commit</strong>, <strong>lower risk of punishment</strong>.</li>
+          <li><strong>Becker:</strong> crime pays if <strong>B &gt; pF + C</strong>; cyber space raises B and lowers p and C.</li>
+          <li><strong>Economies of scale</strong>, <strong>crime-as-a-service</strong>, <strong>externalities</strong> and <strong>information asymmetry</strong> drive the rise.</li>
+          <li>Policy must <strong>raise p, F and C</strong> and <strong>cut B</strong>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Exam practice</h3>
+        <ol>
+          <li><strong>Define cybercrime.</strong> How does it differ from traditional crime? <em>(5 marks)</em></li>
+          <li>Explain the <strong>reasons for the increase</strong> in cybercrime in India. <em>(10 marks)</em></li>
+          <li>Apply <strong>Becker's economic model of crime</strong> to explain the growth of cybercrime. <em>(10 marks)</em></li>
+          <li>What is <strong>crime-as-a-service</strong>? Explain using the concept of division of labour. <em>(5 marks)</em></li>
+          <li>Explain how <strong>economies of scale</strong> make online fraud profitable. <em>(5 marks)</em></li>
+          <li>Suggest <strong>policy measures</strong> to control cybercrime using economic reasoning. <em>(10 marks)</em></li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:36px">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+    <div class="quiz-score" id="quizScore"></div>
+    <div class="pager" style="margin-top:30px">
+      <a class="btn ghost" href="information-systems.html">◀ Previous: Information Systems</a>
+      <a class="btn" href="index.html">All topics ▶</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Learning material for BSc Economics, Fundamentals of Cyber Security, Unit 1. Figures marked approximate should be checked against the latest official source before use in exams or projects.
+  </div>
+</footer>
+
+<script>
+window.QUIZ = [
+  { q: "In Becker's model, a person commits a crime when:", options: ["B < pF + C", "B > pF + C", "p > F", "C > B"], answer: 1, why: "Crime is chosen when the <strong>benefit B exceeds the expected punishment pF plus the cost C</strong>." },
+  { q: "Which change does cyber space bring to Becker's terms?", options: ["B falls, p rises", "B rises, p and C fall", "F rises, C rises", "Nothing changes"], answer: 1, why: "Scale <strong>raises B</strong>; anonymity and foreign bases <strong>lower p</strong>; cheap tools <strong>lower C</strong>." },
+  { q: "A scammer sends 1 lakh messages and only 0.05% respond, yet makes a profit. Which concept explains this?", options: ["Diminishing returns", "Economies of scale and near-zero marginal cost", "Inflation", "Price discrimination"], answer: 1, why: "A <strong>fixed cost spread over a huge number of targets</strong> and almost <strong>zero cost per extra message</strong> make a tiny success rate profitable." },
+  { q: "Selling ready-made phishing kits and stolen data to other criminals is called:", options: ["Hacktivism", "Crime-as-a-service", "Data mining", "Cyber terrorism"], answer: 1, why: "<strong>Crime-as-a-service</strong> is a criminal supply chain based on <strong>specialisation and division of labour</strong>." },
+  { q: "A firm under-invests in security and its customers' data is stolen. This is an example of:", options: ["Positive externality", "Negative externality", "Public good", "Perfect competition"], answer: 1, why: "The firm imposes a <strong>cost on others (customers)</strong> that it does not fully bear: a <strong>negative externality</strong>." },
+  { q: "The 1930 helpline freezing stolen money mainly works by:", options: ["Raising F", "Cutting B", "Raising C", "Lowering p"], answer: 1, why: "If money is frozen before it is withdrawn, the criminal's <strong>gain B falls</strong>." },
+  { q: "According to routine activity theory, crime occurs when a motivated offender and a suitable target meet in the absence of:", options: ["A witness", "A capable guardian", "A victim", "A weapon"], answer: 1, why: "Cohen and Felson's third element is the <strong>absence of a capable guardian</strong>, such as security software or an aware user." },
+  { q: "Why are NCRB registered cases an underestimate of cybercrime?", options: ["Because of double counting", "Because of under-reporting (the dark figure of crime)", "Because cybercrime is falling", "Because NCRB counts only firms"], answer: 1, why: "Many victims <strong>never report</strong>, and many complaints <strong>never become FIRs</strong>: the <strong>dark figure of crime</strong>." }
+];
+</script>
+<script src="js/common.js?v=6"></script>
+<script src="js/cybercrimes.js?v=6"></script>
+<script src="js/notes.js?v=6"></script>
+</body>
+</html>
