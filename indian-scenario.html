@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Scenario of Cybercrimes | Cyber Security for Economics</title>
+<meta name="description" content="An interactive lesson for BSc Economics students on cybercrime in India: NCRB and I4C data, states and hotspots, motives, the money trail, the enforcement gap, laws and institutions, liability rules and policy choices, with detailed notes.">
+<link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav">
+      <a href="#snapshot">Snapshot</a>
+      <a href="#where">States</a>
+      <a href="#motives">Motives</a>
+      <a href="#money">Money trail</a>
+      <a href="#gap">Enforcement</a>
+      <a href="#framework">Framework</a>
+      <a href="#liability">Liability</a>
+      <a href="#budget">Policy</a>
+      <a href="#notes">Notes</a>
+      <a href="#quiz-sec">Quiz</a>
+    </nav>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 1 · Topic 5</span>
+      <h1>The Indian Scenario of Cybercrimes</h1>
+      <ul class="pts">
+        <li>India has one of the <strong>world's largest digital economies</strong>: crores of internet users and <strong>billions of UPI payments</strong> every month.</li>
+        <li>Cybercrime has grown with it: registered cases crossed <strong>1 lakh in 2024</strong>, and citizens reported losing about <strong>₹22,500 crore</strong> to cyber fraud in 2025.</li>
+        <li>This lesson uses <strong>Indian data</strong> to ask: <strong>where</strong> cybercrime happens, <strong>what</strong> it is, <strong>how</strong> the money moves, <strong>why</strong> so few are caught, and <strong>which policies</strong> give the best return.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">About 55 minutes</span>
+        <span class="chip">8 interactive activities</span>
+        <span class="chip">Indian data and policy</span>
+        <span class="chip">Detailed notes and quiz</span>
+      </div>
+    </div>
+    <!-- Animated: phone sending rupees into a web, a 1930 shield catching some -->
+    <svg class="hero-art" viewBox="0 0 500 380" role="img" aria-label="Rupees moving from a phone into a criminal network, with a 1930 helpline shield stopping some of them">
+      <g stroke="rgba(127,195,255,.25)" stroke-width="1.5">
+        <line x1="150" y1="190" x2="300" y2="110"/><line x1="150" y1="190" x2="300" y2="270"/>
+        <line x1="300" y1="110" x2="430" y2="70"/><line x1="300" y1="110" x2="430" y2="160"/>
+        <line x1="300" y1="270" x2="430" y2="220"/><line x1="300" y1="270" x2="430" y2="320"/>
+      </g>
+      <g fill="#163d5f" stroke="#7fc3ff" stroke-width="2">
+        <circle cx="300" cy="110" r="16"/><circle cx="300" cy="270" r="16"/>
+        <circle cx="430" cy="70" r="12"/><circle cx="430" cy="160" r="12"/><circle cx="430" cy="220" r="12"/><circle cx="430" cy="320" r="12"/>
+      </g>
+      <!-- phone -->
+      <rect x="70" y="120" width="80" height="140" rx="12" fill="#0d2b45" stroke="#7fc3ff" stroke-width="2"/>
+      <rect x="80" y="138" width="60" height="96" rx="4" fill="#163d5f"/>
+      <text x="110" y="180" text-anchor="middle" fill="#f0a020" font-size="26" font-weight="800">₹</text>
+      <text x="110" y="205" text-anchor="middle" fill="#cfe0ef" font-size="10">UPI</text>
+      <!-- moving coins -->
+      <g font-size="13" font-weight="800" text-anchor="middle">
+        <g><circle r="10" fill="#f0a020"/><text y="5" fill="#3b2500">₹</text><animateMotion dur="2.6s" repeatCount="indefinite" path="M150 190 L300 110 L430 70"/></g>
+        <g><circle r="10" fill="#f0a020"/><text y="5" fill="#3b2500">₹</text><animateMotion dur="2.6s" begin="-.9s" repeatCount="indefinite" path="M150 190 L300 270 L430 320"/></g>
+        <g><circle r="10" fill="#f0a020"/><text y="5" fill="#3b2500">₹</text><animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite" path="M150 190 L300 110 L430 160"/></g>
+      </g>
+      <!-- 1930 shield -->
+      <g class="floaty">
+        <path d="M225 160 l40 -14 l40 14 v28 c0 26 -18 40 -40 48 c-22 -8 -40 -22 -40 -48 z" fill="#0e8a87" stroke="#fff" stroke-width="2.5" transform="translate(-40 40)"/>
+        <text x="225" y="230" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">1930</text>
+        <text x="225" y="248" text-anchor="middle" fill="#e3f4f3" font-size="10">freeze</text>
+      </g>
+      <text x="300" y="30" fill="#fff" font-size="15" font-weight="700">India's fraud economy</text>
+      <text x="300" y="48" fill="#cfe0ef" font-size="11">victim → mule accounts → cash-out</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 1. SNAPSHOT ============ -->
+<section class="block" id="snapshot">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">1 · INDIA AT A GLANCE</span>
+      <h2>The numbers behind India's cybercrime problem</h2>
+      <ul class="pts">
+        <li>Two main official sources: <strong>NCRB</strong> (<em>Crime in India</em>: cases <strong>registered as FIRs</strong>) and <strong>I4C / NCRP</strong> (complaints and <strong>money lost</strong> reported online and on helpline <strong>1930</strong>).</li>
+        <li><strong>Click or hover over a bar</strong> to read each year.</li>
+      </ul>
+    </div>
+    <div class="stat-tiles reveal">
+      <div class="stat-tile"><div class="v">1,01,928</div><small>Cybercrime cases registered in <strong>2024</strong> (NCRB), up <strong>17.9%</strong>; rate <strong>7.3 per lakh</strong> people</small></div>
+      <div class="stat-tile"><div class="v">72.6%</div><small>Share of 2024 cases where the motive was <strong>fraud</strong></small></div>
+      <div class="stat-tile"><div class="v red">₹22,495 cr</div><small>Cyber fraud losses reported in <strong>2025</strong>, from about <strong>24 lakh complaints</strong> (I4C, in Parliament)</small></div>
+      <div class="stat-tile"><div class="v">₹8,189 cr</div><small>Money <strong>saved</strong> so far by freezing it in transit through <strong>1930 / CFCFRMS</strong></small></div>
+    </div>
+    <div class="trend reveal" style="margin-top:20px">
+      <svg id="trendSvg" viewBox="0 0 760 340" role="img" aria-label="Bar chart of cybercrime cases registered in India, 2016 to 2024"></svg>
+      <div class="trend-info" id="trendInfo"></div>
+    </div>
+    <div class="grid g2 reveal" style="margin-top:20px">
+      <div class="callout warn" style="margin:0">
+        <strong class="tag">Two sources, two pictures</strong>
+        <ul class="pts">
+          <li>About <strong>24 lakh</strong> fraud complaints (NCRP, 2025) but only about <strong>1 lakh FIRs</strong> (NCRB, 2024).</li>
+          <li>Most complaints are <strong>never converted into FIRs</strong>, and many victims <strong>never complain</strong>.</li>
+          <li>So official numbers are the <strong>tip of the iceberg</strong>: the <strong>dark figure of crime</strong>.</li>
+        </ul>
+      </div>
+      <div class="callout econ" style="margin:0">
+        <strong class="tag">Economics lens</strong>
+        <ul class="pts">
+          <li>Reported losses of <strong>₹22,000+ crore a year</strong> are larger than the annual budgets of many <strong>Union ministries</strong>.</li>
+          <li>The money is a <strong>transfer</strong> from households to criminals, much of it <strong>sent abroad</strong>: a <strong>leakage</strong> from India's circular flow of income.</li>
+          <li>Investment scams alone were about <strong>76%</strong> of the money lost in 2025.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. WHERE ============ -->
+<section class="block" id="where">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">2 · WHERE IT HAPPENS</span>
+      <h2>States, cities and hotspots</h2>
+      <ul class="pts">
+        <li>Cybercrime has <strong>two geographies</strong>: where the <strong>victims</strong> live (cases registered) and where the <strong>offenders</strong> operate (hotspots).</li>
+        <li>Switch between the two views below.</li>
+      </ul>
+    </div>
+    <div class="pill-select reveal" id="whereView">
+      <button class="active" data-v="victims">Where cases are registered (2024)</button>
+      <button data-v="offenders">Where offenders operate</button>
+    </div>
+    <div class="grid g2 reveal" style="align-items:start">
+      <div class="card" id="whereLeft"></div>
+      <div class="card" id="whereRight"></div>
+    </div>
+    <div class="callout econ reveal">
+      <strong class="tag">Economics lens</strong>
+      <ul class="pts">
+        <li><strong>Tech hubs top the tables</strong> (Telangana, Karnataka, Bengaluru) because they have <strong>more digital users with money</strong>, and also <strong>better reporting</strong> and dedicated cyber police: high numbers partly measure <strong>reporting</strong>, not only crime.</li>
+        <li>Offender hotspots behave like <strong>industrial clusters</strong> (Marshall): <strong>shared skills</strong>, <strong>local know-how</strong>, and a <strong>pool of workers</strong> with low <strong>opportunity cost</strong> (few local jobs).</li>
+        <li>The crime is <strong>exported</strong>: a fraudster in one state targets victims in another, so <strong>no single police force</strong> sees the whole picture.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. MOTIVES ============ -->
+<section class="block" id="motives">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">3 · WHAT AND WHY</span>
+      <h2>Motives behind cybercrime in India</h2>
+      <ul class="pts">
+        <li>NCRB records the <strong>motive</strong> of each case. <strong>Click a slice</strong> to explore it.</li>
+        <li>The message is simple: <strong>Indian cybercrime is mainly an economic crime</strong>.</li>
+      </ul>
+    </div>
+    <div class="donut-wrap reveal">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Donut chart of cybercrime motives in India, 2024"><g class="donut" id="donut"></g>
+        <text x="160" y="152" text-anchor="middle" font-size="15" fill="#4a5666">2024</text>
+        <text x="160" y="178" text-anchor="middle" font-size="22" font-weight="800" fill="#0d2b45" id="donutCenter">72.6%</text>
+      </svg>
+      <div class="card" id="motiveInfo"></div>
+    </div>
+    <h3 style="margin-top:36px" class="reveal">The big frauds of the 2020s</h3>
+    <div class="table-scroll reveal">
+      <table class="nice">
+        <tr><th>Fraud</th><th>How it works</th><th>Indian evidence</th><th>Economic angle</th></tr>
+        <tr><td><strong>Investment and trading scams</strong></td><td>Fake share-tips groups and trading apps show false profits</td><td>About <strong>76% of money lost</strong> to cyber fraud in 2025</td><td>Herd behaviour, overconfidence; <strong>high B per victim</strong></td></tr>
+        <tr><td><strong>"Digital arrest"</strong></td><td>Fake police or CBI officers on video call demand money</td><td>About <strong>₹1,935 crore lost in 2024</strong>; 83,000+ WhatsApp accounts blocked</td><td>Exploits <strong>fear</strong> and <strong>information asymmetry</strong> about legal procedure</td></tr>
+        <tr><td><strong>UPI, QR and payment fraud</strong></td><td>Fake collect requests, QR codes, fake customer-care numbers</td><td>Largest number of <strong>complaints</strong>, smaller amounts each</td><td><strong>Volume business</strong>: many small thefts</td></tr>
+        <tr><td><strong>Task and job scams</strong></td><td>Paid "tasks", then deposits to "unlock" earnings</td><td>Common among <strong>students and young job-seekers</strong></td><td>Targets those with <strong>low incomes</strong> seeking work</td></tr>
+        <tr><td><strong>Illegal loan apps</strong></td><td>Small loans, huge fees, harassment using phone contacts</td><td>Hundreds of apps removed after RBI and MeitY action</td><td>Fills a <strong>gap in formal credit</strong></td></tr>
+        <tr><td><strong>Sextortion</strong></td><td>Recorded or morphed video used to demand money</td><td>About <strong>3%</strong> of 2024 cases (sexual exploitation)</td><td><strong>Shame</strong> → under-reporting → low p</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. MONEY TRAIL ============ -->
+<section class="block" id="money">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">4 · FOLLOW THE MONEY</span>
+      <h2>The money trail of an Indian cyber fraud</h2>
+      <ul class="pts">
+        <li>Stolen money moves through <strong>five stages</strong> in a few hours. <strong>Click each stage</strong> to see how it works, how India is responding, and the economics.</li>
+        <li>Every stage is a <strong>chance to stop the money</strong>; the earlier, the better.</li>
+      </ul>
+    </div>
+    <div class="chain reveal">
+      <svg viewBox="0 0 900 180" role="img" aria-label="Five stages: hook, payment, layering, cash-out, abroad">
+        <defs><marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa7b5"/></marker></defs>
+        <g stroke="#9aa7b5" stroke-width="2.5" marker-end="url(#arrM)">
+          <line x1="162" y1="90" x2="190" y2="90"/><line x1="342" y1="90" x2="370" y2="90"/><line x1="522" y1="90" x2="550" y2="90"/><line x1="702" y1="90" x2="730" y2="90"/>
+        </g>
+        <circle r="8" fill="#f0a020"><animateMotion dur="5s" repeatCount="indefinite" path="M85 40 L815 40"/></circle>
+        <g class="chain-node" data-c="0"><rect x="12" y="55" width="150" height="70" rx="12"/><text x="87" y="86" text-anchor="middle">1. The hook</text><text class="sub" x="87" y="106" text-anchor="middle">call, group, fake app</text></g>
+        <g class="chain-node" data-c="1"><rect x="192" y="55" width="150" height="70" rx="12"/><text x="267" y="86" text-anchor="middle">2. Payment</text><text class="sub" x="267" y="106" text-anchor="middle">UPI / IMPS to a mule</text></g>
+        <g class="chain-node" data-c="2"><rect x="372" y="55" width="150" height="70" rx="12"/><text x="447" y="86" text-anchor="middle">3. Layering</text><text class="sub" x="447" y="106" text-anchor="middle">split across accounts</text></g>
+        <g class="chain-node" data-c="3"><rect x="552" y="55" width="150" height="70" rx="12"/><text x="627" y="86" text-anchor="middle">4. Cash-out</text><text class="sub" x="627" y="106" text-anchor="middle">ATM, crypto, hawala</text></g>
+        <g class="chain-node" data-c="4"><rect x="732" y="55" width="150" height="70" rx="12"/><text x="807" y="86" text-anchor="middle">5. Abroad</text><text class="sub" x="807" y="106" text-anchor="middle">scam compounds</text></g>
+        <text x="450" y="160" text-anchor="middle" font-size="13" fill="#4a5666">Time from payment to cash-out: often <tspan font-weight="700">minutes to hours</tspan></text>
+      </svg>
+    </div>
+    <div class="card crime-detail reveal" id="moneyInfo"></div>
+  </div>
+</section>
+
+<!-- ============ 5. ENFORCEMENT GAP ============ -->
+<section class="block" id="gap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">5 · THE ENFORCEMENT GAP</span>
+      <h2>From complaint to conviction: a leaking funnel</h2>
+      <ul class="pts">
+        <li>At each step, <strong>most cases drop out</strong>. Few complaints become FIRs, few FIRs reach a chargesheet, and very few end in conviction.</li>
+        <li>In Becker's terms, the <strong>probability of punishment p</strong> is <strong>very low</strong>, so cybercrime <strong>pays</strong>.</li>
+      </ul>
+    </div>
+    <div class="grid g2 reveal" style="align-items:center">
+      <div class="funnel" id="funnel">
+        <div class="f-row" style="width:100%;background:#1f6fb2"><span class="n">≈ 24 lakh</span>financial fraud complaints on NCRP<small>2025, I4C</small></div>
+        <div class="f-row" style="width:72%;background:#0e8a87;transition-delay:.15s"><span class="n">≈ 1.02 lakh</span>cybercrime FIRs registered<small>2024, NCRB (all motives)</small></div>
+        <div class="f-row" style="width:48%;background:#9a5b00;transition-delay:.3s"><span class="n">≈ 1 in 5</span>cases chargesheeted<small>Telangana 20.9%, Karnataka 18.1% (2023)</small></div>
+        <div class="f-row" style="width:30%;background:#d64545;transition-delay:.45s"><span class="n">Very few</span>convictions<small>trials take years</small></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Why the funnel leaks</h3>
+        <ul class="pts">
+          <li><strong>Jurisdiction:</strong> victim in Kerala, fraudster in Jharkhand, server abroad. <strong>Police</strong> is a <strong>State subject</strong>, so states must <strong>coordinate</strong>.</li>
+          <li><strong>Capacity:</strong> too few trained <strong>cyber investigators</strong> and <strong>forensic labs</strong>; huge backlogs.</li>
+          <li><strong>Evidence:</strong> data sits with <strong>banks, telecoms and foreign platforms</strong>; requests are slow.</li>
+          <li><strong>Small amounts:</strong> victims of ₹2,000 frauds rarely pursue an FIR: the <strong>cost of reporting exceeds the expected benefit</strong>.</li>
+          <li><strong>Mules, not masterminds:</strong> arrests usually catch <strong>account holders</strong>, not organisers.</li>
+        </ul>
+        <div class="callout econ" style="margin:10px 0 0"><strong class="tag">Economics</strong><ul class="pts"><li>Even with a ₹10 lakh penalty, if p = 0.5%, the <strong>expected penalty is only ₹5,000</strong>: smaller than the gain from a single scam.</li></ul></div>
+      </div>
+    </div>
+    <ul class="pts reveal" style="font-size:.88rem;color:var(--ink-soft);margin-top:14px"><li>The rows come from <strong>different sources and years</strong> and are not strictly comparable; the funnel shows the <strong>pattern</strong>, not exact ratios.</li></ul>
+  </div>
+</section>
+
+<!-- ============ 6. FRAMEWORK ============ -->
+<section class="block" id="framework">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">6 · INDIA'S RESPONSE</span>
+      <h2>Laws, institutions and citizen tools</h2>
+      <ul class="pts">
+        <li>India's response has <strong>three layers</strong>: <strong>laws</strong> that define offences, <strong>institutions</strong> that enforce them, and <strong>tools</strong> that citizens can use.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="tabs" data-tabs="fw">
+        <button class="active" data-tab="laws">Laws</button>
+        <button data-tab="inst">Institutions</button>
+        <button data-tab="tools">Citizen tools</button>
+      </div>
+      <div class="tab-panel active" data-group="fw" data-panel="laws">
+        <div class="table-scroll">
+          <table class="nice">
+            <tr><th>Law</th><th>Key provisions</th></tr>
+            <tr><td><strong>Information Technology Act, 2000</strong> (amended 2008)</td><td>s.43 and 66 hacking and damage; <strong>66C</strong> identity theft; <strong>66D</strong> cheating by personation using a computer; 66E privacy; 67 obscene content; <strong>66F</strong> cyber terrorism (up to life); <strong>43A</strong> compensation for negligent data handling; 69A blocking of websites and apps; 70 protected systems</td></tr>
+            <tr><td><strong>Bharatiya Nyaya Sanhita, 2023</strong> (replaced the IPC from 1 July 2024)</td><td><strong>Cheating</strong> (s.318), cheating by personation (s.319), <strong>extortion</strong> (s.308), and <strong>organised crime</strong> (s.111), which explicitly includes <strong>cyber crimes</strong> by gangs</td></tr>
+            <tr><td><strong>Bharatiya Sakshya Adhiniyam, 2023</strong></td><td>Rules for <strong>electronic evidence</strong> (s.63, earlier s.65B of the Evidence Act)</td></tr>
+            <tr><td><strong>Digital Personal Data Protection Act, 2023</strong> and <strong>DPDP Rules, 2025</strong></td><td>Duties of firms holding personal data; <strong>breach notification</strong>; penalties up to <strong>₹250 crore</strong>; Data Protection Board</td></tr>
+            <tr><td><strong>Telecommunications Act, 2023</strong></td><td>Biometric-based SIM issue; penalties for SIMs obtained by fraud</td></tr>
+            <tr><td><strong>National Cyber Security Policy, 2013</strong></td><td>Vision of a secure cyber space; skilled workforce; protection of critical infrastructure (a new strategy is awaited)</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="tab-panel" data-group="fw" data-panel="inst">
+        <div class="table-scroll">
+          <table class="nice">
+            <tr><th>Institution</th><th>Under</th><th>Role</th></tr>
+            <tr><td><strong>I4C</strong>: Indian Cyber Crime Coordination Centre (2020)</td><td>Ministry of Home Affairs</td><td>National coordination of police; runs <strong>NCRP</strong>, <strong>1930</strong>, <strong>CFCFRMS</strong>, the <strong>Suspect Registry</strong>, training (CyTrain) and the Samanvaya platform</td></tr>
+            <tr><td><strong>CERT-In</strong></td><td>MeitY</td><td>National agency for <strong>cyber incidents</strong>; alerts; 6-hour reporting rule</td></tr>
+            <tr><td><strong>NCIIPC</strong></td><td>NTRO</td><td>Protects <strong>critical information infrastructure</strong> (power, banking, telecom, transport)</td></tr>
+            <tr><td><strong>National Cyber Security Coordinator</strong></td><td>National Security Council Secretariat</td><td>Coordinates strategy across ministries</td></tr>
+            <tr><td><strong>Department of Telecommunications</strong></td><td>Ministry of Communications</td><td><strong>Sanchar Saathi</strong> and <strong>Chakshu</strong>; cutting fraudulent SIMs; blocking spoofed calls</td></tr>
+            <tr><td><strong>RBI, SEBI, IRDAI</strong></td><td>Regulators</td><td>Cyber rules for banks, payment firms, markets and insurers; RBI's <strong>MuleHunter.AI</strong> to detect mule accounts</td></tr>
+            <tr><td><strong>State police cyber cells</strong> and <strong>cyber police stations</strong></td><td>State governments</td><td>Register FIRs, investigate, arrest; <strong>police is a State subject</strong></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="tab-panel" data-group="fw" data-panel="tools">
+        <div class="grid g3">
+          <div class="card"><h3>1930 helpline</h3><ul class="pts"><li>Call <strong>at once</strong> after a financial fraud.</li><li>Police and banks try to <strong>freeze the money</strong> before it is withdrawn.</li></ul></div>
+          <div class="card"><h3>cybercrime.gov.in</h3><ul class="pts"><li><strong>National Cyber Crime Reporting Portal</strong> for all cybercrime complaints.</li><li>Special section for crimes against <strong>women and children</strong>.</li></ul></div>
+          <div class="card"><h3>Sanchar Saathi</h3><ul class="pts"><li>See <strong>all SIMs</strong> in your name; block <strong>lost or stolen phones</strong>.</li><li><strong>Chakshu</strong>: report suspicious calls and messages.</li></ul></div>
+          <div class="card"><h3>Suspect Registry</h3><ul class="pts"><li>Database of fraudsters' <strong>accounts, phones and IDs</strong>, shared with banks (2024).</li></ul></div>
+          <div class="card"><h3>Cyber Dost and CERT-In alerts</h3><ul class="pts"><li><strong>Awareness</strong> posts on new scams; security advisories.</li></ul></div>
+          <div class="card"><h3>Cyber Swachhta Kendra</h3><ul class="pts"><li>Free tools to <strong>clean infected devices</strong> (botnet removal).</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. LIABILITY ============ -->
+<section class="block" id="liability">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">7 · WHO SHOULD PAY?</span>
+      <h2>Liability rules and incentives</h2>
+      <ul class="pts">
+        <li>When money is stolen from a bank account, <strong>who bears the loss</strong>: the customer or the bank?</li>
+        <li>Economists answer: put the loss on the party who can <strong>prevent it most cheaply</strong> (the <strong>least-cost avoider</strong>), so that both sides have <strong>incentives to take care</strong>.</li>
+        <li><strong>Choose a rule</strong> and see how incentives change.</li>
+      </ul>
+    </div>
+    <div class="lever-row reveal" id="ruleBtns">
+      <button data-r="customer">Customer always pays<small>caveat emptor</small></button>
+      <button data-r="bank">Bank always pays<small>full refund</small></button>
+      <button class="active" data-r="rbi">RBI rule (2017)<small>depends on fault and speed</small></button>
+      <button data-r="none">No clear rule<small>case by case</small></button>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-panel">
+        <h3 style="margin-top:0" id="ruleTitle"></h3>
+        <div id="ruleText"></div>
+      </div>
+      <div class="calc-panel">
+        <h3 style="margin-top:0">Effect on incentives (illustrative)</h3>
+        <div class="eq-bars" id="ruleBars"></div>
+        <div class="verdict" id="ruleVerdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. POLICY BUDGET ============ -->
+<section class="block" id="budget">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">8 · POLICY CHOICES</span>
+      <h2>You are the policy-maker: spend ₹100 crore</h2>
+      <ul class="pts">
+        <li>You have <strong>₹100 crore</strong> to reduce cyber fraud losses. Divide it among <strong>five policies</strong>.</li>
+        <li>Each policy has <strong>diminishing returns</strong>: the first crores do the most good.</li>
+        <li>Aim: <strong>prevent the most losses</strong>. Hint: watch the <strong>marginal benefit</strong> of each policy.</li>
+      </ul>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-panel" id="budgetSliders"></div>
+      <div class="calc-panel">
+        <h3 style="margin-top:0">Marginal benefit of the next ₹1 crore</h3>
+        <div class="eq-bars" id="budgetMB"></div>
+        <div class="verdict" id="budgetVerdict"></div>
+        <div class="btn-row"><button class="btn small ghost" id="budgetEqual">Split equally</button><button class="btn small ghost" id="budgetBest">Show the best split</button></div>
+      </div>
+    </div>
+    <div class="callout econ reveal">
+      <strong class="tag">What the game teaches</strong>
+      <ul class="pts">
+        <li><strong>Equi-marginal principle:</strong> a budget is best used when the <strong>last rupee spent on each policy</strong> gives the <strong>same benefit</strong>.</li>
+        <li>Putting everything into one policy wastes money because of <strong>diminishing marginal returns</strong>.</li>
+        <li>Every rupee has an <strong>opportunity cost</strong>: money for police labs is money not spent on awareness.</li>
+        <li>The numbers are <strong>illustrative</strong>; real policy needs <strong>evaluation data</strong>, which India still lacks for most schemes.</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top:38px" class="reveal">Challenges and the way forward</h3>
+    <div class="table-scroll reveal">
+      <table class="nice">
+        <tr><th>Challenge</th><th>Way forward</th><th>Becker lever</th></tr>
+        <tr><td>Low reporting and FIR conversion</td><td><strong>Zero FIRs</strong> online; automatic FIR above a threshold amount; victim support</td><td>Raise <strong>p</strong></td></tr>
+        <tr><td>Inter-state and foreign jurisdiction</td><td>Joint task forces; I4C coordination; treaties and action against <strong>scam compounds abroad</strong></td><td>Raise <strong>p</strong></td></tr>
+        <tr><td>Shortage of skilled investigators and labs</td><td>Cyber cadres in police; more forensic labs; training (CyTrain)</td><td>Raise <strong>p</strong></td></tr>
+        <tr><td>Mule accounts and SIMs</td><td>Stronger KYC; AI mule detection; <strong>RBI SOP on mule accounts</strong> (directed by the Supreme Court, 2026); one-person SIM limits</td><td>Raise <strong>C</strong></td></tr>
+        <tr><td>Fast cash-out</td><td>Faster freezing via 1930; cooling periods for new payees; crypto exchange rules</td><td>Cut <strong>B</strong></td></tr>
+        <tr><td>Low digital literacy</td><td>Mass awareness in <strong>local languages</strong>; school and college curriculum; help for the elderly</td><td>Raise <strong>C</strong></td></tr>
+        <tr><td>Weak data protection by firms</td><td>Enforce the <strong>DPDP Act</strong>; audits; penalties</td><td>Raise <strong>F</strong> (for firms)</td></tr>
+        <tr><td>Poor data and evaluation</td><td>Publish detailed NCRP data; independent evaluation of schemes</td><td>Better policy choices</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAILED NOTES ============ -->
+<section class="block" id="notes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">9 · DETAILED NOTES</span>
+      <h2>Study notes: The Indian Scenario of Cybercrimes</h2>
+      <ul class="pts">
+        <li>Complete, exam-ready notes for this topic, arranged <strong>question by question</strong>.</li>
+        <li>Click a heading to open it, use <strong>Open all</strong> to read everything, or <strong>Print / save as PDF</strong> to keep a copy.</li>
+      </ul>
+    </div>
+    <div class="notes-tools">
+      <button class="btn small" id="notesExpand">Open all</button>
+      <button class="btn ghost small" id="notesCollapse">Close all</button>
+      <button class="btn amber small" id="notesPrint">🖨 Print / save as PDF</button>
+    </div>
+
+    <details class="note" open>
+      <summary>1. Background: India's digital economy and the growth of cybercrime</summary>
+      <div class="note-body">
+        <h4>The digital context</h4>
+        <ul class="pts">
+          <li>India has <strong>more than 90 crore internet users</strong> (TRAI), among the most in the world, with some of the <strong>cheapest mobile data</strong>.</li>
+          <li><strong>UPI</strong> handles <strong>well over 1,500 crore (15 billion) transactions a month</strong>; India is the world's largest real-time payments market.</li>
+          <li><strong>Digital public infrastructure</strong> (Aadhaar, UPI, DigiLocker) brought <strong>crores of first-time users</strong> online, many with <strong>low digital literacy</strong>.</li>
+        </ul>
+        <h4>Growth of registered cybercrime (NCRB)</h4>
+        <div class="table-scroll">
+          <table class="nice">
+            <tr><th>Year</th><th>Cases</th><th>Change</th></tr>
+            <tr><td>2016</td><td>12,317</td><td>–</td></tr>
+            <tr><td>2018</td><td>27,248</td><td>more than double 2016</td></tr>
+            <tr><td>2020</td><td>50,035</td><td>COVID-19: life moves online</td></tr>
+            <tr><td>2022</td><td>65,893</td><td>+24% on 2021</td></tr>
+            <tr><td>2023</td><td>86,420</td><td>+31.2%</td></tr>
+            <tr><td><strong>2024</strong></td><td><strong>1,01,928</strong></td><td><strong>+17.9%</strong>; rate 7.3 per lakh</td></tr>
+          </table>
+        </div>
+        <ul class="pts">
+          <li>Cases rose about <strong>eightfold</strong> from 2016 to 2024, while <strong>total crime fell</strong> in 2024.</li>
+          <li><strong>Money lost</strong> (I4C): about <strong>₹7,465 crore (2023)</strong>, <strong>₹22,845 crore (2024)</strong> and <strong>₹22,495 crore (2025)</strong>; about <strong>₹53,000 crore</strong> over six years.</li>
+          <li>Figures for 2016–2021 are taken from NCRB reports as quoted in secondary sources; check the original tables before using them in a project.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Open with <strong>one growth figure</strong> (12,317 → 1,01,928 cases) and <strong>one loss figure</strong> (₹22,000+ crore a year). Then explain the <strong>digital context</strong> that made the rise possible.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>2. State-wise and regional pattern</summary>
+      <div class="note-body">
+        <h4>Where cases are registered (2024)</h4>
+        <ul class="pts">
+          <li><strong>Telangana</strong> had the most cases: <strong>27,230</strong> (up from 18,236 in 2023), and a very high rate per lakh population.</li>
+          <li><strong>Karnataka</strong>: about <strong>22,000</strong> (it was first in 2023 with 21,889). <strong>Bengaluru</strong> alone registered <strong>17,561</strong>, over half of all metro-city cases.</li>
+          <li><strong>Uttar Pradesh</strong>: 11,073; <strong>Maharashtra</strong>: 9,922 (fraud 6,198).</li>
+        </ul>
+        <h4>Why the southern tech hubs lead</h4>
+        <ul class="pts">
+          <li>More <strong>digitally active, higher-income</strong> people → more <strong>suitable targets</strong>.</li>
+          <li><strong>Better reporting</strong> and dedicated <strong>cyber police stations</strong>: high numbers partly reflect <strong>willingness to register FIRs</strong>.</li>
+          <li>So <strong>registered crime ≠ actual crime</strong>: states with weak registration may look "safe".</li>
+        </ul>
+        <h4>Offender hotspots</h4>
+        <ul class="pts">
+          <li>Domestic hubs include <strong>Jamtara and Deoghar</strong> (Jharkhand), <strong>Nuh/Mewat</strong> (Haryana), <strong>Bharatpur and Alwar</strong> (Rajasthan) and <strong>Mathura</strong> (UP).</li>
+          <li>Organised <strong>scam compounds</strong> in <strong>Cambodia, Myanmar and Laos</strong> run large frauds against Indians, often using <strong>trafficked workers</strong> lured by fake job offers (<strong>"cyber slavery"</strong>).</li>
+          <li>Economics: hotspots form where <strong>job opportunities are scarce</strong> (low opportunity cost), <strong>know-how spreads locally</strong>, and <strong>enforcement is weak</strong>: a criminal <strong>industrial cluster</strong>.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Make the distinction between <strong>victim geography</strong> and <strong>offender geography</strong>, and say why <strong>registered data can mislead</strong>.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>3. Types and motives of cybercrime in India</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+          <table class="nice">
+            <tr><th>Motive (NCRB)</th><th>2023</th><th>2024</th></tr>
+            <tr><td><strong>Fraud</strong></td><td>59,526 (68.9%)</td><td><strong>73,987 (72.6%)</strong></td></tr>
+            <tr><td><strong>Sexual exploitation</strong></td><td>4,199 (4.9%)</td><td>3,190 (3.1%)</td></tr>
+            <tr><td><strong>Extortion</strong></td><td>3,326 (3.8%)</td><td>2,536 (2.5%)</td></tr>
+            <tr><td>Others (revenge, anger, prank, political, unknown)</td><td>remainder</td><td>about 22%</td></tr>
+          </table>
+        </div>
+        <h4>Leading frauds</h4>
+        <ul class="pts">
+          <li><strong>Investment and trading scams:</strong> about <strong>76%</strong> of money lost to cyber fraud in 2025.</li>
+          <li><strong>"Digital arrest" scams:</strong> about <strong>₹1,935 crore</strong> lost in 2024; over <strong>83,000 WhatsApp accounts</strong> and thousands of Skype IDs blocked.</li>
+          <li><strong>UPI, QR and card fraud:</strong> the largest <strong>number</strong> of complaints.</li>
+          <li><strong>Task/job scams</strong>, <strong>illegal loan apps</strong>, <strong>sextortion</strong>, <strong>SIM-swap fraud</strong>.</li>
+          <li><strong>Attacks on institutions:</strong> AIIMS ransomware (2022), Star Health data leak (2024), WazirX crypto theft (2024).</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Say clearly that <strong>about three-quarters of Indian cybercrime is fraud</strong>: it is mainly an <strong>economic crime</strong>, which is why economics explains it so well.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>4. Legal framework</summary>
+      <div class="note-body">
+        <ul class="pts">
+          <li><strong>IT Act, 2000</strong> (amended 2008): s.43 (damage to computer systems, civil), <strong>s.43A</strong> (compensation for negligent data handling), s.65 (tampering with source code), s.66 (hacking), <strong>s.66C</strong> (identity theft), <strong>s.66D</strong> (cheating by personation), s.66E (privacy violation), <strong>s.66F</strong> (cyber terrorism, up to life imprisonment), s.67/67A/67B (obscene and child sexual abuse material), s.69A (blocking), s.70 (protected systems), s.72A (disclosure in breach of contract).</li>
+          <li><strong>Bharatiya Nyaya Sanhita, 2023</strong> (from 1 July 2024): s.318 cheating, s.319 cheating by personation, s.308 extortion, <strong>s.111 organised crime</strong> (covers cyber crimes by gangs).</li>
+          <li><strong>Bharatiya Nagarik Suraksha Sanhita, 2023</strong>: <strong>Zero FIR</strong> and e-FIR; electronic summons.</li>
+          <li><strong>Bharatiya Sakshya Adhiniyam, 2023</strong>: s.63 on <strong>electronic evidence</strong>.</li>
+          <li><strong>DPDP Act, 2023</strong> and <strong>DPDP Rules, 2025</strong>: data protection duties, breach notification, penalties up to <strong>₹250 crore</strong>.</li>
+          <li><strong>Telecommunications Act, 2023</strong>: biometric SIM verification; penalties for fraudulent SIMs.</li>
+          <li><strong>CERT-In Directions, 2022</strong>: report incidents within <strong>6 hours</strong>.</li>
+          <li><strong>RBI circular (2017)</strong> on customer liability in unauthorised electronic transactions.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Quote <strong>66C, 66D and 66F</strong> of the IT Act and <strong>s.111 BNS</strong>; most answers miss the new criminal laws.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>5. Institutional framework and citizen tools</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+          <table class="nice">
+            <tr><th>Body / tool</th><th>Role</th></tr>
+            <tr><td><strong>I4C</strong> (MHA, 2020)</td><td>Coordinates police nationally; NCRP portal; 1930; CFCFRMS; Suspect Registry; Samanvaya; CyTrain; Cyber Fraud Mitigation Centre</td></tr>
+            <tr><td><strong>CERT-In</strong> (MeitY)</td><td>Incident response, alerts, audits</td></tr>
+            <tr><td><strong>NCIIPC</strong> (NTRO)</td><td>Critical information infrastructure</td></tr>
+            <tr><td><strong>National Cyber Security Coordinator</strong></td><td>Strategy across government</td></tr>
+            <tr><td><strong>DoT</strong></td><td>Sanchar Saathi, Chakshu, CEIR (block stolen phones), SIM disconnection</td></tr>
+            <tr><td><strong>RBI / NPCI</strong></td><td>Payment security; MuleHunter.AI; fraud reporting by banks</td></tr>
+            <tr><td><strong>State police</strong></td><td>Cyber cells and cyber police stations; FIRs and investigation</td></tr>
+            <tr><td><strong>Data Protection Board</strong></td><td>Enforces the DPDP Act</td></tr>
+          </table>
+        </div>
+        <h4>Results so far</h4>
+        <ul class="pts">
+          <li>About <strong>₹8,189 crore saved</strong> through CFCFRMS from over <strong>23 lakh complaints</strong>.</li>
+          <li>About <strong>8.6 lakh mule accounts frozen</strong> by I4C's Cyber Fraud Mitigation Centre (reported).</li>
+          <li>Lakhs of <strong>fraudulent SIMs</strong> and tens of thousands of <strong>WhatsApp and Skype IDs</strong> blocked.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Organise this as <strong>laws → institutions → tools → results</strong>; end with <strong>one evaluation point</strong> (savings are still small compared with losses).</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>6. Economic analysis of cybercrime in India</summary>
+      <div class="note-body">
+        <h4>(a) Becker's model in the Indian setting</h4>
+        <ul class="pts">
+          <li><strong>B high:</strong> crores of new digital users; instant payments; large savings among the elderly.</li>
+          <li><strong>p low:</strong> few complaints become FIRs; about 1 in 5 cases chargesheeted; very few convictions.</li>
+          <li><strong>C low:</strong> cheap SIMs and data, rented mule accounts, ready-made scripts and apps.</li>
+          <li>Result: <strong>B &gt; pF + C</strong> for many offenders: cybercrime <strong>pays</strong>.</li>
+        </ul>
+        <h4>(b) Labour market and regional inequality</h4>
+        <ul class="pts">
+          <li>Offenders and mules often come from regions with <strong>youth unemployment</strong>: their <strong>opportunity cost</strong> is low.</li>
+          <li>Hotspots act as <strong>clusters</strong>: shared skills, imitation, local networks (Marshall's external economies).</li>
+        </ul>
+        <h4>(c) Federalism and coordination</h4>
+        <ul class="pts">
+          <li><strong>Police and public order</strong> are <strong>State subjects</strong> (Seventh Schedule, List II), but cybercrime <strong>crosses borders</strong>.</li>
+          <li>Each state bears the cost of investigating crimes whose offenders are elsewhere: a <strong>coordination problem</strong> with high <strong>transaction costs</strong>; I4C exists to lower them.</li>
+        </ul>
+        <h4>(d) Information asymmetry and behavioural biases</h4>
+        <ul class="pts">
+          <li>Victims cannot verify callers or apps; fraudsters exploit <strong>fear</strong> (digital arrest), <strong>greed</strong> and <strong>herd behaviour</strong> (investment groups), and <strong>sunk-cost thinking</strong> (task scams).</li>
+          <li><strong>Awareness</strong> is a <strong>public good</strong>: the state must provide it.</li>
+        </ul>
+        <h4>(e) Liability rules and moral hazard</h4>
+        <ul class="pts">
+          <li>The <strong>RBI's 2017 rule</strong>: <strong>zero liability</strong> for the customer when the <strong>bank is at fault</strong>, or when a third-party breach is <strong>reported within 3 working days</strong>; <strong>limited liability</strong> (capped amounts) if reported in 4–7 days; the customer bears the loss if they <strong>shared OTP/PIN</strong>, until they report it.</li>
+          <li>This places the loss on the <strong>least-cost avoider</strong> and keeps incentives for <strong>both</strong> sides to take care, avoiding <strong>moral hazard</strong>.</li>
+        </ul>
+        <h4>(f) Cost–benefit of enforcement</h4>
+        <ul class="pts">
+          <li><strong>CFCFRMS</strong> has saved over <strong>₹8,000 crore</strong>: a high return on a modest public investment.</li>
+          <li>But savings are still a <strong>small share</strong> of losses; the <strong>marginal benefit</strong> of faster freezing and better police capacity is likely <strong>high</strong>.</li>
+          <li><strong>Equi-marginal principle:</strong> spread the budget so that the <strong>last rupee</strong> on each policy gives equal benefit.</li>
+        </ul>
+        <h4>(g) Distribution and trust</h4>
+        <ul class="pts">
+          <li>Losses fall heavily on the <strong>elderly, rural and first-time users</strong> and on <strong>small savers</strong>: cybercrime is <strong>regressive</strong> in its impact.</li>
+          <li>Fraud erodes <strong>trust</strong> in UPI and digital finance; trust is the basis of <strong>network effects</strong> (Metcalfe's law), so fraud reduces the <strong>value of the whole network</strong>.</li>
+          <li>Money sent abroad is a <strong>leakage</strong> from the economy.</li>
+        </ul>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>For a 10-mark "economic analysis" answer, use <strong>Becker + labour market + federalism + liability</strong>, each with one Indian fact.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>7. Challenges in controlling cybercrime in India</summary>
+      <div class="note-body">
+        <ul class="pts">
+          <li><strong>Under-reporting</strong> and low <strong>FIR conversion</strong>: the dark figure of crime.</li>
+          <li><strong>Jurisdiction:</strong> inter-state and <strong>cross-border</strong> offenders; slow <strong>mutual legal assistance</strong>.</li>
+          <li><strong>Capacity:</strong> few trained investigators, forensic labs and cyber prosecutors; <strong>court backlogs</strong>.</li>
+          <li><strong>Mule accounts and SIMs:</strong> weak KYC lets criminals rent identities cheaply.</li>
+          <li><strong>Speed of money:</strong> instant payments and crypto allow cash-out within minutes.</li>
+          <li><strong>Low digital literacy</strong>, especially among the elderly and rural users, in many languages.</li>
+          <li><strong>New technology:</strong> AI deepfakes and voice cloning make scams more convincing.</li>
+          <li><strong>Data gaps:</strong> limited public data for <strong>policy evaluation</strong>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>8. Way forward</summary>
+      <div class="note-body">
+        <div class="table-scroll">
+          <table class="nice">
+            <tr><th>Measure</th><th>Economic logic</th></tr>
+            <tr><td>Automatic or e-FIR for frauds above a set amount; Zero FIR</td><td>Raises <strong>p</strong>; lowers victims' <strong>cost of reporting</strong></td></tr>
+            <tr><td>Specialist cyber police cadre, labs, prosecutors</td><td>Raises <strong>p</strong> and speeds up punishment</td></tr>
+            <tr><td>Stronger KYC, mule detection (MuleHunter.AI), RBI SOP on mule accounts</td><td>Raises the <strong>cost C</strong> of committing fraud</td></tr>
+            <tr><td>Faster freezing; cooling periods; limits for new payees</td><td>Cuts the <strong>benefit B</strong></td></tr>
+            <tr><td>Telecom controls on SIMs and spoofed calls</td><td>Raises <strong>C</strong>; cuts reach (scale)</td></tr>
+            <tr><td>Awareness in local languages; school curricula</td><td>Reduces <strong>information asymmetry</strong>; lowers success rate</td></tr>
+            <tr><td>International cooperation against scam compounds</td><td>Raises <strong>p</strong> for offenders abroad</td></tr>
+            <tr><td>Enforcing the DPDP Act on firms</td><td>Internalises the <strong>externality</strong> of data leaks</td></tr>
+            <tr><td>Public data and independent evaluation</td><td>Evidence-based allocation of the <strong>budget</strong></td></tr>
+          </table>
+        </div>
+        <div class="exam-tip"><strong class="tag">Exam tip</strong>Group the way forward under <strong>raise p, raise F, raise C, cut B</strong>. That structure shows economic reasoning at once.</div>
+      </div>
+    </details>
+
+    <details class="note">
+      <summary>9. Glossary and sources</summary>
+      <div class="note-body">
+        <h4>Glossary</h4>
+        <ul class="pts">
+          <li><strong>NCRB:</strong> National Crime Records Bureau; publishes <em>Crime in India</em>.</li>
+          <li><strong>I4C:</strong> Indian Cyber Crime Coordination Centre (MHA).</li>
+          <li><strong>NCRP:</strong> National Cyber Crime Reporting Portal, cybercrime.gov.in.</li>
+          <li><strong>CFCFRMS:</strong> Citizen Financial Cyber Fraud Reporting and Management System, behind helpline 1930.</li>
+          <li><strong>Mule account:</strong> a bank account used to receive and pass on stolen money.</li>
+          <li><strong>Zero FIR:</strong> an FIR that can be filed at any police station, regardless of jurisdiction.</li>
+          <li><strong>Least-cost avoider:</strong> the party that can prevent a loss most cheaply.</li>
+          <li><strong>Equi-marginal principle:</strong> allocate a budget so the marginal benefit per rupee is equal across uses.</li>
+        </ul>
+        <h4>Sources</h4>
+        <ul class="pts">
+          <li>NCRB, <em>Crime in India</em> 2023 and 2024; PIB releases on cybercrime statistics.</li>
+          <li>Ministry of Home Affairs / I4C replies in Parliament on cyber fraud losses (2024, 2025) and CFCFRMS savings.</li>
+          <li>Government reply on digital arrest losses (2024); RBI circular on customer liability (July 2017).</li>
+          <li>News reports for state, city and hotspot details; figures may be revised, so check the latest official tables.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ SUMMARY + QUIZ ============ -->
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">10 · REVISE</span>
+      <h2>Summary and quick quiz</h2>
+    </div>
+    <div class="grid g2 reveal">
+      <div class="card">
+        <h3>Key points</h3>
+        <ul class="pts">
+          <li>Registered cybercrime: <strong>12,317 (2016) → 1,01,928 (2024)</strong>; <strong>72.6%</strong> fraud.</li>
+          <li>Reported fraud losses: about <strong>₹22,500 crore a year</strong> (2024–25); investment scams dominate.</li>
+          <li><strong>Telangana and Karnataka</strong> register the most cases; offenders cluster in <strong>hotspots</strong> and <strong>scam compounds abroad</strong>.</li>
+          <li>Money moves <strong>hook → mule → layering → cash-out → abroad</strong> within hours.</li>
+          <li>The <strong>enforcement funnel</strong> leaks, so <strong>p</strong> is tiny.</li>
+          <li>Response: <strong>IT Act, BNS, DPDP; I4C, CERT-In; 1930, Sanchar Saathi</strong>; best policy mix follows the <strong>equi-marginal principle</strong>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Exam practice</h3>
+        <ol>
+          <li>Describe the <strong>Indian scenario</strong> of cybercrime with data. <em>(10 marks)</em></li>
+          <li>Explain India's <strong>legal and institutional framework</strong> against cybercrime. <em>(10 marks)</em></li>
+          <li>Why is the <strong>conviction rate</strong> for cybercrime low in India? <em>(5 marks)</em></li>
+          <li>Give an <strong>economic analysis</strong> of cyber fraud in India. <em>(10 marks)</em></li>
+          <li>Explain the <strong>RBI liability rule</strong> using the idea of the least-cost avoider. <em>(5 marks)</em></li>
+          <li>Suggest a <strong>way forward</strong> using Becker's model. <em>(5 marks)</em></li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:36px">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+    <div class="quiz-score" id="quizScore"></div>
+    <div class="pager" style="margin-top:30px">
+      <a class="btn ghost" href="impact-business.html">◀ Previous: Impact on Business</a>
+      <a class="btn" href="index.html">All topics ▶</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Learning material for BSc Economics, Fundamentals of Cyber Security, Unit 1. Figures come from NCRB, I4C replies in Parliament and news reports; check the latest official source before use in exams or projects.
+  </div>
+</footer>
+
+<script>
+window.QUIZ = [
+  { q: "How many cybercrime cases did NCRB record in India in 2024?", options: ["12,317", "65,893", "86,420", "1,01,928"], answer: 3, why: "NCRB's <em>Crime in India 2024</em> recorded <strong>1,01,928</strong> cases, up <strong>17.9%</strong> on 2023." },
+  { q: "What was the main motive behind cybercrime cases in India in 2024?", options: ["Fraud", "Political", "Revenge", "Prank"], answer: 0, why: "<strong>Fraud</strong> was the motive in <strong>72.6%</strong> of cases: cybercrime in India is mainly an <strong>economic crime</strong>." },
+  { q: "The 1930 helpline and CFCFRMS mainly reduce cybercrime by:", options: ["Raising the penalty F", "Cutting the criminal's benefit B by freezing money", "Raising the cost C of SIM cards", "Increasing internet speed"], answer: 1, why: "Freezing stolen money <strong>before cash-out</strong> cuts the criminal's <strong>gain B</strong>." },
+  { q: "A bank account used to receive and pass on stolen money is called a:", options: ["Nostro account", "Jan Dhan account", "Mule account", "Escrow account"], answer: 2, why: "<strong>Mule accounts</strong> are rented or stolen accounts that <strong>hide the trail</strong> of fraud money." },
+  { q: "Why is co-ordination a problem in fighting cybercrime in India?", options: ["Police is a State subject but cybercrime crosses state and national borders", "There is only one police force", "Cybercrime has no victims", "Banks are not regulated"], answer: 0, why: "<strong>Police is a State subject</strong>, yet offender and victim are often in <strong>different states or countries</strong>: high <strong>transaction costs</strong> of coordination." },
+  { q: "Under the RBI's 2017 rule, a customer whose account is hit by a third-party breach and who reports it within 3 working days has:", options: ["Full liability", "Zero liability", "Liability of ₹1 lakh", "No right to complain"], answer: 1, why: "<strong>Zero liability</strong>: the rule puts the loss on the bank when the customer acted quickly and was not at fault." },
+  { q: "Putting the loss on the party who can prevent it most cheaply follows the principle of the:", options: ["Free rider", "Lender of last resort", "Invisible hand", "Least-cost avoider"], answer: 3, why: "The <strong>least-cost avoider</strong> principle gives the right party the <strong>incentive to take care</strong>." },
+  { q: "A policy-maker should divide a fixed budget among anti-fraud policies so that:", options: ["All money goes to the best policy", "Each policy gets the same amount", "The marginal benefit of the last rupee is equal across policies", "The cheapest policy gets the most"], answer: 2, why: "This is the <strong>equi-marginal principle</strong>; with <strong>diminishing returns</strong>, it gives the largest total benefit." }
+];
+</script>
+<script src="js/common.js?v=8"></script>
+<script src="js/indian-scenario.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
+</body>
+</html>

@@ -499,3 +499,17 @@ details.note[open] > summary { border-bottom: 1px solid var(--line); background:
   .ice-wrap, .story { grid-template-columns: 1fr; }
   .risk-row { grid-template-columns: 1fr 1fr; }
 }
+
+/* ===== Topic 5: Indian scenario ===== */
+.donut-wrap { display: grid; grid-template-columns: 340px 1fr; gap: 26px; align-items: center; }
+.donut-wrap svg { width: 100%; height: auto; display: block; }
+.donut path { cursor: pointer; transition: transform .25s, opacity .25s; transform-origin: 160px 160px; stroke: #fff; stroke-width: 3; }
+.donut path:hover, .donut path.on { transform: scale(1.06); }
+.donut.has-on path:not(.on) { opacity: .55; }
+.funnel { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.funnel .f-row { color: #fff; border-radius: 10px; padding: 12px 16px; text-align: center; font-weight: 700; transform-origin: center; transform: scaleX(0); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.funnel.go .f-row { transform: scaleX(1); }
+.funnel .f-row small { display: block; font-weight: 400; opacity: .9; font-size: .82rem; }
+.funnel .f-row .n { font-size: 1.35rem; display: block; }
+.over { color: var(--red); font-weight: 700; }
+@media (max-width: 880px) { .donut-wrap { grid-template-columns: 1fr; } .donut-wrap svg { max-width: 340px; margin: 0 auto; } }
