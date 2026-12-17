@@ -455,3 +455,47 @@ details.note[open] > summary { border-bottom: 1px solid var(--line); background:
   .crime-grid, .drivers, .stat-tiles { grid-template-columns: 1fr; }
   .eq-bar { grid-template-columns: 110px 1fr 70px; }
 }
+
+/* ===== Topic 4: impact on business ===== */
+.ice-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
+.ice-wrap svg { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
+.ice-layer { cursor: pointer; }
+.ice-layer rect.hit { fill: transparent; }
+.ice-layer:hover rect.hit, .ice-layer.on rect.hit { fill: rgba(240,160,32,.18); stroke: var(--amber); stroke-width: 2; }
+.ice-layer text { pointer-events: none; }
+
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.story-steps { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.story-steps button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink-soft); }
+.story-steps button.done { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+.story-steps button.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.story-day { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.tally { display: flex; flex-direction: column; gap: 6px; }
+.tally-row { display: grid; grid-template-columns: 1fr 80px; gap: 10px; align-items: center; font-size: .9rem; padding: 6px 10px; border-radius: 8px; background: var(--bg); opacity: .35; transition: opacity .4s, background .4s; }
+.tally-row.shown { opacity: 1; }
+.tally-row.new { background: var(--amber-soft); }
+.tally-row b { text-align: right; }
+.tally-row .kind { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; }
+.kind.d { color: var(--red); } .kind.i { color: var(--violet); }
+.tally-total { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--navy); color: #fff; display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; }
+
+.stack { display: flex; height: 34px; border-radius: 8px; overflow: hidden; margin: 12px 0 8px; background: var(--bg); }
+.stack div { height: 100%; transition: width .4s; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend b { margin-left: 2px; }
+
+.ripple svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
+.rnode { cursor: pointer; }
+.rnode circle { fill: #fff; stroke: #b9c4d0; stroke-width: 2.5; transition: all .3s; }
+.rnode.on circle, .rnode:hover circle { stroke: var(--red); stroke-width: 4; fill: var(--red-soft); }
+.rnode text { font-size: 14px; font-weight: 700; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+
+.gl svg { width: 100%; height: auto; display: block; }
+.risk-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+
+@media (max-width: 880px) {
+  .ice-wrap, .story { grid-template-columns: 1fr; }
+  .risk-row { grid-template-columns: 1fr 1fr; }
+}
