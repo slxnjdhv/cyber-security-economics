@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economic Simulations and AI | Hidden Messages and Deception</title>
+<meta name="description" content="Eight interactive economic simulators and two AI demonstrations on cyber deception.">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/unit2.css?v=3">
+</head>
+<body class="">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav"><a href="hidden-deception.html">◀ Back to the lesson</a></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+<nav class="modnav" aria-label="Module: Hidden Messages and Deception"><div class="wrap"><a href="index.html">Home</a><a href="index.html#syllabus">Syllabus</a><a href="hidden-deception.html" data-part="hidden-deception">Concepts</a><a href="hidden-deception.html#lab">Practical lab</a><a href="deception-simulators.html" data-part="deception-simulators" aria-current="page">Economic simulations and AI</a><a href="deception-cases.html" data-part="deception-cases">Case studies</a><a href="deception-notes.html" data-part="deception-notes">Study notes</a><a href="deception-practice.html" data-part="deception-practice">Question bank</a><a href="deception-notes.html#glossary">Glossary</a><a href="deception-notes.html#references">References</a><span class="right"><span id="modProg"></span><button id="modeBtn" type="button" aria-pressed="false">Faculty mode: off</button></span></div></nav>
+
+<section class="hero" style="padding:38px 0 42px">
+  <div class="wrap" style="display:block"><span class="eyebrow">Unit 2 · Hidden Messages and Deception</span><h1>Economic Simulations and AI</h1><p class="lead">Use economics to decide how much security is worth buying, and see how AI makes, and misses, a fraud decision.</p></div>
+</section>
+
+<section class="block lab" id="sim-start">
+  <div class="wrap"><div class="section-head"><span class="num">1 · LEARN BY EXPERIMENT</span><h2>Eight economic simulators</h2><p>Move the sliders. The graph shows how the result changes; the dot is your current choice. Point at the graph to read any value.</p></div><div class="fac faculty-only"><strong class="tag">Teaching prompt</strong>Choose two simulators for one class. Ask students to <strong>predict</strong> the direction of change before you move a slider. Suggested pair: 1 (cost-benefit) and 3 (trust).</div><div class="jump" id="simNav"></div><div id="sims"></div></div>
+</section>
+<section class="block " id="ai">
+  <div class="wrap"><div class="section-head"><span class="num">2 · ARTIFICIAL INTELLIGENCE</span><h2>How AI helps, and where it fails</h2><p>AI does not "know" that a message is fraud. It finds patterns in past examples and gives a score.</p></div><div class="table-scroll"><table class="nice"><tr><th>Topic</th><th>What the model looks at</th><th>What it predicts</th><th>Application</th></tr><tr><td><strong>Steganography</strong></td><td>Pixel statistics of an image</td><td>Clean or altered?</td><td>Automated steganalysis</td></tr><tr><td><strong>Spoofing</strong></td><td>Sending server, time, writing style</td><td>Normal for this sender?</td><td>Behavioural anomaly detection</td></tr><tr><td><strong>Social engineering</strong></td><td>Words and tone of a message</td><td>Risk score</td><td>NLP message classification</td></tr><tr><td><strong>Financial fraud</strong></td><td>Amount, payee, device, time</td><td>Chance of fraud</td><td>Transaction monitoring</td></tr><tr><td><strong>Deepfakes</strong></td><td>Face edges, lighting, voice rhythm</td><td>Real or synthetic?</td><td>Synthetic media detection</td></tr><tr><td><strong>Email security</strong></td><td>Links, headers, text</td><td>Spam, phishing or normal</td><td>Email filtering</td></tr><tr><td><strong>Risk management</strong></td><td>Past incidents, controls</td><td>Expected number of incidents</td><td>Predictive risk modelling</td></tr></table></div>
+<h3 class="sub-h">A. How a text model reads a message</h3>
+<p><strong>Message → words become numbers → numbers are added → score → decision → human check.</strong> Choose an example or write your own. Do not paste real private messages.</p>
+<div class="lab-box"><div class="pill-select" id="nlpEx"></div><label class="f" for="nlpText">Message</label><textarea id="nlpText" rows="3"></textarea><div class="two" style="margin-top:14px"><div><div class="out" id="nlpView"></div><div class="verdict" id="nlpOut" aria-live="polite"></div></div><div class="table-scroll"><table class="nice" id="nlpWords"></table></div></div>
+<p style="margin:14px 0 0"><small>This demo uses weights chosen by hand to show the idea. A real model learns its weights from many labelled messages. Red words raise the score and green words lower it.</small></p></div>
+<div class="callout warn"><strong class="tag">What to notice</strong>"Clever fraud" gets a low score because it has no suspicious word yet: a <strong>false negative</strong>. Fraudsters also change their words when they learn how filters work.</div>
+<h3 class="sub-h">B. Choosing the cut-off: which error costs more?</h3>
+<div class="lab-box"><p>A model scores 10,000 messages. A low cut-off catches more fraud but disturbs honest people. Find the cheapest cut-off.</p><div class="two"><div><div id="in-ai"></div><div class="table-scroll"><table class="nice" id="tb-ai"></table></div></div><div><div class="verdict" id="vd-ai" aria-live="polite"></div><div class="plotbox" id="pl-ai"></div></div></div><p style="margin:12px 0 0"><small>Simulated scores: honest messages average 30, fraud messages 65, with a spread (standard deviation) of 14.</small></p></div>
+<h3 class="sub-h">C. Four questions to ask about any AI system</h3><div class="table-scroll"><table class="nice"><tr><th>Question</th><th>Why it matters</th></tr><tr><td><strong>Which data does it use?</strong></td><td>Reading private messages can harm privacy. The Digital Personal Data Protection Act 2023 requires a lawful purpose and safeguards.</td></tr><tr><td><strong>Who is harmed by its mistakes?</strong></td><td>If one language or region is flagged more often, honest people there pay the cost. Error rates should be compared across groups.</td></tr><tr><td><strong>Can the decision be explained?</strong></td><td>A customer whose payment is blocked deserves a reason.</td></tr><tr><td><strong>Who makes the final decision?</strong></td><td>Human review is needed for serious or uncertain cases. But a tired reviewer may simply agree with the machine (automation bias).</td></tr></table></div><p style="margin-top:26px"><button type="button" class="markbtn" data-mark="deception-simulators">Mark this part as done</button> <small>Saved only in this browser.</small></p></div>
+</section>
+
+
+<footer>
+  <div class="wrap">Learning material for BSc Economics (AI specialisation), T3831 Fundamentals of Cyber Security. Hypothetical people, firms and numbers are for teaching. The main IT Act and BNS sections were checked against the Acts in December 2026. Check other laws and penalties before quoting them. This is not legal advice.</div>
+</footer>
+
+<script src="js/common.js?v=8"></script>
+<script src="js/unit2.js?v=1"></script>
+<script src="js/module.js?v=1"></script>
+<script src="js/deception-simulators.js?v=1"></script>
+</body>
+</html>
