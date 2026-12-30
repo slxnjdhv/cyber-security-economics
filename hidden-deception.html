@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Messages and Deception | Cyber Security for Economics</title>
+<meta name="description" content="Three crimes that work by hiding the truth: hiding a message, hiding an identity, and hiding an intention.">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/unit2.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav"><a href="#concepts">Concepts</a><a href="#lab">Lab</a><a href="#notes">Notes</a><a href="#quiz-sec">Quiz</a></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 2 · Lab session 1</span>
+      <h1>Hidden Messages and Deception</h1>
+      <ul class="pts"><li>Three crimes that work by <strong>hiding the truth</strong>: hiding a <strong>message</strong>, hiding an <strong>identity</strong>, and hiding an <strong>intention</strong>.</li><li>All three create <strong>information asymmetry</strong>: the criminal knows something the victim does not.</li><li>In the lab you will <strong>hide a secret message inside a photo</strong> and then catch fake emails.</li></ul>
+      <div class="chips"><span class="chip">60 minutes</span><span class="chip">3 topics</span><span class="chip">Browser lab, nothing to install</span><span class="chip">Notes and quiz</span></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 500 350" role="img" aria-label="Topics in this lesson: Steganography, Spoofing, Social engineering"><g class="floaty" style="animation-delay:-0.0s"><rect x="40" y="30" width="330" height="60" rx="14" fill="#0e8a87" stroke="#7fc3ff" stroke-opacity=".5"/><text x="205" y="67" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Steganography</text></g><g class="floaty" style="animation-delay:-1.1s"><rect x="130" y="108" width="330" height="60" rx="14" fill="#163d5f" stroke="#7fc3ff" stroke-opacity=".5"/><text x="295" y="145" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Spoofing</text></g><g class="floaty" style="animation-delay:-2.2s"><rect x="40" y="186" width="330" height="60" rx="14" fill="#6b5bd2" stroke="#7fc3ff" stroke-opacity=".5"/><text x="205" y="223" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Social engineering</text></g></svg>
+  </div>
+</section>
+
+<section class="block" id="concepts">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="num">1 · CONCEPTS</span><h2>The ideas</h2><p>Choose a tab. Each topic has its meaning, types, a real example, the law, the economics and protection.</p></div>
+    
+    <div class="tabs topic-tabs" data-tabs="topics"><button data-tab="t0" class="active">Steganography</button><button data-tab="t1">Spoofing</button><button data-tab="t2">Social engineering</button></div>
+    <div class="tab-panel active" data-group="topics" data-panel="t0">
+      <p class="keyline">Steganography: hiding that a message exists</p>
+      <div class="two"><div><ul class="pts"><li><strong>Steganography</strong> means hiding a message inside something ordinary, such as a photo, song or video. The word comes from Greek for <em>covered writing</em>.</li><li><strong>Cryptography</strong> hides the <em>meaning</em> of a message. <strong>Steganography</strong> hides its <em>existence</em>.</li><li>In a digital photo each colour is a number from 0 to 255. Changing only the <strong>last bit</strong> (say 200 to 201) is invisible to the eye, but many such bits together can store text. This is the <strong>LSB method</strong>.</li><li>It is <strong>not illegal by itself</strong>. It becomes part of a crime when used to leak data, hide malware instructions or pass criminal messages.</li></ul><div class="table-scroll"><table class="nice"><tr><th>Type</th><th>Meaning</th></tr><tr><td><strong>Image</strong></td><td>Bits hidden in pixel colours</td></tr><tr><td><strong>Audio / video</strong></td><td>Bits hidden in sound or frames</td></tr><tr><td><strong>Text</strong></td><td>Extra spaces, first letters of lines</td></tr><tr><td><strong>Network</strong></td><td>Data hidden in unused parts of internet packets</td></tr></table></div></div>
+      <div><div class="callout"><strong class="tag">Real example</strong>In 2010 the US charged a group of Russian agents who had hidden text inside pictures posted on public websites. A lawful cousin is the <strong>digital watermark</strong>, which protects copyright.</div>
+      <div class="callout warn"><strong class="tag">Law</strong>No separate offence. The act it supports is punished: for example IT Act 43 and 66 (data theft), or 66F if used for cyber terrorism.</div>
+      <div class="callout econ"><strong class="tag">Economics</strong>Hiding lowers the <strong>probability of detection (p)</strong>, so in Becker's model the expected punishment p × F falls even if the law stays the same.</div>
+      <div class="card"><h3>Protection</h3><ul class="pts"><li>Compare the file with the original: size, hash, pixels</li><li>Re-compress or resize images leaving the organisation, which destroys LSB data</li><li>Use data-loss-prevention tools and limit who can copy sensitive files</li></ul></div></div></div>
+    </div>
+    <div class="tab-panel" data-group="topics" data-panel="t1">
+      <p class="keyline">Spoofing: faking an identity or address</p>
+      <div class="two"><div><ul class="pts"><li><strong>Spoofing</strong> means faking the <em>source</em> of a message so that it seems to come from someone trusted.</li><li>It works because older systems, such as email and phone caller ID, were built to <strong>carry</strong> a sender's name, not to <strong>prove</strong> it.</li><li>Spoofing is usually the <strong>first step</strong> of another crime such as phishing or bank fraud.</li></ul><div class="table-scroll"><table class="nice"><tr><th>Type</th><th>Meaning</th></tr><tr><td><strong>Email</strong></td><td>False From address; checked by SPF, DKIM and DMARC</td></tr><tr><td><strong>Caller ID</strong></td><td>A foreign call shows an Indian number</td></tr><tr><td><strong>SMS</strong></td><td>A fake sender name appears in the bank's message thread</td></tr><tr><td><strong>Website</strong></td><td>A copy of a real site on a similar web address</td></tr><tr><td><strong>IP / DNS</strong></td><td>False network address, or a wrong direction to a website</td></tr><tr><td><strong>GPS</strong></td><td>False location signals sent to ships, drones or apps</td></tr></table></div></div>
+      <div><div class="callout"><strong class="tag">Real example</strong>In October 2024 India started a system to stop foreign calls showing Indian numbers. It blocked about <strong>1.35 crore calls in its first 24 hours</strong>; by January 2025 the daily count was about 4 lakh.</div>
+      <div class="callout warn"><strong class="tag">Law</strong>IT Act 66C (identity theft) and 66D (cheating by personation): up to 3 years and fine up to ₹1 lakh. BNS 319 (cheating by personation): up to 5 years. Telecommunications Act 2023, section 42: up to 3 years or fine up to ₹50 lakh, or both, for getting a SIM by fraud.</div>
+      <div class="callout econ"><strong class="tag">Economics</strong>A trusted name is a <strong>signal of quality</strong>. When signals can be copied at no cost, people stop trusting honest senders too: Akerlof's <strong>market for lemons</strong>.</div>
+      <div class="card"><h3>Protection</h3><ul class="pts"><li>Check the full address, letter by letter</li><li>Call back on the number printed on your card or the official site</li><li>Organisations: set DMARC to reject</li><li>Report suspicious calls on <strong>Chakshu</strong> (Sanchar Saathi)</li></ul></div></div></div>
+    </div>
+    <div class="tab-panel" data-group="topics" data-panel="t2">
+      <p class="keyline">Social engineering: hacking the person, not the machine</p>
+      <div class="two"><div><ul class="pts"><li><strong>Social engineering</strong> means tricking people into giving information, access or money.</li><li>The criminal follows four steps: <strong>research → build trust → exploit → disappear</strong>.</li><li>It uses normal human feelings: respect for authority, hurry, greed, helpfulness and following the crowd.</li></ul><div class="table-scroll"><table class="nice"><tr><th>Type</th><th>Meaning</th></tr><tr><td><strong>Phishing / vishing / smishing</strong></td><td>By email / voice call / SMS</td></tr><tr><td><strong>Spear phishing</strong></td><td>Aimed at one person using personal facts</td></tr><tr><td><strong>Pretexting</strong></td><td>A made-up story, such as a bank KYC officer</td></tr><tr><td><strong>Baiting</strong></td><td>A free pen drive or download</td></tr><tr><td><strong>Quid pro quo</strong></td><td>Fake help in return for a password</td></tr><tr><td><strong>Tailgating</strong></td><td>Walking in behind an employee</td></tr></table></div></div>
+      <div><div class="callout"><strong class="tag">Real example</strong>In July 2020 attackers phoned Twitter employees, posed as internal staff and got access to internal tools. They posted a Bitcoin scam from famous accounts. <strong>No clever code was needed for the first step.</strong></div>
+      <div class="callout warn"><strong class="tag">Law</strong>IT Act 66C and 66D; BNS 318 (cheating: up to 7 years where property is handed over) and 319.</div>
+      <div class="callout econ"><strong class="tag">Economics</strong>People decide fast using <strong>heuristics</strong>. Fraudsters design the message to trigger <strong>System 1</strong> thinking. A cooling-off period is a cheap <strong>nudge</strong> that brings System 2 back.</div>
+      <div class="card"><h3>Protection</h3><ul class="pts"><li><strong>Stop, check, call back</strong> on a known number</li><li>Never share an OTP, PIN or screen</li><li>Two-person approval for large payments</li><li>Regular practice drills, without blaming those who fail</li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block lab" id="lab">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="num">2 · LAB</span><h2>Lab 1: Hide a message, then catch a fake</h2></div>
+    
+<div class="lab-box"><h3>Part A. Hide a message in a photo</h3>
+<ol class="steps"><li>Use the sample picture, or choose your own photo. Files stay on your computer; nothing is uploaded.</li><li>Type a message and press <strong>Hide</strong>. Look for a difference between the two pictures.</li><li>Press <strong>Reveal</strong> to read it back. Save the picture, give it to your partner by pen drive or email, and let them open it under "Read a saved picture".</li><li>Press <strong>Send as JPEG</strong>. This copies what many chat apps do to photos. Does the message survive?</li></ol>
+<div class="two"><div><label class="f" for="fCover">Choose your own cover photo (optional)</label><input type="file" id="fCover" accept="image/*"> <button class="btn small ghost" id="bSample">Use sample</button></div>
+<div><label class="f" for="secret">Secret message</label><textarea id="secret" rows="2">Meet at the library at 5 pm.</textarea></div></div>
+<div class="btn-row"><button class="btn" id="bHide">Hide the message</button><button class="btn ghost" id="bReveal">Reveal</button><button class="btn ghost" id="bJpeg">Send as JPEG, then reveal</button><button class="btn ghost" id="bSave">Save picture (PNG)</button></div>
+<div class="canv"><div><canvas id="cCover"></canvas><small>Original</small></div><div><canvas id="cStego"></canvas><small>With the hidden message</small></div><div><canvas id="cDiff"></canvas><small>Where pixels changed (amber, enlarged)</small></div></div>
+<div class="out" id="stegoOut" aria-live="polite"></div>
+<label class="f" for="fStego">Read a saved picture from your partner</label><input type="file" id="fStego" accept="image/png">
+<div class="out" id="revealOut" aria-live="polite">The revealed message appears here.</div></div>
+<div class="lab-box"><h3>Part B. Email detective</h3><p>Read the sender details like an investigator. <strong>SPF</strong> asks: was this server allowed to send for the domain? <strong>DKIM</strong>: is the digital seal intact? <strong>DMARC</strong>: does either check match the From address?</p><div id="mailGame"></div></div>
+<div class="lab-box"><h3>Part C. Which feeling is being used?</h3><div id="seGame"></div></div>
+    <div class="card"><h3>Lab record: answer in your notebook</h3><ol><li>Why could you not see the difference between the two pictures?</li><li>Why did JPEG compression destroy the message?</li><li>One email passed SPF, DKIM and DMARC but was still a fraud. What do these checks prove, and what do they not prove?</li><li>Who should pay for better sender checks: users, banks or telecom firms? Use the idea of the <strong>least-cost avoider</strong>.</li></ol></div>
+  </div>
+</section>
+
+<section class="block" id="notes">
+  <div class="wrap">
+    <div class="section-head"><span class="num">3 · DETAILED NOTES</span><h2>Study notes: Hidden Messages and Deception</h2></div>
+    <div class="notes-tools"><button class="btn small" id="notesExpand">Open all</button><button class="btn small ghost" id="notesCollapse">Close all</button><button class="btn small amber" id="notesPrint">Print or save as PDF</button></div>
+    <details class="note" open><summary>1. Steganography</summary><div class="note-body">
+      <h4>Meaning</h4><ul class="pts"><li><strong>Steganography</strong> means hiding a message inside something ordinary, such as a photo, song or video. The word comes from Greek for <em>covered writing</em>.</li><li><strong>Cryptography</strong> hides the <em>meaning</em> of a message. <strong>Steganography</strong> hides its <em>existence</em>.</li><li>In a digital photo each colour is a number from 0 to 255. Changing only the <strong>last bit</strong> (say 200 to 201) is invisible to the eye, but many such bits together can store text. This is the <strong>LSB method</strong>.</li><li>It is <strong>not illegal by itself</strong>. It becomes part of a crime when used to leak data, hide malware instructions or pass criminal messages.</li></ul><h4>Types</h4><div class="table-scroll"><table class="nice"><tr><th>Type</th><th>Meaning</th></tr><tr><td><strong>Image</strong></td><td>Bits hidden in pixel colours</td></tr><tr><td><strong>Audio / video</strong></td><td>Bits hidden in sound or frames</td></tr><tr><td><strong>Text</strong></td><td>Extra spaces, first letters of lines</td></tr><tr><td><strong>Network</strong></td><td>Data hidden in unused parts of internet packets</td></tr></table></div><h4>Example</h4><p>In 2010 the US charged a group of Russian agents who had hidden text inside pictures posted on public websites. A lawful cousin is the <strong>digital watermark</strong>, which protects copyright.</p><h4>Indian law</h4><p>No separate offence. The act it supports is punished: for example IT Act 43 and 66 (data theft), or 66F if used for cyber terrorism.</p><h4>Prevention</h4><ul class="pts"><li>Compare the file with the original: size, hash, pixels</li><li>Re-compress or resize images leaving the organisation, which destroys LSB data</li><li>Use data-loss-prevention tools and limit who can copy sensitive files</li></ul><h4>Economic view</h4><p>Hiding lowers the <strong>probability of detection (p)</strong>, so in Becker's model the expected punishment p × F falls even if the law stays the same.</p>
+      <div class="exam-tip"><strong class="tag">Exam tip</strong>Write in this order: meaning, types, one case, law with section numbers, prevention, one economic idea.</div>
+    </div></details>
+    <details class="note"><summary>2. Spoofing</summary><div class="note-body">
+      <h4>Meaning</h4><ul class="pts"><li><strong>Spoofing</strong> means faking the <em>source</em> of a message so that it seems to come from someone trusted.</li><li>It works because older systems, such as email and phone caller ID, were built to <strong>carry</strong> a sender's name, not to <strong>prove</strong> it.</li><li>Spoofing is usually the <strong>first step</strong> of another crime such as phishing or bank fraud.</li></ul><h4>Types</h4><div class="table-scroll"><table class="nice"><tr><th>Type</th><th>Meaning</th></tr><tr><td><strong>Email</strong></td><td>False From address; checked by SPF, DKIM and DMARC</td></tr><tr><td><strong>Caller ID</strong></td><td>A foreign call shows an Indian number</td></tr><tr><td><strong>SMS</strong></td><td>A fake sender name appears in the bank's message thread</td></tr><tr><td><strong>Website</strong></td><td>A copy of a real site on a similar web address</td></tr><tr><td><strong>IP / DNS</strong></td><td>False network address, or a wrong direction to a website</td></tr><tr><td><strong>GPS</strong></td><td>False location signals sent to ships, drones or apps</td></tr></table></div><h4>Example</h4><p>In October 2024 India started a system to stop foreign calls showing Indian numbers. It blocked about <strong>1.35 crore calls in its first 24 hours</strong>; by January 2025 the daily count was about 4 lakh.</p><h4>Indian law</h4><p>IT Act 66C (identity theft) and 66D (cheating by personation): up to 3 years and fine up to ₹1 lakh. BNS 319 (cheating by personation): up to 5 years. Telecommunications Act 2023, section 42: up to 3 years or fine up to ₹50 lakh, or both, for getting a SIM by fraud.</p><h4>Prevention</h4><ul class="pts"><li>Check the full address, letter by letter</li><li>Call back on the number printed on your card or the official site</li><li>Organisations: set DMARC to reject</li><li>Report suspicious calls on <strong>Chakshu</strong> (Sanchar Saathi)</li></ul><h4>Economic view</h4><p>A trusted name is a <strong>signal of quality</strong>. When signals can be copied at no cost, people stop trusting honest senders too: Akerlof's <strong>market for lemons</strong>.</p>
+      <div class="exam-tip"><strong class="tag">Exam tip</strong>Write in this order: meaning, types, one case, law with section numbers, prevention, one economic idea.</div>
+    </div></details>
+    <details class="note"><summary>3. Social engineering</summary><div class="note-body">
+      <h4>Meaning</h4><ul class="pts"><li><strong>Social engineering</strong> means tricking people into giving information, access or money.</li><li>The criminal follows four steps: <strong>research → build trust → exploit → disappear</strong>.</li><li>It uses normal human feelings: respect for authority, hurry, greed, helpfulness and following the crowd.</li></ul><h4>Types</h4><div class="table-scroll"><table class="nice"><tr><th>Type</th><th>Meaning</th></tr><tr><td><strong>Phishing / vishing / smishing</strong></td><td>By email / voice call / SMS</td></tr><tr><td><strong>Spear phishing</strong></td><td>Aimed at one person using personal facts</td></tr><tr><td><strong>Pretexting</strong></td><td>A made-up story, such as a bank KYC officer</td></tr><tr><td><strong>Baiting</strong></td><td>A free pen drive or download</td></tr><tr><td><strong>Quid pro quo</strong></td><td>Fake help in return for a password</td></tr><tr><td><strong>Tailgating</strong></td><td>Walking in behind an employee</td></tr></table></div><h4>Example</h4><p>In July 2020 attackers phoned Twitter employees, posed as internal staff and got access to internal tools. They posted a Bitcoin scam from famous accounts. <strong>No clever code was needed for the first step.</strong></p><h4>Indian law</h4><p>IT Act 66C and 66D; BNS 318 (cheating: up to 7 years where property is handed over) and 319.</p><h4>Prevention</h4><ul class="pts"><li><strong>Stop, check, call back</strong> on a known number</li><li>Never share an OTP, PIN or screen</li><li>Two-person approval for large payments</li><li>Regular practice drills, without blaming those who fail</li></ul><h4>Economic view</h4><p>People decide fast using <strong>heuristics</strong>. Fraudsters design the message to trigger <strong>System 1</strong> thinking. A cooling-off period is a cheap <strong>nudge</strong> that brings System 2 back.</p>
+      <div class="exam-tip"><strong class="tag">Exam tip</strong>Write in this order: meaning, types, one case, law with section numbers, prevention, one economic idea.</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head"><span class="num">4 · REVISION</span><h2>Exam practice and quick quiz</h2></div>
+    <div class="card"><h3>Exam practice</h3><ol><li>Distinguish between steganography and cryptography. <em>(5 marks)</em></li><li>Explain any four types of spoofing with examples. <em>(5 marks)</em></li><li>What is social engineering? Explain its stages and prevention. <em>(10 marks)</em></li></ol></div>
+    <h3 style="margin-top:36px">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+    <div class="quiz-score" id="quizScore"></div>
+    <div class="pager" style="margin-top:30px">
+      <a class="btn ghost" href="index.html">◀ All topics</a>
+      <a class="btn" href="online-harms.html">Next: Crimes Against People Online ▶</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Learning material for BSc Economics, Fundamentals of Cyber Security, Unit 2. Lab people, firms and transactions are made up. Laws are summarised for teaching (checked December 2026); this is not legal advice.</div>
+</footer>
+
+<script>
+window.QUIZ = [
+ {
+  "q": "Steganography differs from cryptography because it hides:",
+  "options": [
+   "the meaning of a message",
+   "the existence of a message",
+   "the price of a message",
+   "the receiver's password"
+  ],
+  "answer": 1,
+  "why": "Cryptography hides <strong>meaning</strong>; steganography hides <strong>existence</strong>."
+ },
+ {
+  "q": "An email from mybannk.example passes SPF, DKIM and DMARC. This proves that:",
+  "options": [
+   "the bank sent it",
+   "it is safe",
+   "it really came from the domain mybannk.example",
+   "the sender is honest"
+  ],
+  "answer": 2,
+  "why": "The checks confirm the <strong>domain</strong>, not honesty."
+ },
+ {
+  "q": "\"Your account closes in 10 minutes\" mainly uses:",
+  "options": [
+   "urgency",
+   "helpfulness",
+   "social proof",
+   "greed"
+  ],
+  "answer": 0,
+  "why": "A deadline stops the victim from checking."
+ },
+ {
+  "q": "When anyone can fake a trusted name at no cost, honest senders also lose trust. This is closest to:",
+  "options": [
+   "economies of scale",
+   "the market for lemons",
+   "comparative advantage",
+   "the multiplier effect"
+  ],
+  "answer": 1,
+  "why": "Bad quality drives out trust in good quality when buyers cannot tell them apart."
+ }
+];
+</script>
+<script src="js/common.js?v=8"></script>
+<script src="js/unit2.js?v=1"></script>
+<script src="js/hidden-deception.js?v=1"></script>
+<script src="js/notes.js?v=8"></script>
+</body>
+</html>

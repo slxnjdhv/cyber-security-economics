@@ -1,0 +1,21 @@
+/* Unit 2: labs */
+.lab { background: #eef6fb !important; }
+.lab .steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 1em; }
+.lab .steps li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 12px; }
+.lab .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 27px; height: 27px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
+.lab-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin: 20px 0; }
+.lab-box textarea, .lab-box input[type=text], .lab-box input[type=number], .lab-box input[type=datetime-local], .lab-box select { width: 100%; font: inherit; padding: 9px 12px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.lab-box label.f { display: block; font-weight: 600; font-size: .92rem; margin: 10px 0 4px; }
+.canv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+.canv canvas { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.canv small { color: var(--ink-soft); display: block; margin-top: 4px; }
+.out { background: var(--bg); border-radius: 10px; padding: 12px 14px; margin-top: 10px; min-height: 48px; overflow-wrap: anywhere; }
+.out.ok { background: var(--green-soft); } .out.bad { background: var(--red-soft); }
+pre.head { background: #0d2b45; color: #d6e4f0; border-radius: 10px; padding: 14px 16px; font: .88rem/1.6 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 12px; }
+.hash { font: .86rem/1.5 Consolas, monospace; overflow-wrap: anywhere; } .hash .df { background: #f8caca; }
+.check { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+.check input { margin-top: 6px; } .check small { color: var(--ink-soft); display: block; }
+.leak li.gone { opacity: .45; text-decoration: line-through; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.topic-tabs { flex-wrap: wrap; }
+@media (max-width: 880px) { .two, .canv { grid-template-columns: 1fr; } }
