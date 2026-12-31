@@ -48,6 +48,18 @@ const SCENE = (function () {
     d.innerHTML = list.map(([body, h, p], i) => `<figure class="c${i}">${svg(240, 165, h, body, 'pic')}<figcaption><strong>${h}</strong>${p}</figcaption></figure>`).join('');
     if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { d.classList.add('play'); o.disconnect(); } }, { threshold: .3 }).observe(d);
   }
+  /* ---------- Bigger pieces: moving things, boxes, a bank, a screen. on() listens for "ov:" events sent by the demos ---------- */
+  const RD = '#a32626', GD = '#1d6b3d';
+  const on = (name, fn) => document.addEventListener('ov:' + name, (e) => fn(e.detail));
+  // A coin (or any drawing) that travels dx, dy and then starts again
+  const move = (body, dx, dy = 0, delay = 0) => `<g class="mv" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${delay}s">${body}</g>`;
+  const box = (x, y, w, h, c, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r ?? 6}" fill="${o.f || '#fff'}" stroke="${c}" stroke-width="2"/>`;
+  const bank = (x, y, s, name = 'BANK') => at(x, y, s, `<path d="M-36 -14 L0 -36 L36 -14 z" fill="${N}"/><rect x="-32" y="-14" width="64" height="8" fill="${N}"/>${[-24, -8, 8, 24].map((k) => `<rect x="${k - 4}" y="-6" width="8" height="30" fill="#7d92a8"/>`).join('')}<rect x="-36" y="24" width="72" height="8" fill="${N}"/>${t(0, 46, name, { b: 1 })}`);
+  const atm = (x, y, s, k) => at(x, y, s, `<rect x="-22" y="-32" width="44" height="64" rx="5" fill="#33506b"/><rect x="-15" y="-25" width="30" height="18" rx="2" fill="#cfe7f7"/>${t(0, -12, 'ATM', { z: 10, b: 1 })}<rect x="-13" y="2" width="26" height="5" fill="#0d1a26"/><rect x="-10" y="6" width="20" height="13" fill="#9fd3ae" stroke="${G}" class="${k || 'floaty'}"/>`);
+  const tv = (x, y, s, body) => at(x, y, s, `<rect x="-46" y="-32" width="92" height="60" rx="6" fill="${N}"/><rect x="-40" y="-26" width="80" height="48" rx="3" fill="#eaf1f6"/>${body}<path d="M-14 28 h28 l6 9 h-40 z" fill="${N}"/>`);
+  const camera = (x, y, s) => at(x, y, s, `<rect x="-24" y="-14" width="36" height="26" rx="4" fill="#39424e"/><path d="M12 -6 l14 -8 v26 l-14 -8 z" fill="#39424e"/><path d="M-6 12 L-18 42 M-6 12 L6 42" stroke="#39424e" stroke-width="4"/><circle class="blink" cx="-16" cy="-7" r="4" fill="${R}"/>`);
+  const scene = (id, h, label) => { $(id).innerHTML = wide(svg(800, h, label, '')); const s = $(id).querySelector('svg'); return (body, l) => { s.innerHTML = body; if (l) s.setAttribute('aria-label', l); }; };
+  const emit = (name, detail) => document.dispatchEvent(new CustomEvent('ov:' + name, { detail }));
   const still = () => document.body.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Motion on/off for the whole page (also follows the computer's "reduce motion" setting) ---------- */
@@ -65,5 +77,5 @@ const SCENE = (function () {
     b.onclick = () => { const s = !document.body.classList.contains('still'); set(s); try { localStorage.setItem('t3831-still', s ? '1' : '0'); } catch (e) { /* private mode */ } };
     right.insertBefore(b, $('modeBtn'));
   }
-  return { $, N, T, A, R, G, V, L, t, at, person, thief, phone, coin, say, tick, cross, env, arrow, waves, voice, svg, wide, player, picturePlayer, cards, comic, still };
+  return { $, N, T, A, R, G, V, L, t, at, person, thief, phone, coin, say, tick, cross, env, arrow, waves, voice, svg, wide, player, picturePlayer, cards, comic, still, RD, GD, on, emit, move, box, bank, atm, tv, camera, scene };
 })();

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Notes | From Hacking to Phishing</title>
+<meta name="description" content="Academic notes, glossary and references on hacking, denial of service, hidden code, changed data and phishing, for economics students.">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/unit2.css?v=4">
+<link rel="stylesheet" href="css/organised.css?v=2">
+<style>@media print { section#glossary.block.block, section#references.block.block { display: block !important; padding: 10px 0; background: #fff; } .pager { display: none; } #glossary tr { break-inside: avoid; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav"><a href="attack-families.html">◀ Back to the lesson</a></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+<nav class="modnav" aria-label="Module: From Hacking to Phishing"><div class="wrap"><a href="index.html">Home</a><a href="index.html#syllabus">Syllabus</a><a href="attack-families.html" data-part="attack-families">Concepts</a><a href="attack-families-notes.html" data-part="attack-families-notes" aria-current="page">Study notes</a><a href="attack-families-notes.html#glossary">Glossary</a><a href="attack-families-notes.html#references">References</a><span class="right"><span id="modProg"></span><button id="modeBtn" type="button" aria-pressed="false">Faculty mode: off</button></span></div></nav>
+
+<section class="hero" style="padding:38px 0 42px">
+  <div class="wrap" style="display:block"><span class="eyebrow">Unit 2 · From Hacking to Phishing</span><h1>Study Notes</h1><p class="lead">University-level notes in simple English, with solved numerical problems, real cases, Indian law and references.</p></div>
+</section>
+
+<section class="block notes-page" id="notes">
+  <div class="wrap">
+    <div class="section-head"><span class="num">STUDY NOTES</span><h2>From Hacking to Phishing: complete notes</h2><p>Every topic goes from introduction to examination questions.</p></div>
+    <div class="notes-tools"><button class="btn small" id="notesExpand">Open all</button><button class="btn small ghost" id="notesCollapse">Close all</button><button class="btn small amber" id="notesPrint">Print</button><a class="btn small ghost" href="downloads/attack-families-study-notes.pdf" download>Download PDF</a></div>
+
+    <details class="note" id="note-hacking" open><summary>1. Hacking and cracking</summary><div class="note-body">
+      <h4>1. Introduction</h4>
+      <p>Every computer attack in this unit belongs to one of five families: break in, block, hide and wait, change data, or trick a person. This note begins with the first family. The word <em>hacker</em> once described a skilled person who liked to explore computers. News reports later used it for criminals. In this course we separate the two by one question: <strong>was there permission?</strong></p><div class="pics" id="avShop"></div>
+      <h4>2. Meaning</h4>
+      <p><strong>Simple:</strong> hacking is entering or testing a system. Cracking is breaking in for harm or gain.</p><p><strong>Academic:</strong> hacking is the exploration or use of a system in ways its owner did not plan. Unauthorised hacking is access without the permission of the owner. Cracking is the defeat of a protection, such as a password or a software lock, for theft, damage or status.</p>
+      <h4>3. Types of hackers</h4>
+      <div class="pics" id="avHats"></div><p>A <strong>bug bounty</strong> is a public offer by a company to pay for reported weaknesses. Its rules give permission, but only within the stated limits.</p>
+      <h4>4. How a break-in usually happens</h4>
+      <ol><li><strong>Weak or repeated password.</strong> A password stolen from one site is tried on another.</li><li><strong>Old software.</strong> A known weakness was not repaired.</li><li><strong>A tricked person.</strong> An employee gives a password on a false page.</li><li><strong>Too much access.</strong> One small account opens many rooms.</li></ol><p>Most of these are failures of daily care, not of genius. This is why basic habits have a high return.</p>
+      <h4>5. Economic analysis: a market for weaknesses</h4>
+      <p>Knowledge of a weakness is an <strong>information good</strong>. It is costly to find and cheap to copy. It can be sold to the owner (a bug bounty) or to a criminal. The finder compares the two offers.</p><p><strong>Solved problem.</strong> The legal reward is ₹20,000. A criminal buyer offers ₹2,00,000. The chance of being caught is 10%, and the cost if caught is ₹25,00,000.</p><ol><li>Expected value of the illegal sale = 2,00,000 − 0.10 × 25,00,000 = <strong>−₹50,000</strong>.</li><li>Value of the legal sale = <strong>+₹20,000</strong>.</li><li>The legal sale is better, although the price is ten times lower.</li><li>The illegal sale becomes equal to the legal one when 2,00,000 − p × 25,00,000 = 20,000, so p = <strong>7.2%</strong>.</li></ol><p>Below 7.2% a person who thinks only about money would choose crime. Honest people also count values, reputation and future career, which this simple model leaves out.</p>
+      <h4>6. Prevention</h4>
+      <ul class="pts"><li>Long and different passwords, with a second step at login</li><li>Quick software updates</li><li>Each person gets only the access needed for the job</li><li>Written permission and a clear scope before any test</li></ul>
+      <h4>7. Indian law</h4>
+      <ul class="pts"><li><strong>IT Act, section 43(a) and (b):</strong> compensation for access or copying without permission.</li><li><strong>IT Act, section 66:</strong> the same acts, done dishonestly or fraudulently: up to 3 years, or a fine up to ₹5 lakh, or both.</li><li>A good intention does not replace permission. It may matter for section 66, but section 43 can still apply.</li></ul>
+      <h4>8. Examination questions</h4>
+      <ol><li>Distinguish between hacking and cracking. <em>(5 marks)</em></li><li>Explain white hat, grey hat and black hat hackers with examples. <em>(5 marks)</em></li><li>Is a bug bounty an efficient policy for a firm? Discuss using incentives and expected value. <em>(10 marks)</em></li></ol>
+    </div></details>
+
+    <details class="note" id="note-dos"><summary>2. Denial of service and email bombing</summary><div class="note-body">
+      <h4>1. Introduction</h4>
+      <p>A thief takes something. A denial of service attack takes nothing, yet the owner still loses. It fills a service with useless requests until real users cannot enter. Availability has economic value, and this attack destroys it.</p>
+      <h4>2. Meaning</h4>
+      <p><strong>Simple:</strong> so many false visitors arrive that the real ones cannot get in.</p><p><strong>Academic:</strong> denial of service (DoS) is an act that uses up a limited resource, such as network capacity, memory or connections, so that authorised users lose access. In a <strong>distributed</strong> attack (DDoS) the requests come from many devices, often a <strong>botnet</strong> of captured computers, cameras and routers.</p>
+      <h4>3. DoS, DDoS and email bomb</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Basis</th><th>DoS</th><th>DDoS</th><th>Email bomb</th></tr><tr><td><strong>Source</strong></td><td>One or a few machines</td><td>Thousands of captured devices</td><td>One or many senders</td></tr><tr><td><strong>Target</strong></td><td>A server or network</td><td>A server or network</td><td>One mailbox or mail server</td></tr><tr><td><strong>Defence</strong></td><td>Block the source</td><td>Filter traffic across a large network</td><td>Mail filters and limits</td></tr><tr><td><strong>Hidden aim</strong></td><td>Damage or demand for money</td><td>Damage, protest or demand for money</td><td>Sometimes to hide a real bank alert</td></tr></table></div>
+      <h4>4. How large can it be?</h4>
+      <p>In August 2023 Google reported an attack that reached <strong>398 million requests a second</strong>. Its previous record was 46 million. A normal firm cannot buy enough capacity to survive this alone. It buys protection from a large network that shares the cost among many customers.</p>
+      <h4>5. Economic analysis: capacity or filter?</h4>
+      <p><strong>Solved problem.</strong> A ticket site can answer 500 requests a second. Real users send 200. An attacker sends 1,500.</p><ol><li>Total arriving = 200 + 1,500 = 1,700.</li><li>Share answered = 500 ÷ 1,700 = 29.4%.</li><li>Real users served = 200 × 29.4% ≈ <strong>59</strong>. About 141 are refused each second.</li><li><strong>Solution 1, capacity:</strong> the site needs 1,700, which is 3.4 times the present capacity.</li><li><strong>Solution 2, filter:</strong> false requests must fall to 300, so the filter must stop 1,200 of 1,500, or <strong>80%</strong>.</li></ol><p>Capacity is a race. If the attacker doubles the flood cheaply, the owner must pay again. A filter changes the ratio of costs. The best protection makes the attack expensive for the attacker.</p><p>The captured devices belong to people who often notice nothing. The harm falls on others, so owners have little reason to secure their cameras. This is a <strong>negative externality</strong>. Minimum safety rules for devices are one policy answer.</p>
+      <h4>6. Case study: a flooded inbox</h4>
+      <p><strong>Made-up case.</strong> At 9 am Asha receives 3,000 newsletter messages in one hour. She begins to delete them. At 11 am she finds one message from her bank: ₹80,000 was sent to a new payee at 9:05.</p><ul class="pts"><li><strong>Method:</strong> the criminal already had her login details. The email bomb was only a curtain.</li><li><strong>Lesson:</strong> a sudden flood is a warning. Check the bank account first and clean the inbox later.</li><li><strong>Question:</strong> which was the scarce resource under attack, the mailbox or Asha's attention?</li></ul>
+      <h4>7. Prevention</h4>
+      <ul class="pts"><li>A service that filters traffic before it reaches the site</li><li>A plan and phone list prepared before the attack</li><li>A second way to serve customers, such as a phone line or a branch</li><li>For a person: bank alerts by SMS or app as well as by email</li></ul>
+      <h4>8. Indian law</h4>
+      <ul class="pts"><li><strong>IT Act, section 43(e) and (f):</strong> causing disruption, and denying access to an authorised person.</li><li><strong>Section 66:</strong> criminal punishment if done dishonestly or fraudulently.</li><li><strong>Section 66F:</strong> cyber terrorism, if the special conditions of that section are met.</li></ul>
+      <h4>9. Examination questions</h4>
+      <ol><li>What is a DoS attack? How is it different from a DDoS attack? <em>(5 marks)</em></li><li>A site answers 800 requests a second. Real users send 300 and an attacker sends 2,100. Calculate the number of real users served, and the filter needed to serve all of them. <em>(5 marks)</em></li><li>"Insecure devices create a negative externality." Discuss with reference to botnets. <em>(10 marks)</em></li></ol>
+    </div></details>
+
+    <details class="note" id="note-hidden"><summary>3. Viruses, logic bombs and time bombs</summary><div class="note-body">
+      <h4>1. Introduction</h4>
+      <p>Some attacks do their work at the moment of entry. Others hide and wait. This note studies hidden code. The key question is: <strong>what wakes it up?</strong></p>
+      <h4>2. Meaning</h4>
+      <p><strong>Virus:</strong> code that attaches itself to a file, copies itself and usually needs a person to open the file.</p><p><strong>Logic bomb:</strong> hidden code that acts when a condition becomes true.</p><p><strong>Time bomb:</strong> a logic bomb whose condition is a date or time.</p>
+      <h4>3. Comparison</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Basis</th><th>Virus</th><th>Logic bomb</th><th>Time bomb</th></tr><tr><td><strong>Trigger</strong></td><td>A user opens a file</td><td>A condition</td><td>A date or time</td></tr><tr><td><strong>Copies itself?</strong></td><td>Yes</td><td>Usually no</td><td>Usually no</td></tr><tr><td><strong>Common source</strong></td><td>Outsider, by file or email</td><td>Often an insider</td><td>Often an insider</td></tr><tr><td><strong>Main protection</strong></td><td>Updates, care with files, antivirus</td><td>Review of code and access</td><td>Review, backups and testing</td></tr></table></div><p>You will study worms, Trojans and ransomware in Lab Session 3. A worm differs from a virus because it can spread without a person opening a file.</p>
+      <h4>4. Economic analysis: the insider problem</h4>
+      <p>An employee knows more about the hidden code than the employer does. This is <strong>information asymmetry</strong>. The employer (the principal) cannot see every act of the administrator (the agent). Economists call it a <strong>principal–agent problem</strong>. A rule that two people must approve a change reduces it.</p><p><strong>Solved problem.</strong> A firm would lose ₹2 crore if a logic bomb worked. The yearly chance is 1%. A two-person review costs ₹60,000 a year and lowers the chance to 0.2%.</p><ol><li>Expected loss without review = 1% × 2,00,00,000 = ₹2,00,000.</li><li>Expected loss with review = 0.2% × 2,00,00,000 = ₹40,000.</li><li>Benefit = 2,00,000 − 40,000 = ₹1,60,000.</li><li>Net gain = 1,60,000 − 60,000 = <strong>₹1,00,000 a year</strong>. The review is worth buying.</li></ol>
+      <h4>5. Case study: UBS PaineWebber, 2002</h4>
+      <ul class="pts"><li><strong>What happened:</strong> a system administrator, unhappy about his bonus, hid code that deleted files on more than 1,000 computers.</li><li><strong>Financial motive:</strong> he had bought contracts that would gain if the share price fell. It did not fall.</li><li><strong>Cost:</strong> the firm spent more than US$3 million on repair.</li><li><strong>Result:</strong> he was sentenced to 97 months in prison.</li><li><strong>Lesson:</strong> an insider has access, knowledge and sometimes a motive. Good controls do not depend on trust in one person.</li></ul>
+      <h4>6. Case study: ILOVEYOU, 2000</h4>
+      <ul class="pts"><li><strong>What happened:</strong> an email called "ILOVEYOU" carried a file that looked like a love letter. When opened, it sent itself to every address in the victim's address book.</li><li><strong>Why it worked:</strong> the message came from a known person and used curiosity. The weak point was human.</li><li><strong>Cost:</strong> press estimates speak of billions of dollars. Such figures are rough because lost working time is hard to measure.</li><li><strong>Law:</strong> prosecutors in the Philippines dropped the case in August 2000, because no suitable law on hacking was in force when it happened.</li><li><strong>Lesson:</strong> a network multiplies both benefit and harm. Law often follows technology.</li></ul>
+      <h4>7. Prevention</h4>
+      <ul class="pts"><li>Do not open unexpected files, even from a friend</li><li>Keep software updated</li><li>Keep one backup that is not connected to the network, and test it</li><li>Remove access on an employee's last working day</li><li>Let a second person approve important changes</li></ul>
+      <h4>8. Indian law</h4>
+      <ul class="pts"><li><strong>IT Act, section 43(c):</strong> introducing a computer virus or contaminant.</li><li><strong>Section 43(d) and (i):</strong> damage, and destroying or changing information.</li><li><strong>Section 66:</strong> criminal punishment if done dishonestly or fraudulently.</li></ul>
+      <h4>9. Examination questions</h4>
+      <ol><li>Distinguish between a virus, a logic bomb and a time bomb. <em>(5 marks)</em></li><li>Explain the insider threat as a principal–agent problem. Suggest two controls. <em>(10 marks)</em></li><li>A logic bomb would cost ₹50 lakh. The yearly chance is 2%. A control costs ₹45,000 and cuts the chance to 0.5%. Should the firm buy it? <em>(5 marks)</em></li></ol>
+    </div></details>
+
+    <details class="note" id="note-data"><summary>4. Data diddling and salami attacks</summary><div class="note-body">
+      <h4>1. Introduction</h4>
+      <p>Some crimes do not break the computer. They give it false data and let it work normally. Because the machine does its job correctly, the crime can remain hidden for a long time.</p>
+      <h4>2. Meaning</h4>
+      <p><strong>Data diddling</strong> is the change of data before or during entry into a computer.</p><p>A <strong>salami attack</strong> takes a very small amount many times, from many accounts. The name comes from cutting a sausage into thin slices.</p>
+      <h4>3. Comparison</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Basis</th><th>Data diddling</th><th>Salami attack</th></tr><tr><td><strong>Method</strong></td><td>One or more entries are changed</td><td>A tiny amount is taken many times</td></tr><tr><td><strong>Size of each change</strong></td><td>Can be large</td><td>Very small</td></tr><tr><td><strong>Who loses?</strong></td><td>Often the firm</td><td>Very many customers</td></tr><tr><td><strong>Usual offender</strong></td><td>A person who enters or approves data</td><td>A person who controls a program or a billing system</td></tr><tr><td><strong>Best check</strong></td><td>Control total, second person, random audit</td><td>Analysis of the whole data set, not one account</td></tr></table></div>
+      <h4>4. Finding a changed entry</h4>
+      <p>Four bills total ₹27,950 on paper. The computer shows ₹24,350. The difference is ₹3,600. When two neighbouring digits are exchanged, the difference always divides by 9. Here 3,600 ÷ 9 = 400, so the auditor looks for exchanged digits, and finds 9,500 typed as 5,900.</p><p>This test shows only a <strong>possible</strong> exchange. It cannot show whether it was a mistake or a crime.</p>
+      <h4>5. Economic analysis: why nobody complains</h4>
+      <p><strong>Solved problem 1.</strong> ₹0.50 is taken each month from 10,00,000 accounts for 12 months.</p><ol><li>Total = 0.50 × 10,00,000 × 12 = <strong>₹60,00,000</strong>.</li><li>Loss of one customer = 0.50 × 12 = ₹6.</li><li>If a complaint takes 15 minutes and time is worth ₹120 an hour, it costs ₹30.</li><li>₹30 is more than ₹6. A rational customer stays silent.</li></ol><p>Each customer has too little reason to act, although together they lose ₹60 lakh. This is a <strong>collective action problem</strong>. Regulators, auditors and group complaints exist partly to solve it.</p>
+      <h4>6. Economic analysis: how often should we audit?</h4>
+      <p><strong>Solved problem 2.</strong> A clerk can gain ₹3,600 from one false entry. If caught, the clerk loses ₹2,00,000 in salary and fines. What chance of being caught removes the gain?</p><ol><li>The crime does not pay if p × 2,00,000 is at least 3,600.</li><li>p = 3,600 ÷ 2,00,000 = <strong>1.8%</strong>.</li></ol><p>A small <strong>random</strong> check can therefore be enough. It must be random. If the clerk knows which entries will be checked, the chance for the others is zero.</p>
+      <h4>7. Prevention</h4>
+      <ul class="pts"><li>One person enters and another person approves</li><li>Control totals and random audits</li><li>A record of who changed what and when</li><li>Data analysis that looks for many small, equal amounts</li><li>Read your bank statement, including the small lines</li></ul>
+      <h4>8. Indian law</h4>
+      <ul class="pts"><li><strong>IT Act, section 43(i):</strong> destroying, deleting or altering information.</li><li><strong>Section 66:</strong> criminal punishment if done dishonestly or fraudulently.</li><li><strong>BNS:</strong> cheating, forgery or criminal breach of trust may also apply, depending on the facts.</li></ul>
+      <h4>9. Examination questions</h4>
+      <ol><li>What is data diddling? Explain two controls against it. <em>(5 marks)</em></li><li>₹0.25 is taken every month from 24,00,000 accounts for 10 months. Find the total and the loss of each customer. Why do customers not complain? <em>(5 marks)</em></li><li>"Random audits are cheaper than complete audits and can be just as effective." Discuss with a numerical example. <em>(10 marks)</em></li></ol>
+    </div></details>
+
+    <details class="note" id="note-phishing"><summary>5. Phishing</summary><div class="note-body">
+      <h4>1. Introduction</h4>
+      <p>A strong lock is useless if someone hands over the key. Phishing attacks the person and not the machine. It is cheap, works in any language and can reach lakhs of people in an hour.</p>
+      <h4>2. Meaning</h4>
+      <p><strong>Simple:</strong> a false message that makes you give a secret, open a file or send money.</p><p><strong>Academic:</strong> phishing is a form of social engineering in which the attacker imitates a trusted sender in order to obtain credentials, data, access or payment.</p>
+      <h4>3. Types</h4>
+      <div class="pics" id="avTypes"></div>
+      <h4>4. How it works</h4>
+      <ol><li><strong>Bait:</strong> a message uses fear, hurry, greed, curiosity or authority.</li><li><strong>Hook:</strong> a link, file, QR code or phone number.</li><li><strong>Catch:</strong> the victim types a password or OTP, or sends money.</li><li><strong>Escape:</strong> the money passes quickly through mule accounts.</li></ol>
+      <h4>5. Four questions for any message</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Question</th><th>What to look at</th></tr><tr><td><strong>Who?</strong></td><td>The real address or number, not the display name</td></tr><tr><td><strong>What?</strong></td><td>A request for a PIN, OTP, password, payment or file</td></tr><tr><td><strong>Why the hurry?</strong></td><td>Threats, short deadlines, secrecy</td></tr><tr><td><strong>How can I check?</strong></td><td>Another route: the app, a saved number or a visit</td></tr></table></div><p>AI can now write clean messages and copy voices. Bad spelling is therefore no longer a reliable clue. The four questions still work.</p>
+      <h4>6. Reading a web address</h4>
+      <p>Go to the first single slash after https://. Read backwards from it. In <strong>https://mybank.example.pay-now.test/login</strong> the owner is <strong>pay-now.test</strong>. Some endings have two parts, such as .co.in or .bank.in, and then you read three parts. A lock sign shows that the connection is encrypted. It does not show that the owner is honest.</p><p>RBI told banks to move to addresses ending in <strong>.bank.in</strong> by 31 October 2025. Only a real bank can get such an address, so it is a useful <strong>signal</strong>.</p>
+      <h4>7. Economic analysis: small × many</h4>
+      <p><strong>Solved problem 1.</strong> A criminal sends 2,00,000 messages. The filter stops 90%. Of the people reached, 0.5% fall for it, and the average loss is ₹20,000. The campaign costs ₹50,000.</p><ol><li>Messages delivered = 2,00,000 × 10% = 20,000.</li><li>Victims = 20,000 × 0.5% = 100.</li><li>Income = 100 × 20,000 = ₹20,00,000. Profit = <strong>₹19,50,000</strong>.</li><li>Break-even = 50,000 ÷ 20,000 = 2.5, so only <strong>3 victims</strong> are needed.</li></ol><p>A better filter, more careful users and faster freezing of money each reduce a different number in this chain. Using several layers is called <strong>defence in depth</strong>.</p>
+      <h4>8. Economic analysis: why is the message so silly?</h4>
+      <p>Each reply costs the criminal time. A person who replies but never pays is a <strong>false positive</strong>. Herley (2012) argues that a silly story removes such people early.</p><p><strong>Solved problem 2.</strong> Each conversation costs ₹500 of the criminal's time, and each victim pays ₹20,000.</p><div class="table-scroll"><table class="nice"><tr><th></th><th>Believable story</th><th>Silly story</th></tr><tr><td><strong>People who reply</strong></td><td>1,000</td><td>50</td></tr><tr><td><strong>People who pay</strong></td><td>10</td><td>8</td></tr><tr><td><strong>Income</strong></td><td>₹2,00,000</td><td>₹1,60,000</td></tr><tr><td><strong>Cost of conversations</strong></td><td>₹5,00,000</td><td>₹25,000</td></tr><tr><td><strong>Profit</strong></td><td>−₹3,00,000</td><td>+₹1,35,000</td></tr></table></div><p>The silly story reaches fewer victims but earns more. This model suits scams with long conversations. A false login page has almost no cost per reply, so there a believable copy is better.</p>
+      <h4>9. What research says about profit</h4>
+      <p>Herley and Florêncio (2008) argue that phishing is a <strong>tragedy of the commons</strong>. Many phishers compete for the same limited pool of careless users, so the average phisher earns little. They also warn that surveys can greatly overstate losses. Use loss figures with care, and always ask how they were measured.</p>
+      <h4>10. Case study: NASSCOM v Ajay Sood, Delhi High Court, 2005</h4>
+      <ul class="pts"><li><strong>What happened:</strong> people linked to a recruitment business sent emails in the name of NASSCOM to collect personal data.</li><li><strong>Evidence:</strong> a court officer seized two hard discs. The false emails were found on them. Two of the named senders did not exist.</li><li><strong>Legal question:</strong> the judge found no Indian legislation on phishing at that time. He treated the conduct as a false claim about who sent the message, a form of passing off.</li><li><strong>Result:</strong> the case ended in a settlement decree, including ₹16 lakh for NASSCOM and an order not to use its name.</li><li><strong>Be careful:</strong> many websites say that the court "declared phishing illegal". The text of the judgment is narrower than that.</li><li><strong>Question:</strong> why does the misuse of a trusted name harm people other than the owner of that name?</li></ul>
+      <h4>11. Indian law today</h4>
+      <ul class="pts"><li><strong>IT Act, section 66C:</strong> dishonest use of another person's password or identity: up to 3 years and a fine up to ₹1 lakh.</li><li><strong>Section 66D:</strong> cheating by personation using a computer: up to 3 years and a fine up to ₹1 lakh.</li><li><strong>BNS:</strong> cheating may also apply.</li><li><strong>Report:</strong> call your bank and the helpline <strong>1930</strong> at once, and use cybercrime.gov.in. Keep the messages as evidence.</li></ul>
+      <h4>12. Examination questions</h4>
+      <ol><li>What is phishing? Explain four of its types. <em>(5 marks)</em></li><li>A campaign sends 5,00,000 messages. The filter stops 95%. Of those reached, 0.4% lose ₹15,000 each. Calculate the total loss. What happens if the filter stops 98%? <em>(5 marks)</em></li><li>Why might a criminal prefer an unbelievable story? Explain with false positives. <em>(10 marks)</em></li><li>Evaluate the .bank.in address as a signal in a market with information asymmetry. <em>(10 marks)</em></li></ol>
+    </div></details>
+
+    <p style="margin-top:22px"><button type="button" class="markbtn" data-mark="attack-families-notes">Mark this part as done</button></p>
+  </div>
+</section>
+
+<section class="block" id="glossary">
+  <div class="wrap"><div class="section-head"><span class="num">GLOSSARY</span><h2>All keywords</h2></div><div class="table-scroll"><table class="nice" id="kwPrint"></table></div></div>
+</section>
+
+<section class="block notes-page" id="references">
+  <div class="wrap"><div class="section-head"><span class="num">REFERENCES</span><h2>Sources and further reading</h2></div>
+    <ul class="refs">
+      <li>Anderson, R., and others (2013). Measuring the cost of cybercrime. In <em>The Economics of Information Security and Privacy</em>. Springer.</li>
+      <li>Becker, G. S. (1968). Crime and punishment: an economic approach. <em>Journal of Political Economy</em>, 76(2), 169–217.</li>
+      <li>Herley, C., and Florêncio, D. (2008). A profitless endeavor: phishing as tragedy of the commons. <em>New Security Paradigms Workshop</em>. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2008/09/PhishingAsTragedy.pdf">Paper</a></li>
+      <li>Herley, C. (2012). Why do Nigerian scammers say they are from Nigeria? <em>Workshop on the Economics of Information Security</em>. <a href="https://www.microsoft.com/en-us/research/publication/why-do-nigerian-scammers-say-they-are-from-nigeria/">Abstract</a></li>
+      <li>Google Cloud (2023). <a href="https://cloud.google.com/blog/products/identity-security/google-cloud-mitigated-largest-ddos-attack-peaking-above-398-million-rps">Google mitigated the largest DDoS attack to date, peaking above 398 million rps</a>.</li>
+      <li>US Department of Justice (2006). <a href="https://www.justice.gov/archive/usao/nj/Press/files/pdffiles/Older/duro1213rel.pdf">Former UBS administrator sentenced</a>.</li>
+      <li>The Register (2000). <a href="https://www.theregister.com/2000/08/21/love_bug_suspect_released/">Love Bug suspect released</a>.</li>
+      <li>NASSCOM v Ajay Sood (Delhi High Court, 23 March 2005). <a href="https://www.lawweb.in/2012/09/judgement-on-phishing.html">Text of the judgment</a>, as reproduced on Law Web.</li>
+      <li>Information Technology Act, 2000: <a href="https://cis-india.org/internet-governance/resources/section-43-it-act.txt">section 43</a>, Centre for Internet and Society; <a href="https://indiankanoon.org/doc/326206/">section 66</a>, Indian Kanoon; full Act at <a href="https://www.indiacode.nic.in/">India Code</a>.</li>
+      <li>Business Standard (2025). <a href="https://www.business-standard.com/finance/news/rbi-asks-banks-to-complete-migration-to-bank-in-domain-by-october-31-2025-125042201515_1.html">RBI asks banks to move to the .bank.in domain</a>.</li>
+      <li>Ministry of Home Affairs. <a href="https://cybercrime.gov.in">National Cyber Crime Reporting Portal</a>, helpline 1930.</li>
+      <li>Syllabus book: Bagad, V. S., Dhotre, I. A., and Khodaskar, M. (2019). <em>Information and Cyber Security</em>. Technical Publications.</li>
+    </ul>
+    <div class="pager" style="margin-top:30px"><a class="btn ghost" href="attack-families.html">◀ Back to the lesson</a><a class="btn" href="hidden-deception.html">Next: Lab Session 1 ▶</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Learning material for BSc Economics (AI specialisation), T3831 Fundamentals of Cyber Security. Made-up firms, cities and numbers are for teaching. Laws are summarised (December 2026). Check the current text before quoting them. This is not legal advice.</div>
+</footer>
+<script src="js/common.js?v=8"></script>
+<script src="js/module.js?v=1"></script>
+<script src="js/scene.js?v=2"></script>
+<script src="js/words.js?v=1"></script>
+<script src="js/attack-words.js?v=1"></script>
+<script src="js/attack-visuals.js?v=1"></script>
+<script src="js/notes.js?v=8"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 // Demos for "From Hacking to Phishing" (Session 11). Everything runs in the page; no real site, message or system is used.
 (function () {
-  const { $, rs, classify, sliders } = U2, { flow, bars, pills, scenario } = KIT;
+  const { $, rs, classify, sliders } = U2, { flow, bars, pills, scenario } = KIT, { emit } = SCENE;
   const num = (n) => Math.round(n).toLocaleString('en-IN');
 
   classify('fam', ['Break in', 'Block', 'Hide and wait', 'Change data', 'Trick a person'], [
@@ -11,14 +11,21 @@
     { t: 'A false "bank" message asks you to log in on a copied page.', a: 4, why: 'This is <strong>phishing</strong>.' }
   ]);
 
+  classify('hat', ['White hat', 'Grey hat', 'Black hat'], [
+    { t: 'A bank signs a contract with a tester. She finds a weak page and reports it only to the bank.', a: 0, why: 'She has <strong>written permission</strong> and stays inside it.' },
+    { t: 'A student enters a shop\'s system without asking, then emails the owner: "Your site is weak."', a: 1, why: 'The intention may be good, but there was <strong>no permission</strong>. It can still be an offence.' },
+    { t: 'A person breaks a password, copies customer data and sells it.', a: 2, why: 'No permission, and the aim is <strong>gain</strong>. This is cracking.' },
+    { t: 'A company runs a public "bug bounty". A student follows its rules and is paid ₹20,000 for a report.', a: 0, why: 'The published rules give <strong>permission</strong>. The company buys information about its own weakness.' }
+  ]);
+
   sliders('dosIn', [
     { k: 'f', label: 'False requests each second: ', min: 0, max: 5000, step: 100, val: 1500, fmt: num },
     { k: 'c', label: 'Requests the server can answer: ', min: 200, max: 3000, step: 100, val: 500, fmt: num },
     { k: 'b', label: 'False requests stopped by the filter: ', min: 0, max: 99, step: 1, val: 0, fmt: (n) => n + '%' }
   ], (v) => {
     const real = 200, bad = v.f * (1 - v.b / 100), share = Math.min(1, v.c / (real + bad)), ok = real * share;
-    const dots = (n, col, y0) => Array.from({ length: Math.min(40, Math.ceil(n)) }, (_, i) => `<circle cx="${30 + (i % 10) * 16}" cy="${y0 + Math.floor(i / 10) * 16}" r="5" fill="${col}"/>`).join('');
-    $('dosOut').innerHTML = `<div class="std-scroll"><svg class="std-fig" viewBox="0 0 640 170" role="img" aria-label="Real and false requests pass a filter and reach a server"><text x="24" y="18" font-size="13" fill="#4a5b6c">Real users</text>${dots(8, '#0e8a87', 34)}<text x="24" y="72" font-size="13" fill="#4a5b6c">False requests</text>${dots(v.f / 125, '#a33a3a', 88)}<path d="M205 80H285" stroke="#8595a5" stroke-width="3"/><rect x="285" y="35" width="90" height="90" rx="10" fill="#fdebc8" stroke="#e39a1b" stroke-width="2"/><text x="330" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#3b2500">Filter</text><text x="330" y="96" text-anchor="middle" font-size="13" fill="#3b2500">stops ${v.b}%</text><path d="M375 80H470" stroke="#8595a5" stroke-width="3"/><rect x="470" y="25" width="130" height="110" rx="10" fill="${share < 0.7 ? '#f8caca' : '#c9ecd5'}" stroke="#4a5b6c" stroke-width="2"/><text x="535" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2733">Server</text><text x="535" y="94" text-anchor="middle" font-size="13" fill="#1b2733">${share < 0.7 ? 'overloaded' : 'working'}</text></svg></div>` +
+    emit('dos', { ...v, bad, share, ok });
+    $('dosOut').innerHTML =
       bars([['Real users who get an answer', ok, share < 0.7 ? '#a33a3a' : '#0e8a87', `${Math.round(ok)} of ${real}`]], real) + `<div class="out ${share < 0.7 ? 'bad' : 'ok'}"><strong>${share < 0.7 ? 'Service denied to many real users.' : 'Most real users are served.'}</strong> No data was stolen. What was lost is <strong>availability</strong>.</div>`;
   });
 
@@ -28,7 +35,7 @@
     ['Time bomb', 'A date or time arrives.', 'Hidden code runs at that moment. It is a logic bomb whose condition is time.', 'Test system changes and keep offline backups.'],
     ['Email bomb', 'Thousands of messages are sent to one address.', 'The mailbox becomes useless. An important bank alert may be hidden among them.', 'Use filters. If your inbox is suddenly flooded, check your bank account by another route.']
   ];
-  pills('bmPick', BM.map((b) => b[0]), (i) => { $('bmOut').innerHTML = `<table class="nice"><tr><td><strong>Trigger</strong></td><td>${BM[i][1]}</td></tr><tr><td><strong>Effect</strong></td><td>${BM[i][2]}</td></tr><tr><td><strong>Protection</strong></td><td>${BM[i][3]}</td></tr></table>`; });
+  pills('bmPick', BM.map((b) => b[0]), (i) => { emit('bomb', i); $('bmOut').innerHTML = `<table class="nice"><tr><td><strong>Trigger</strong></td><td>${BM[i][1]}</td></tr><tr><td><strong>Effect</strong></td><td>${BM[i][2]}</td></tr><tr><td><strong>Protection</strong></td><td>${BM[i][3]}</td></tr></table>`; });
 
   const ROWS = [['Paper', 4200, 4200], ['Printer ink', 9500, 5900], ['Courier', 1850, 1850], ['Chairs', 12400, 12400]];
   $('ddBox').innerHTML = `<p>These paper bills were typed into the computer. One entry was changed. Click the changed row.</p><div class="table-scroll"><table class="nice"><tr><th>Item</th><th>Paper bill</th><th>Computer entry</th><th></th></tr>${ROWS.map((r, i) => `<tr><td>${r[0]}</td><td>${rs(r[1])}</td><td>${rs(r[2])}</td><td><button type="button" class="btn small ghost" data-i="${i}">This one</button></td></tr>`).join('')}</table></div><div class="out" id="ddOut" aria-live="polite">A <strong>control total</strong> also helps: the bills add up to ${rs(ROWS.reduce((s, r) => s + r[1], 0))}, but the entries add up to ${rs(ROWS.reduce((s, r) => s + r[2], 0))}.</div>`;
@@ -38,7 +45,7 @@
     { k: 'a', label: 'Amount taken from each account each month: ', min: 0.1, max: 20, step: 0.1, val: 0.5, fmt: (n) => '₹' + n.toFixed(2) },
     { k: 'n', label: 'Number of accounts: ', min: 10000, max: 5000000, step: 10000, val: 1000000, fmt: num },
     { k: 'm', label: 'Months before it is found: ', min: 1, max: 36, step: 1, val: 12 }
-  ], (v) => { $('slOut').innerHTML = `<p>Loss of one customer</p><p><span class="big-num" style="font-size:1.5rem">₹${(v.a * v.m).toFixed(2)}</span></p><p>Total taken</p><p><span class="big-num" style="font-size:1.5rem">${rs(v.a * v.n * v.m)}</span></p><div class="out">${v.a <= 2 ? '<strong>Few customers will complain.</strong> The cost of complaining is higher than the loss. This is a collective action problem.' : '<strong>More customers will notice.</strong> The larger the slice, the higher the chance of being found.'}</div>`; });
+  ], (v) => { emit('sal', v); $('slOut').innerHTML = `<p>Loss of one customer</p><p><span class="big-num" style="font-size:1.5rem">₹${(v.a * v.m).toFixed(2)}</span></p><p>Total taken</p><p><span class="big-num" style="font-size:1.5rem">${rs(v.a * v.n * v.m)}</span></p><div class="out">${v.a <= 2 ? '<strong>Few customers will complain.</strong> The cost of complaining is higher than the loss. This is a collective action problem.' : '<strong>More customers will notice.</strong> The larger the slice, the higher the chance of being found.'}</div>`; });
 
   classify('phish', ['Phishing', 'Looks genuine'], [
     { head: 'From: Sahyadri Bank &lt;alerts@sahyadribank.kyc-update.test&gt;\nSubject: Account closes TODAY', t: 'Dear customer, update your KYC in 2 hours: sahyadribank.kyc-update.test', a: 0, why: 'The real owner of the address is <strong>kyc-update.test</strong>, not the bank. The message also uses <strong>hurry and fear</strong>.' },
@@ -61,7 +68,7 @@
     { k: 'f', label: 'Stopped by the mail filter: ', min: 0, max: 99, step: 1, val: 90, fmt: (n) => n + '%' },
     { k: 'c', label: 'Receivers who fall for it: ', min: 0, max: 5, step: 0.1, val: 0.5, fmt: (n) => n.toFixed(1) + '%' },
     { k: 'l', label: 'Average loss: ', min: 1000, max: 100000, step: 1000, val: 20000, fmt: rs }
-  ], (v) => { const got = v.n * (1 - v.f / 100), vic = got * v.c / 100; $('pcOut').innerHTML = bars([['Sent', v.n, '#1f5a86', num(v.n)], ['Reach a person', got, '#e39a1b', num(got)]], v.n) + `<p>Victims: <strong>${num(vic)}</strong></p><p>Total loss: <span class="big-num" style="font-size:1.5rem">${rs(vic * v.l)}</span></p><div class="out">A second layer matters. Halve the share of people who fall for it, and the loss is also halved.</div>`; });
+  ], (v) => { const got = v.n * (1 - v.f / 100), vic = got * v.c / 100; emit('pc', { ...v, got, vic }); $('pcOut').innerHTML = bars([['Sent', v.n, '#1f5a86', num(v.n)], ['Reach a person', got, '#e39a1b', num(got)]], v.n) + `<p>Victims: <strong>${num(vic)}</strong></p><p>Total loss: <span class="big-num" style="font-size:1.5rem">${rs(vic * v.l)}</span></p><div class="out">A second layer matters. Halve the share of people who fall for it, and the loss is also halved.</div>`; });
 
   scenario('sim', [
     { t: '<strong>10:05.</strong> You work in accounts at Kaveri Traders. An email from "the director" asks for an urgent payment of ₹4,00,000 to a new supplier. "I am boarding a flight. Do not call."', o: [['Pay now. The director is senior.', 400000, 'You obeyed <strong>authority and hurry</strong>. The money goes to a mule account.'], ['Call the director on the number saved in the office.', 0, 'The director knows nothing about it. A <strong>call-back</strong> costs two minutes.'], ['Reply to the email and ask if it is real.', 100000, 'The criminal answers "yes", and you pay a first part. Always use a <strong>different route</strong> to check.']] },
