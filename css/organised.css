@@ -1,0 +1,12 @@
+/* Session 10 pictures. General picture styles are in unit2.css. */
+svg .mv { animation: ovmv 2.6s linear infinite; }
+@keyframes ovmv { from { transform: none; opacity: 0; } 12%, 85% { opacity: 1; } to { transform: translate(var(--dx, 60px), var(--dy, 0px)); opacity: 0; } }
+svg .fade { transition: opacity .4s; } svg .glide { transition: transform .7s ease; }
+svg .run { animation: ovrun .45s ease-in-out infinite alternate; }
+@keyframes ovrun { from { transform: translate(-2px, 0); } to { transform: translate(2px, -4px); } }
+.ov-cap { margin: 8px 0 0; }
+.ov-box { margin: 14px 0 20px; }
+body.still svg * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { svg .fade, svg .glide { transition: none !important; } }
+#ovRecap, #ovGoal { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } #ovSigns { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+@media (max-width: 760px) { #ovRecap, #ovGoal, #ovSigns { grid-template-columns: 1fr 1fr; } }

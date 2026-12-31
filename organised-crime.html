@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/style.css?v=8">
 <link rel="stylesheet" href="css/unit2.css?v=4">
 <link rel="stylesheet" href="css/standard.css?v=1">
+<link rel="stylesheet" href="css/organised.css?v=1">
 </head>
 <body>
 
@@ -26,7 +27,7 @@
       <span class="eyebrow">Unit 2 · Theory session 1 (Session 10)</span>
       <h1>Organised Crime, Terrorism and the Media</h1>
       <ul class="pts"><li>Some criminals run crime like a <strong>business</strong>.</li><li>Some use violence to send a <strong>message of fear</strong>.</li><li>The media carries the news of both, and news is also a <strong>market</strong>.</li></ul>
-      <div class="chips"><span class="chip">60 minutes</span><span class="chip">3 topics</span><span class="chip">18 keywords explained</span><span class="chip">10 interactive demos</span><span class="chip">Study notes and quiz</span></div>
+      <div class="chips"><span class="chip">60 minutes</span><span class="chip">3 topics</span><span class="chip">18 keywords explained</span><span class="chip">10 interactive demos</span><span class="chip">16 picture explainers</span><span class="chip">Study notes and quiz</span></div>
     </div>
     <svg class="hero-art" viewBox="0 0 500 300" role="img" aria-label="Organised crime wants money. Terrorism wants fear. The media sells attention."><g class="floaty"><rect x="40" y="30" width="370" height="64" rx="14" fill="#0e8a87"/><text x="225" y="70" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Organised crime: money</text></g><g class="floaty" style="animation-delay:-1.1s"><rect x="90" y="114" width="370" height="64" rx="14" fill="#a33a3a"/><text x="275" y="154" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Terrorism: fear</text></g><g class="floaty" style="animation-delay:-2.2s"><rect x="40" y="198" width="370" height="64" rx="14" fill="#6b5bd2"/><text x="225" y="238" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Media: attention</text></g></svg>
   </div>
@@ -39,6 +40,7 @@
     <ol class="outcomes"><li>Explain organised crime using the economic idea of a firm<br><span class="std-tag">Understand</span><span class="std-tag co">CO2</span></li><li>Show how a gang's extra "tax" destroys value in a local market<br><span class="std-tag">Apply</span><span class="std-tag co">CO2</span></li><li>Separate organised crime from terrorism by its goal<br><span class="std-tag">Analyse</span><span class="std-tag co">CO1</span></li><li>Estimate the economic cost of fear after an attack<br><span class="std-tag">Apply</span><span class="std-tag co">CO2</span></li><li>Explain why security spending can become a prisoner's dilemma<br><span class="std-tag">Analyse</span><span class="std-tag co">CO2</span></li><li>Judge crime news using private gain and social cost<br><span class="std-tag">Evaluate</span><span class="std-tag co">CO2</span></li></ol>
     <h3 class="sub-h">Five-minute recap: the last two topics</h3>
     <div class="table-scroll"><table class="nice"><tr><th>Type of crime</th><th>The question it answers</th><th>Example</th></tr><tr><td><strong>White collar crime</strong></td><td><strong>Who?</strong> A trusted person misuses a job or position</td><td>An accountant changes the company's books</td></tr><tr><td><strong>Economic offence</strong></td><td><strong>What is harmed?</strong> Money, markets or the public's savings</td><td>A false investment scheme collects deposits</td></tr><tr><td><strong>Organised crime</strong> (today)</td><td><strong>How is it run?</strong> A group works together, again and again, for gain</td><td>A gang runs fake loan apps with callers, coders and account sellers</td></tr></table></div>
+    <div class="pics" id="ovRecap"></div>
     <p>The groups overlap. One case can be all three.</p>
     <h3 class="sub-h">Before you begin: three ideas from economics</h3>
     <div class="pre"><details><summary>What is specialisation?</summary><div>Each worker does the task they do best, so the group produces more. Adam Smith's pin factory is the famous example.</div></details><details><summary>What is a negative externality?</summary><div>A cost that falls on people outside the decision. A factory's smoke is one example.</div></details><details><summary>What is expected value?</summary><div>Probability × amount. A 2% chance of losing ₹1 crore has an expected cost of ₹2 lakh.</div></details></div>
@@ -56,15 +58,16 @@
   <div class="wrap">
     <div class="section-head reveal"><span class="num">2 · ORGANISED CRIME</span><h2>When crime is run like a business</h2></div>
     <div class="easy"><strong class="tag">Start here: everyday example</strong>You cook dinner for a friend. That is one person, one evening. A <strong>wedding caterer</strong> has cooks, waiters, drivers, suppliers and a manager, and works every weekend. A pickpocket is like the first. <strong>Organised crime is like the caterer</strong>: many roles, a plan, and repeated work for profit.</div>
+    <div id="ovGang"></div>
 
     <h3 class="sub-h">A. Four signs of organised crime</h3>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"><div class="card"><h3>Group</h3><p>Several people work together, with a leader or a network.</p></div><div class="card"><h3>Continuity</h3><p>The crime is repeated. It is not one sudden act.</p></div><div class="card"><h3>Gain</h3><p>The main goal is money or another material benefit.</p></div><div class="card"><h3>Pressure or corruption</h3><p>Threats, violence or bribes protect the business.</p></div></div>
+    <div class="pics" id="ovSigns"></div>
     <p style="margin-top:16px">Look for these signs in each case:</p>
     <div class="demo" id="orgGame"></div>
 
     <h3 class="sub-h">B. The supply chain of a cyber fraud gang</h3>
     <p>Old gangs controlled a street. Online gangs control a <strong>supply chain</strong>. Press <strong>Next</strong> to follow the money, and look for the point where society can break the chain.</p>
-    <div class="demo"><div class="flow" id="scFlow"></div><div class="step-out" id="scOut" aria-live="polite"></div><div class="btn-row" id="scBtns"></div></div>
+    <div class="demo"><div class="ov-box" id="ovChain"></div><div class="flow" id="scFlow"></div><div class="step-out" id="scOut" aria-live="polite"></div><div class="btn-row" id="scBtns"></div></div>
     <div class="callout econ"><strong class="tag">Economic view: why form a gang?</strong><ul class="pts"><li><strong>Specialisation:</strong> the caller need not know coding, and the coder need not know banking.</li><li><strong>Economies of scale:</strong> one script and one fake app can be used on thousands of people.</li><li><strong>Transaction costs</strong> (Ronald Coase): criminals cannot go to court if a partner cheats. A group with rules and threats replaces the legal contract.</li></ul></div>
 
     <h3 class="sub-h">C. Is the gang profitable? What would stop it?</h3>
@@ -75,16 +78,20 @@
 
     <h3 class="sub-h">D. The gang's "tax" on a market</h3>
     <p>A gang demands a daily "protection fee" from 100 shops. This is <strong>extortion</strong>. Shops earn between ₹0 and ₹1,000 a day, spread evenly. A shop closes if the fee is higher than its profit. Guess first: does the gang earn most from the highest fee?</p>
-    <div class="demo"><div id="exIn"></div><div id="exOut" aria-live="polite"></div></div>
+    <div class="demo"><div id="exIn"></div><div class="ov-box" id="ovStreet"></div><div id="exOut" aria-live="polite"></div></div>
     <p>The value lost from closed shops goes to <strong>nobody</strong>. It is a <strong>deadweight loss</strong>, just as with a bad tax. A tax at least pays for roads and schools. Extortion does not.</p>
 
     <h3 class="sub-h">E. A real case from Pune: Cosmos Bank, 2018</h3>
     <p>In August 2018 criminals attacked the systems of Pune's <strong>Cosmos Co-operative Bank</strong>. They took about <strong>₹94 crore in two days</strong>. About ₹78 crore was withdrawn from ATMs in <strong>28 countries</strong> with cloned cards, and about ₹2.5 crore inside India. Another ₹13.92 crore was sent to a bank in Hong Kong. In April 2023 a Pune court convicted <strong>11 people</strong>.</p>
+    <p>Follow the case in five pictures:</p>
+    <div class="demo" id="ovCosmos"></div>
     <p class="ask"><strong>Discuss:</strong> cash was taken in 28 countries within hours. Which of the four signs of organised crime can you see? Which job in the supply chain did the people at the ATMs do?</p>
 
     <h3 class="sub-h">F. Where AI fits</h3>
     <p>Banks use AI to find <strong>mule accounts</strong> (accounts that pass on stolen money). Suppose a bank has 1,00,000 accounts and 100 are mules. The AI finds 90% of mules, but wrongly flags 2% of honest customers.</p>
     <div class="table-scroll"><table class="nice"><tr><th></th><th>Accounts</th><th>Flagged by AI</th></tr><tr><td>Mules</td><td>100</td><td>90</td></tr><tr><td>Honest customers</td><td>99,900</td><td>1,998</td></tr><tr><td><strong>Total</strong></td><td><strong>1,00,000</strong></td><td><strong>2,088</strong></td></tr></table></div>
+    <p>Now picture 100 of these alarms. Guess first: how many are really mules?</p>
+    <div class="demo"><div id="ovAlarm"></div><div class="btn-row"><button type="button" class="btn small" id="ovAlarmBtn"></button></div></div>
     <p>Only 90 of 2,088 flagged accounts, about <strong>4 in 100</strong>, are really mules. The crime is rare, so most alarms are false. This is why a person should check before an account is frozen for long.</p>
 
     <h3 class="sub-h">G. Indian law</h3>
@@ -97,25 +104,29 @@
   <div class="wrap">
     <div class="section-head reveal"><span class="num">3 · TERRORISM</span><h2>When fear is the goal</h2></div>
     <div class="easy"><strong class="tag">Start here: everyday example</strong>Someone shouts "Fire!" in a full cinema hall. There is no fire, but everybody runs. The <strong>fear</strong> does more damage than the shout. Terrorism works in this way: the direct victims may be few, but the <strong>audience is the whole country</strong>.</div>
+    <div class="demo"><div id="ovCinema"></div><div class="btn-row"><button type="button" class="btn small" id="ovCinemaBtn"></button></div></div>
     <p>There is no single definition that all countries accept. Most include three parts: <strong>violence or a threat of it</strong>, against <strong>people or important services</strong>, to <strong>frighten the public or force a government</strong> for a political or ideological goal. Terrorism does not belong to any one religion, region or community.</p>
 
     <h3 class="sub-h">A. Organised crime or terrorism?</h3>
+    <div class="pics" id="ovGoal"></div>
     <div class="table-scroll"><table class="nice"><tr><th>Question</th><th>Organised crime</th><th>Terrorism</th></tr><tr><td><strong>Main goal</strong></td><td>Money</td><td>Political or ideological change through fear</td></tr><tr><td><strong>Attention</strong></td><td>Usually avoids it: bad for business</td><td>Usually wants it: spreads the fear</td></tr><tr><td><strong>Victims</strong></td><td>People who can pay</td><td>Often chosen for the message they send</td></tr><tr><td><strong>Role of money</strong></td><td>The end</td><td>A means to pay for attacks</td></tr></table></div>
     <p>They can meet. A terrorist group may use smuggling or fraud to raise money, or buy fake documents from a gang. Decide by the <strong>main goal</strong>:</p>
     <div class="demo" id="tcGame"></div>
 
     <h3 class="sub-h">B. Follow the money, in the opposite direction</h3>
+    <div class="ov-box" id="ovFlow"></div>
     <div class="grid g3"><div class="card"><h3>Money laundering</h3><p><strong>Dirty money made to look clean.</strong> The source is a crime.</p></div><div class="card"><h3>Terror financing</h3><p><strong>Money used for terror.</strong> The source may even be legal, such as a donation. The purpose is the crime.</p></div><div class="card"><h3>What banks do</h3><p>Check who the customer is (<strong>KYC</strong>) and report suspicious transactions.</p></div></div>
 
     <h3 class="sub-h">C. The cost of fear</h3>
     <p>A made-up hill town depends on tourism. After an attack, visitors cancel and then slowly return. Compare the <strong>damage you can see</strong> with the <strong>income that never comes</strong>.</p>
-    <p class="formula">Lost income ≈ ½ × normal monthly income × first fall in visitors × months to recover</p>
+    <div class="demo" id="ovTown"></div>
+    <p class="formula" style="margin-top:16px">Lost income ≈ ½ × normal monthly income × first fall in visitors × months to recover</p>
     <div class="demo"><div class="two"><div id="cfIn"></div><div id="cfOut" aria-live="polite"></div></div></div>
     <div class="callout"><strong class="tag">What research found</strong>Abadie and Gardeazabal (2003) studied the Basque Country in Spain. They compared it with a "synthetic" region built from other parts of Spain. After terrorism began, income per person fell about <strong>10 percentage points</strong> below what they would expect without the conflict.</div>
 
     <h3 class="sub-h">D. A security game between two cities</h3>
     <p>Two cities must each decide whether to buy expensive protection. If only one is protected, attackers may move to the other. This is the <strong>displacement effect</strong>. The numbers are made-up costs in ₹ crore. Choose for both cities.</p>
-    <div class="demo"><p style="margin:0 0 6px"><strong>City A</strong></p><div class="pill-select" id="sgA"></div><p style="margin:6px 0"><strong>City B</strong></p><div class="pill-select" id="sgB"></div><div id="sgOut" aria-live="polite"></div></div>
+    <div class="demo"><div class="ov-box" id="ovCity"></div><p style="margin:0 0 6px"><strong>City A</strong></p><div class="pill-select" id="sgA"></div><p style="margin:6px 0"><strong>City B</strong></p><div class="pill-select" id="sgB"></div><div id="sgOut" aria-live="polite"></div></div>
     <div class="callout econ"><strong class="tag">Economic view</strong><ul class="pts"><li>Protection is the <strong>dominant strategy</strong> for each city, but both together pay more than if neither had bought it. This is a <strong>prisoner's dilemma</strong>.</li><li>National intelligence work is different. It protects both cities at once, so it is a <strong>public good</strong>.</li><li>This is one reason why counter-terrorism is mostly organised at national level.</li></ul></div>
     <div class="fac faculty-only"><strong class="tag">Teaching tip</strong>Run it as a class game. Two students choose secretly on paper. Reveal together. Repeat three times, and then allow them to talk before choosing.</div>
 
@@ -132,6 +143,7 @@
   <div class="wrap">
     <div class="section-head reveal"><span class="num">4 · CRIME AND MEDIA</span><h2>When crime becomes news</h2></div>
     <div class="easy"><strong class="tag">Start here: everyday example</strong>A phone is stolen in your hostel. By evening the group chat says "ten phones", and one student is already called "the thief". The message <strong>warned</strong> people, but it also spread <strong>fear</strong> and <strong>punished someone without proof</strong>. The news media can do both, for millions of people.</div>
+    <div id="ovRumour"></div>
 
     <h3 class="sub-h">A. Two sides of crime reporting</h3>
     <div class="two"><div class="card"><h3>How it helps</h3><ul class="pts"><li>Warns people about a new fraud</li><li>Exposes corruption and police failure</li><li>Helps victims to speak and to be heard</li><li>Lowers the <strong>information gap</strong> between criminals and the public</li></ul></div><div class="card"><h3>How it can harm</h3><ul class="pts"><li>Creates more fear than the facts support</li><li>Reveals a victim's identity</li><li>Declares someone guilty before the court does (<strong>trial by media</strong>)</li><li>Gives ideas to others (<strong>copycat crime</strong>) or free publicity to terrorists</li></ul></div></div>
@@ -143,6 +155,7 @@
 
     <h3 class="sub-h">C. The editor's choice: private gain and social cost</h3>
     <p>A made-up news site can use a careful headline or a sensational one. The sensational one brings extra views and extra advertising income. It also harms an innocent family.</p>
+    <div class="ov-box" id="ovEdit"></div>
     <div class="demo"><div class="two"><div id="edIn"></div><div id="edOut" aria-live="polite"></div></div></div>
     <div class="callout econ"><strong class="tag">Economic view</strong><ul class="pts"><li>In the <strong>attention market</strong>, readers often pay with time, and advertisers pay with money.</li><li>The harm to the family is a <strong>negative externality</strong>. The editor's account book does not show it.</li><li>Good crime reporting has a <strong>positive externality</strong>: people who never read it also gain when a fraud is stopped.</li></ul></div>
 
@@ -151,12 +164,14 @@
 
     <h3 class="sub-h">E. A real case: live television during 26/11</h3>
     <p>During the Mumbai attack of November 2008, channels showed the movements of the security forces live. In its judgment of August 2012 the <strong>Supreme Court</strong> strongly criticised this. It said the coverage made the work of the forces more difficult and dangerous, and that channels had put their own commercial interests first. In <strong>2015</strong> the government added rule 6(1)(p) to the Cable Television Networks Rules. During an anti-terrorist operation, channels may report only the periodic briefing by a chosen officer until the operation ends.</p>
+    <div class="demo"><div class="pill-select" id="ovLiveBtns"></div><div id="ovLive"></div></div>
     <div class="callout"><strong class="tag">What research found</strong>Michael Jetter (2017) studied <em>New York Times</em> coverage of terrorism in many countries. He found that <strong>more coverage of an attack was followed by more attacks</strong> in the next week, and he argues that the link is causal. This does not mean that news should be banned. It means that <strong>how much</strong> and <strong>how</strong> we report has consequences.</div>
     <p class="ask"><strong>Discuss:</strong> who should limit live coverage: the government, the channels themselves or the viewers? What is the danger in each answer?</p>
 
     <h3 class="sub-h">F. Social media and AI</h3>
     <ul class="pts"><li><strong>Everybody is now a publisher.</strong> A forwarded rumour has no editor.</li><li><strong>Algorithms rank by attention.</strong> Posts that cause anger or fear can travel further.</li><li><strong>AI can make false photos, voices and videos</strong> of a crime that never happened.</li><li><strong>AI can also help</strong> to check whether a photo is old or changed, but it makes mistakes.</li></ul>
     <p>Three questions before you forward: <strong>Who said it? What is the proof? Who could be harmed?</strong></p>
+    <div class="ov-box" id="ovFwd"></div>
 
     <h3 class="sub-h">G. Indian law: freedom and its limits</h3>
     <div class="table-scroll"><table class="nice"><tr><th>Rule</th><th>What it says, in short</th></tr><tr><td><strong>Constitution, Article 19</strong></td><td>19(1)(a) protects free speech, which includes the press. 19(2) allows reasonable limits, for example for the security of the State, defamation and contempt of court</td></tr><tr><td><strong>BNS section 72</strong></td><td>Publishing the identity of a victim of rape and certain related offences: up to 2 years and fine, with limited exceptions</td></tr><tr><td><strong>BNS section 73</strong></td><td>Publishing court proceedings about those offences without the court's permission: up to 2 years and fine. Judgments of a High Court or the Supreme Court may be published</td></tr><tr><td><strong>Sahara v SEBI, 2012</strong></td><td>The Supreme Court said that higher courts may postpone reporting for a short time if there is a real and substantial risk to a fair trial</td></tr></table></div>
@@ -208,6 +223,8 @@ window.QUIZ = [
 <script src="js/unit2.js?v=1"></script>
 <script src="js/module.js?v=1"></script>
 <script src="js/organised-words.js?v=1"></script>
-<script src="js/organised-crime.js?v=1"></script>
+<script src="js/scene.js?v=1"></script>
+<script src="js/organised-visuals.js?v=1"></script>
+<script src="js/organised-crime.js?v=2"></script>
 </body>
 </html>

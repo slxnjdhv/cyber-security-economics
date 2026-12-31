@@ -1,6 +1,7 @@
 // Demos for "Organised Crime, Terrorism and the Media": supply chain, gang profit, extortion, cost of fear, security game, news market.
 (function () {
   const { $, rs, classify, sliders } = U2;
+  const emit = (name, detail) => document.dispatchEvent(new CustomEvent('ov:' + name, { detail })); // tells organised-visuals.js to redraw
   const pc = (n) => n + '%';
   const sg = (n) => (n < 0 ? '−' : '') + rs(Math.abs(n));
   const cr = (n) => '₹' + (+n.toFixed(1)).toLocaleString('en-IN') + ' crore';
@@ -19,7 +20,7 @@
     const go = (n) => {
       i = Math.max(0, Math.min(names.length - 1, n));
       bs.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); });
-      $(id + 'Out').innerHTML = text(i);
+      $(id + 'Out').innerHTML = text(i); emit(id, i);
       back.disabled = i === 0; next.disabled = i === names.length - 1;
     };
     bs.forEach((b, k) => { b.onclick = () => go(k); });
@@ -76,6 +77,7 @@
 
   /* ---------- Extortion: 100 shops, profit uniform on 0 to 1000 ---------- */
   sliders('exIn', [{ k: 'f', label: 'Daily fee demanded from each shop: ', min: 0, max: 1000, step: 50, val: 200, fmt: rs }], (v) => {
+    emit('ex', v.f);
     const open = 100 * (1 - v.f / 1000), closed = 100 - open, gang = open * v.f, dead = closed * v.f / 2, own = open * (1000 - v.f) / 2;
     $('exOut').innerHTML = `<div class="badges"><span class="pass">${open} shops open</span><span class="fail">${closed} shops closed</span></div>` +
       bars([['Profit left with open shops', own, '#0e8a87', rs(own)], ['Taken by the gang (transfer)', gang, '#e39a1b', rs(gang)], ['Lost to everybody (deadweight loss)', dead, '#a33a3a', rs(dead)]], 50000) +
@@ -102,6 +104,7 @@
   let a = 0, b = 0, ready = false;
   const paintSg = () => {
     if (!ready) return;
+    emit('sg', [a, b]);
     const c = COST[a][b], N = ['No protection', 'Protection'];
     const cell = (i, j) => `<td style="text-align:center;${i === a && j === b ? 'background:#fdebc8;outline:3px solid #e39a1b;outline-offset:-3px;' : ''}"><strong>A: ${COST[i][j][0]} &nbsp; B: ${COST[i][j][1]}</strong></td>`;
     $('sgOut').innerHTML = `<div class="table-scroll"><table class="nice"><tr><th>Cost (₹ crore)</th><th>B: ${N[0]}</th><th>B: ${N[1]}</th></tr>${[0, 1].map((i) => `<tr><td><strong>A: ${N[i]}</strong></td>${cell(i, 0)}${cell(i, 1)}</tr>`).join('')}</table></div><div class="out ${a === b && !a ? 'ok' : 'bad'}"><strong>City A pays ${c[0]}, City B pays ${c[1]}. Total: ${c[0] + c[1]}.</strong> ${MSG[a * 2 + b]}</div><p style="margin:12px 0 0">Lower cost is better. Whatever B does, is A better off with protection? Compare 5 with 4, and then 10 with 7.</p>`;
