@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Notes | Foundations of Cyber Security</title>
+<meta name="description" content="Academic notes, glossary and references on security and risk, authentication and access control.">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/unit2.css?v=4">
+<style>@media print { section#glossary.block.block, section#references.block.block { display: block !important; padding: 10px 0; background: #fff; } .pager { display: none; } #glossary tr { break-inside: avoid; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav"><a href="security-basics.html">◀ Back to the lesson</a></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+<nav class="modnav" aria-label="Module: Foundations of Cyber Security"><div class="wrap"><a href="index.html">Home</a><a href="index.html#syllabus">Syllabus</a><a href="security-basics.html" data-part="security-basics">Concepts</a><a href="security-basics-notes.html" data-part="security-basics-notes" aria-current="page">Study notes</a><a href="security-basics-notes.html#glossary">Glossary</a><a href="security-basics-notes.html#references">References</a><span class="right"><span id="modProg"></span><button id="modeBtn" type="button" aria-pressed="false">Faculty mode: off</button></span></div></nav>
+
+<section class="hero" style="padding:38px 0 42px">
+  <div class="wrap" style="display:block"><span class="eyebrow">Unit 3 · Foundations of Cyber Security</span><h1>Study Notes</h1><p class="lead">University-level notes in simple English, with solved numerical problems, Indian law and references.</p></div>
+</section>
+
+<section class="block notes-page" id="notes">
+  <div class="wrap">
+    <div class="section-head"><span class="num">STUDY NOTES</span><h2>Foundations of Cyber Security: complete notes</h2><p>Every topic goes from introduction to examination questions.</p></div>
+    <div class="notes-tools"><button class="btn small" id="notesExpand">Open all</button><button class="btn small ghost" id="notesCollapse">Close all</button><button class="btn small amber" id="notesPrint">Print</button><a class="btn small ghost" href="downloads/security-basics-study-notes.pdf" download>Download PDF</a></div>
+
+    <details class="note" id="note-risk" open><summary>1. Cyber security, threats, harm, vulnerabilities and controls</summary><div class="note-body">
+      <h4>1. Introduction</h4>
+      <p>Banks, hospitals, shops and colleges now depend on information systems. When these systems fail, work stops and people lose money. Cyber security is the study and practice of preventing such failures, noticing them quickly and recovering from them.</p>
+      <p>For an economist, security is a problem of scarce resources. A firm cannot remove every danger. It must decide which dangers matter most and how much to spend on each.</p>
+      <h4>2. Definition</h4>
+      <p><strong>Legal:</strong> section 2(1)(nb) of the Information Technology Act, 2000 defines cyber security as protecting information, equipment, devices, computers, computer resources, communication devices and the information stored in them from unauthorised access, use, disclosure, disruption, modification or destruction.</p>
+      <p><strong>Simple:</strong> it is keeping information and computers safe from people and events that could harm them.</p>
+      <h4>3. The three goals: the CIA triad</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Goal</th><th>Meaning</th><th>Example of failure</th><th>Typical controls</th></tr><tr><td><strong>Confidentiality</strong></td><td>Only authorised people can see the information</td><td>Customer data is leaked</td><td>Encryption, access control</td></tr><tr><td><strong>Integrity</strong></td><td>Information is correct and changed only by authorised people</td><td>A bank account number is altered</td><td>Hashes, digital signatures, approval by a second person</td></tr><tr><td><strong>Availability</strong></td><td>Information and services work when needed</td><td>A website is down on result day</td><td>Backups, spare servers, protection against traffic floods</td></tr></table></div>
+      <p>The goals can conflict. A very strict login protects confidentiality, but a doctor who cannot open a patient's file in an emergency has an availability problem. The right balance depends on the organisation.</p>
+      <h4>4. The chain: threat, vulnerability, attack, harm</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Term</th><th>Meaning</th><th>Clinic example</th></tr><tr><td><strong>Asset</strong></td><td>Something of value</td><td>Patient records</td></tr><tr><td><strong>Threat</strong></td><td>A person or event that could cause harm</td><td>A ransomware gang</td></tr><tr><td><strong>Vulnerability</strong></td><td>A weakness that a threat can use</td><td>Software not updated for a year</td></tr><tr><td><strong>Attack</strong></td><td>A deliberate attempt to use the weakness</td><td>The gang enters and locks the files</td></tr><tr><td><strong>Harm</strong></td><td>The damage that follows</td><td>Three days without billing</td></tr><tr><td><strong>Control</strong></td><td>A measure that reduces the chance or the harm</td><td>Updates and a tested backup</td></tr></table></div>
+      <p>A threat without a vulnerability usually causes no harm, and a vulnerability that no threat can reach may never matter. Risk needs both. The defender has little influence over threats, but much more over vulnerabilities.</p>
+      <h4>5. Classification of threats</h4>
+      <ul class="pts"><li><strong>By source:</strong> human (outsider or insider), technical (hardware or software failure) and natural (fire, flood).</li><li><strong>By intention:</strong> deliberate (theft, sabotage) or accidental (a file sent to the wrong person).</li><li><strong>By effect:</strong> <em>interception</em> (someone reads it), <em>interruption</em> (it stops), <em>modification</em> (it is changed) and <em>fabrication</em> (something false is added).</li></ul>
+      <h4>6. Classification of vulnerabilities</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Type</th><th>Example</th><th>First step to fix it</th></tr><tr><td><strong>Software</strong></td><td>A known flaw that was never updated</td><td>Install updates quickly</td></tr><tr><td><strong>Configuration</strong></td><td>A default password; a cloud folder open to the public</td><td>Use a settings checklist</td></tr><tr><td><strong>Human</strong></td><td>A clerk trusts a false call</td><td>Training and a call-back rule</td></tr><tr><td><strong>Process</strong></td><td>One person can create and approve a payment</td><td>Separate the duties</td></tr><tr><td><strong>Physical</strong></td><td>An unlocked server room</td><td>Lock and visitor register</td></tr></table></div>
+      <h4>7. Types of harm</h4>
+      <ul class="pts"><li><strong>Direct:</strong> stolen money, ransom, repair cost.</li><li><strong>Indirect:</strong> lost sales, lost customers, higher insurance cost.</li><li><strong>Personal:</strong> fear, shame, loss of privacy.</li><li><strong>Social:</strong> less trust in digital payments and public services.</li></ul>
+      <h4>8. Controls</h4>
+      <p>Controls can be sorted in two ways. By <strong>time</strong>: deterrent and preventive controls act before the event, detective controls during or soon after it, and corrective controls after it. By <strong>nature</strong>: administrative (policies, training), technical (encryption, firewalls) and physical (locks, guards).</p>
+      <div class="table-scroll"><table class="nice"><tr><th></th><th>Administrative</th><th>Technical</th><th>Physical</th></tr><tr><td><strong>Preventive</strong></td><td>Training, background checks</td><td>MFA, encryption</td><td>Door lock</td></tr><tr><td><strong>Detective</strong></td><td>Internal audit</td><td>Login alerts, logs</td><td>CCTV</td></tr><tr><td><strong>Corrective</strong></td><td>Incident plan</td><td>Restoring a backup</td><td>Fire extinguisher</td></tr></table></div>
+      <p><strong>Defence in depth</strong> means using several independent layers. Suppose one layer stops 80% of attacks and a second, independent layer stops 70% of the rest. Then 0.20 × 0.30 = 0.06, so only 6% get through both. In practice layers are not fully independent, so the real figure is higher.</p>
+      <h4>9. Economic analysis</h4>
+      <p><strong>Net benefit = loss × (probability before − probability after) − cost.</strong></p>
+      <p><strong>Solved problem.</strong> GullyKart faces a 15% yearly chance of an ₹8,00,000 loss from a hacked account. Two-step login reduces the chance to 3% and costs ₹40,000 a year.</p>
+      <ol><li>Expected loss before = 8,00,000 × 0.15 = ₹1,20,000</li><li>Expected loss after = 8,00,000 × 0.03 = ₹24,000</li><li>Loss avoided = 1,20,000 − 24,000 = ₹96,000</li><li>Net benefit = 96,000 − 40,000 = <strong>₹56,000</strong>. The firm should buy it.</li></ol>
+      <ul class="pts"><li><strong>Diminishing returns:</strong> the first controls remove the largest risks. Later ones cost more and save less. Gordon and Loeb (2002) showed that, under the assumptions of their model, a firm should spend only a part of the expected loss, at most about 37%.</li><li><strong>Negative externality:</strong> part of the loss falls on customers and partners, so a firm that looks only at its own loss spends too little.</li><li><strong>Weakest link:</strong> in a connected network, one careless member can expose all the others.</li><li><strong>Information asymmetry:</strong> buyers cannot easily see how secure a product is, so secure products may not earn a higher price.</li></ul>
+      <h4>10. Role of artificial intelligence</h4>
+      <p>AI models can study millions of events and point out unusual ones, which improves detective controls. Two limits matter. False alarms waste the time of security staff, and attackers also use AI to write better phishing messages and find weaknesses faster.</p>
+      <h4>11. Indian law</h4>
+      <ul class="pts"><li><strong>IT Act, section 43:</strong> compensation for access, copying, damage or disruption without permission.</li><li><strong>IT Act, section 66:</strong> the same acts done dishonestly or fraudulently: up to 3 years, or fine up to ₹5 lakh, or both.</li><li><strong>CERT-In Directions, 2022:</strong> listed incidents must be reported within 6 hours of noticing them.</li><li><strong>DPDP Act, 2023 with the Rules of 2025:</strong> firms must take reasonable security safeguards for personal data. This duty starts in May 2027. The penalty can reach ₹250 crore.</li></ul>
+      <h4>12. Examination questions</h4>
+      <ol><li>Define cyber security and explain the CIA triad. <em>(5 marks)</em></li><li>Explain the relation between threat, vulnerability, harm and control with a case of your own. <em>(10 marks)</em></li><li>Why might a private firm spend less on security than society would like? <em>(10 marks)</em></li></ol>
+      <div class="exam-tip"><strong class="tag">Exam tip</strong>Students often mix up threat and vulnerability. Test yourself: "Is it outside and could act?" (threat) or "Is it a weakness in our own system?" (vulnerability). An insider is the exception: a threat from inside.</div>
+    </div></details>
+
+    <details class="note" id="note-auth"><summary>2. Authentication</summary><div class="note-body">
+      <h4>1. Introduction</h4>
+      <p>In a village shop the owner knows every customer's face. Online, a server sees only data sent by a distant device. Authentication replaces personal recognition with evidence. Many attacks do not break any code: the thief simply logs in with someone else's proof.</p>
+      <h4>2. Definition</h4>
+      <p><strong>Formal:</strong> authentication is the process of verifying a claimed identity before allowing access to a system or its resources.</p>
+      <p><strong>Simple:</strong> it is proving that you are who you say you are.</p>
+      <h4>3. Four related steps</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Step</th><th>Question</th><th>Example</th></tr><tr><td><strong>Identification</strong></td><td>Who do you claim to be?</td><td>User ID</td></tr><tr><td><strong>Authentication</strong></td><td>Can you prove it?</td><td>Password and phone code</td></tr><tr><td><strong>Authorisation</strong></td><td>What may you do?</td><td>See marks, but not change them</td></tr><tr><td><strong>Accountability</strong></td><td>What did you do?</td><td>Log of user, time and action</td></tr></table></div>
+      <h4>4. Factors of authentication</h4>
+      <ul class="pts"><li><strong>Knowledge (something you know):</strong> password, PIN. Cheap, but it can be guessed, reused, watched or told to a scammer.</li><li><strong>Possession (something you have):</strong> phone, smart card, security key. It can be lost or stolen.</li><li><strong>Inherence (something you are):</strong> fingerprint, face, iris. Convenient, but it cannot be replaced if a copy leaks.</li></ul>
+      <p><strong>Multi-factor authentication (MFA)</strong> combines at least two different kinds. An attacker must then defeat two different protections. Location, time and device are useful extra signals, but they are weak as proof on their own.</p>
+      <h4>5. Passwords and how they fail</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Attack</th><th>How it works</th><th>Best defence</th></tr><tr><td><strong>Brute force</strong></td><td>Tries every combination</td><td>Length; limit on wrong attempts</td></tr><tr><td><strong>Dictionary</strong></td><td>Tries common words and patterns first</td><td>Random passwords; block common ones</td></tr><tr><td><strong>Credential stuffing</strong></td><td>Tries passwords leaked from other sites</td><td>Never reuse; password manager; MFA</td></tr><tr><td><strong>Phishing</strong></td><td>A false page collects what you type</td><td>Passkey or security key</td></tr><tr><td><strong>Password file theft</strong></td><td>Steals the website's stored data and guesses offline</td><td>The website stores slow, salted hashes</td></tr></table></div>
+      <p>A <strong>hash</strong> is a one-way calculation. The website stores the hash, not the password. At login it calculates the hash again and compares. A <strong>salt</strong> is a random value added before hashing, so two people with the same password have different hashes.</p>
+      <h4>6. Solved problem: length or complexity?</h4>
+      <p>A thief has a stolen password file and can test 10<sup>10</sup> guesses a second. Compare two random passwords.</p>
+      <div class="table-scroll"><table class="nice"><tr><th>Password</th><th>Combinations</th><th>Time to try all</th></tr><tr><td>8 characters from 94 keyboard characters</td><td>94<sup>8</sup> ≈ 6.1 × 10<sup>15</sup></td><td>≈ 6.1 × 10<sup>5</sup> seconds ≈ <strong>7 days</strong></td></tr><tr><td>12 small letters</td><td>26<sup>12</sup> ≈ 9.5 × 10<sup>16</sup></td><td>≈ 9.5 × 10<sup>6</sup> seconds ≈ <strong>110 days</strong></td></tr></table></div>
+      <p>The longer, simpler password takes about 16 times longer. On average the thief succeeds after half of the time. The result holds only for random passwords, because human patterns are guessed first.</p>
+      <h4>7. Modern advice</h4>
+      <p>NIST SP 800-63B-4 (2025), a US standard that is widely used as a guide, says:</p>
+      <ul class="pts"><li>At least 15 characters if the password is the only factor, and at least 8 if it is part of MFA.</li><li>Do not force mixtures of symbols and capitals. People respond in predictable ways, such as <em>Password1!</em></li><li>Do not force regular changes. Change when there is evidence of a leak.</li><li>Check new passwords against a list of common and leaked ones.</li></ul>
+      <h4>8. Stronger methods</h4>
+      <ul class="pts"><li><strong>SMS OTP:</strong> better than a password alone, but exposed to SIM swap and phishing.</li><li><strong>Authenticator app:</strong> not affected by SIM swap, but a false page can still ask for the code.</li><li><strong>Passkey or security key:</strong> uses a key pair and works only on the real website address, so it resists phishing.</li></ul>
+      <h4>9. Biometric errors</h4>
+      <p>A biometric system compares a new scan with a stored one and gives a score. Two errors are possible. A <strong>false acceptance</strong> lets in the wrong person. A <strong>false rejection</strong> stops the right person. Making the system stricter reduces the first and raises the second.</p>
+      <p><strong>Solved problem.</strong> A college gate has a false rejection rate of 2% and a false acceptance rate of 0.1%. On one day 500 students enter and 20 outsiders try.</p>
+      <ol><li>Students wrongly stopped = 500 × 0.02 = <strong>10</strong></li><li>Outsiders expected to enter = 20 × 0.001 = <strong>0.02</strong>, or about one in 50 such days</li></ol>
+      <p>Ten students a day need another way to enter. A manual backup is part of the design.</p>
+      <h4>10. Economic analysis</h4>
+      <p><strong>Time is a cost.</strong> Suppose 25 employees each spend 10 extra seconds on two logins a day for 250 days. The total is 25 × 10 × 2 × 250 = 1,25,000 seconds, or about 34.7 hours. At ₹200 an hour this costs about ₹6,944 a year. In the GullyKart problem the net benefit falls from ₹56,000 to about ₹49,056, so two-step login is still worth buying.</p>
+      <p>Herley (2009) argued that users who ignore security advice are often behaving rationally, because the effort is certain while the benefit is small and uncertain. Good systems therefore reduce the effort instead of blaming the user.</p>
+      <h4>11. Case study: Colonial Pipeline, 2021</h4>
+      <p>Ransomware hit this US fuel pipeline company in May 2021, and it shut its pipeline down. Its chief executive told the US Senate that attackers used an old VPN (remote access) account that was not meant to be in use. The password was complicated, but there was no second factor. The company paid about $4.4 million, and US authorities later recovered about $2.3 million.</p>
+      <p><strong>Lessons:</strong> a strong password can still be stolen; every remote login needs MFA; unused accounts must be closed.</p>
+      <h4>12. Role of artificial intelligence</h4>
+      <p><strong>Risk-based authentication</strong> uses a model to score each login by place, device, time and behaviour. A low-risk login is easy, and a high-risk one needs more proof. On the other side, cloned voices and faces can attack biometric checks. If error rates differ between groups of people, the system is also unfair.</p>
+      <h4>13. Indian law and rules</h4>
+      <ul class="pts"><li><strong>IT Act, section 66C:</strong> dishonest or fraudulent use of another person's electronic signature, password or other unique identification feature: up to 3 years and fine up to ₹1 lakh.</li><li><strong>RBI (Authentication mechanisms for digital payment transactions) Directions, 2025:</strong> from 1 April 2026, digital payments need at least two distinct factors, unless exempted. Except for card-present payments, at least one factor must be dynamically created or proven, that is, new for each transaction. SMS OTP is still allowed.</li></ul>
+      <h4>14. Examination questions</h4>
+      <ol><li>Distinguish between identification, authentication and authorisation. <em>(5 marks)</em></li><li>"A long password is better than a complex one." Discuss with a calculation. <em>(10 marks)</em></li><li>Is it rational for a user to ignore security advice? Use the idea of opportunity cost. <em>(10 marks)</em></li></ol>
+    </div></details>
+
+    <details class="note" id="note-access"><summary>3. Access control</summary><div class="note-body">
+      <h4>1. Introduction</h4>
+      <p>Authentication answers "Who are you?". It does not say what you may do. A bank clerk and a bank manager may both log in correctly, but only one should approve a large loan. Access control sets and enforces these limits. It protects against outsiders who steal an account and against insiders who misuse their own.</p>
+      <h4>2. Definition</h4>
+      <p><strong>Formal:</strong> access control is the set of policies and mechanisms that decide which subjects may perform which operations on which objects, and under what conditions.</p>
+      <p><strong>Simple:</strong> it decides who can do what, to which thing, and when.</p>
+      <ul class="pts"><li><strong>Subject:</strong> the user or program that asks.</li><li><strong>Object:</strong> the file, system or room.</li><li><strong>Operation:</strong> read, write, delete, approve or run.</li></ul>
+      <h4>3. The access matrix</h4>
+      <p>All rights can be shown in one table: subjects in rows and objects in columns. The table below is for a college.</p>
+      <div class="table-scroll"><table class="nice"><tr><th></th><th>Own marks</th><th>All marks</th><th>Fee records</th></tr><tr><td><strong>Student</strong></td><td>Read</td><td>No access</td><td>Read own</td></tr><tr><td><strong>Teacher</strong></td><td>Not applicable</td><td>Read and write, own class</td><td>No access</td></tr><tr><td><strong>Accounts office</strong></td><td>Not applicable</td><td>No access</td><td>Read and write</td></tr></table></div>
+      <p>Reading one <strong>column</strong> gives an <strong>access control list</strong>: everyone who may use that object. Reading one <strong>row</strong> gives a <strong>capability list</strong>: everything that subject may do.</p>
+      <h4>4. Models of access control</h4>
+      <div class="table-scroll"><table class="nice"><tr><th>Model</th><th>Decision based on</th><th>Advantage</th><th>Limitation</th><th>Suits</th></tr><tr><td><strong>DAC</strong></td><td>The owner's choice</td><td>Flexible and easy</td><td>Owners share too widely</td><td>Personal files, small teams</td></tr><tr><td><strong>MAC</strong></td><td>Security labels and clearance, set centrally</td><td>Very strict</td><td>Costly and rigid</td><td>Defence, secret records</td></tr><tr><td><strong>RBAC</strong></td><td>Job role</td><td>Easy to manage and audit</td><td>Roles may multiply</td><td>Banks, hospitals, colleges</td></tr><tr><td><strong>ABAC</strong></td><td>Attributes of user, object and situation</td><td>Very precise</td><td>Rules are hard to write and test</td><td>Cloud services, large firms</td></tr></table></div>
+      <h4>5. Solved problem: why firms use roles</h4>
+      <p>A firm has 200 employees and 12 systems. Compare the number of settings to maintain.</p>
+      <ol><li>Person by person: 200 × 12 = <strong>2,400</strong> decisions.</li><li>With 5 roles: 5 × 12 = 60 decisions for the roles, plus 200 decisions to give each person a role = <strong>260</strong>.</li><li>Roles reduce the work by about 89%, and fewer settings mean fewer mistakes.</li></ol>
+      <h4>6. Principles of good access control</h4>
+      <ul class="pts"><li><strong>Least privilege:</strong> give the minimum access needed.</li><li><strong>Need to know:</strong> a high rank alone is not a reason to see data.</li><li><strong>Separation of duties:</strong> split a risky task between two people. Banks call this maker-checker.</li><li><strong>Deny by default:</strong> if no rule allows it, refuse it.</li><li><strong>Regular review:</strong> check rights often and close them when people move or leave. Old rights that build up over time are called <em>privilege creep</em>.</li></ul>
+      <p>Saltzer and Schroeder described least privilege and denial by default in 1975. These ideas are still the base of modern systems.</p>
+      <h4>7. Zero trust</h4>
+      <p>Older networks trusted everyone who was inside the office. With cloud services and work from home, there is no clear inside. <strong>Zero trust</strong> means that being inside gives no automatic trust: requests are checked by user, device and situation, and access is kept small.</p>
+      <h4>8. Common failures</h4>
+      <ul class="pts"><li>An employee leaves, but the account stays open.</li><li>Several people share one administrator password, so the log cannot show who acted.</li><li>A web page hides a button but does not check the right on the server, so a user who knows the address can still open the page.</li><li>A cloud folder is open to "anyone with the link".</li></ul>
+      <h4>9. Case study: Punjab National Bank, 2018</h4>
+      <p>In 2018 the bank reported a fraud of more than ₹11,000 crore at one Mumbai branch. Staff had sent letters of undertaking (a bank's promise to pay) to other banks through the SWIFT message system. The messages were not recorded in the bank's core banking system, and the two systems were not connected. Later the government asked public banks to connect the systems and rotate staff.</p>
+      <p><strong>Lessons:</strong> a check works only if it covers every route; a small group should not control a whole process; two systems that should agree must be compared regularly.</p>
+      <h4>10. Economic analysis</h4>
+      <ul class="pts"><li><strong>Principal-agent problem:</strong> the employer cannot see everything an employee does. Limits and logs reduce hidden action.</li><li><strong>Two kinds of cost:</strong> too much access raises the expected loss from misuse. Too little access raises waiting time. The best level is where the total of the two is lowest.</li><li><strong>Deterrence:</strong> a log raises the chance of being caught, which reduces the expected gain from misuse.</li></ul>
+      <p><strong>Solved problem.</strong> Extra approval for refunds costs 5 minutes each. A firm handles 1,200 refunds a year and staff time costs ₹240 an hour. The yearly cost is 1,200 × 5 ÷ 60 × 240 = ₹24,000. If approval prevents false refunds of ₹70,000 a year, the net benefit is <strong>₹46,000</strong>. Asking for approval only on large refunds may keep most of the benefit at a lower cost.</p>
+      <h4>11. Role of artificial intelligence</h4>
+      <p>AI can group employees with similar work, suggest roles, find rights that nobody uses and notice an account that suddenly downloads thousands of files. AI assistants also need limits of their own. An assistant that can read every file may show a salary file to the wrong person, so it should have no more rights than the person using it.</p>
+      <h4>12. Indian law</h4>
+      <ul class="pts"><li><strong>IT Act, sections 43 and 66:</strong> cover access without the permission of the owner or person in charge.</li><li><strong>IT Act, section 70:</strong> the government can declare a computer system to be a <em>protected system</em>. Unauthorised access to it can bring up to 10 years in prison and a fine.</li><li><strong>DPDP Rules, 2025:</strong> the reasonable safeguards include control of access to computer resources and logs to notice unauthorised access. This part starts in May 2027.</li></ul>
+      <h4>13. Examination questions</h4>
+      <ol><li>Explain least privilege and separation of duties with examples. <em>(5 marks)</em></li><li>Compare DAC, MAC, RBAC and ABAC. <em>(10 marks)</em></li><li>Draw an access matrix for a small hospital with four roles and four systems, and justify two of your decisions. <em>(10 marks)</em></li></ol>
+    </div></details>
+    <p style="margin-top:22px"><button type="button" class="markbtn" data-mark="security-basics-notes">Mark this part as done</button></p>
+  </div>
+</section>
+
+<section class="block" id="glossary">
+  <div class="wrap"><div class="section-head"><span class="num">GLOSSARY</span><h2>All keywords</h2></div><div class="table-scroll"><table class="nice" id="kwPrint"></table></div></div>
+</section>
+
+<section class="block notes-page" id="references">
+  <div class="wrap"><div class="section-head"><span class="num">REFERENCES</span><h2>Sources and further reading</h2></div>
+    <ul class="refs">
+      <li>Information Technology Act, 2000, as amended. India Code: <a href="https://www.indiacode.nic.in/">indiacode.nic.in</a></li>
+      <li>Digital Personal Data Protection Act, 2023, and Rules, 2025. Press Information Bureau: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655">background note</a></li>
+      <li>Reserve Bank of India (2025). <em>Authentication mechanisms for digital payment transactions Directions, 2025</em>: <a href="https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12898">rbi.org.in</a></li>
+      <li>NIST (2025). <em>SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management</em>: <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">pages.nist.gov</a></li>
+      <li>Gordon, L. A., and Loeb, M. P. (2002). The economics of information security investment. <em>ACM Transactions on Information and System Security</em>, 5(4), 438–457.</li>
+      <li>Anderson, R., and Moore, T. (2006). The economics of information security. <em>Science</em>, 314(5799), 610–613.</li>
+      <li>Herley, C. (2009). So long, and no thanks for the externalities: the rational rejection of security advice by users. <em>New Security Paradigms Workshop</em>.</li>
+      <li>Saltzer, J. H., and Schroeder, M. D. (1975). The protection of information in computer systems. <em>Proceedings of the IEEE</em>, 63(9), 1278–1308.</li>
+      <li>Colonial Pipeline: <a href="https://www.insurancejournal.com/news/national/2021/06/09/617870.htm">report on the Senate hearing</a>, Insurance Journal, 9 June 2021.</li>
+      <li>Punjab National Bank: <a href="https://www.business-standard.com/amp/article/finance/scam-hit-pnb-acts-to-integrate-swift-into-its-core-banking-solution-118021800693_1.html">report on SWIFT and core banking</a>, Business Standard, February 2018.</li>
+      <li>Syllabus book: Pachghare, V. K. (2019). <em>Cryptography and Information Security</em>, 3rd edition. PHI Learning.</li>
+    </ul>
+    <div class="pager" style="margin-top:30px"><a class="btn ghost" href="security-basics.html">◀ Back to the lesson</a><a class="btn" href="index.html">All topics ▶</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Learning material for BSc Economics (AI specialisation), T3831 Fundamentals of Cyber Security. Made-up firms and numbers are for teaching. Laws are summarised (December 2026). Check the current text before quoting them. This is not legal advice.</div>
+</footer>
+<script src="js/common.js?v=8"></script>
+<script src="js/module.js?v=1"></script>
+<script src="js/security-words.js?v=1"></script>
+<script src="js/notes.js?v=8"></script>
+</body>
+</html>

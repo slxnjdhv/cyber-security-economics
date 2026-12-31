@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations of Cyber Security | Cyber Security for Economics</title>
+<meta name="description" content="Threats, vulnerabilities, harm and controls, then authentication and access control, in simple English.">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/unit2.css?v=4">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav"><a href="#start">Start</a><a href="#words">Keywords</a><a href="#risk">Security and risk</a><a href="#auth">Authentication</a><a href="#access">Access control</a><a href="#notes">Summary</a><a href="#quiz-sec">Quiz</a></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+<nav class="modnav" aria-label="Module: Foundations of Cyber Security"><div class="wrap"><a href="index.html">Home</a><a href="index.html#syllabus">Syllabus</a><a href="security-basics.html" data-part="security-basics" aria-current="page">Concepts</a><a href="security-basics-notes.html" data-part="security-basics-notes">Study notes</a><a href="security-basics-notes.html#glossary">Glossary</a><a href="security-basics-notes.html#references">References</a><span class="right"><span id="modProg"></span><button id="modeBtn" type="button" aria-pressed="false">Faculty mode: off</button></span></div></nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 3 · Theory session 1</span>
+      <h1>Foundations of Cyber Security</h1>
+      <ul class="pts"><li>Unit 2 showed how criminals attack. Unit 3 shows <strong>how we defend</strong>.</li><li>Every defence answers three questions: <strong>What can go wrong? Who are you? What may you do?</strong></li><li>No defence is free, so we also ask an economist's question: <strong>is it worth the cost?</strong></li></ul>
+      <div class="chips"><span class="chip">60 minutes</span><span class="chip">3 topics</span><span class="chip">24 keywords explained</span><span class="chip">10 interactive demos</span><span class="chip">Study notes and quiz</span></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 500 300" role="img" aria-label="Three questions: What can go wrong? Who are you? What may you do?"><g class="floaty"><rect x="40" y="30" width="350" height="64" rx="14" fill="#0e8a87"/><text x="215" y="70" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">What can go wrong?</text></g><g class="floaty" style="animation-delay:-1.1s"><rect x="110" y="114" width="350" height="64" rx="14" fill="#1f5a86"/><text x="285" y="154" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Who are you?</text></g><g class="floaty" style="animation-delay:-2.2s"><rect x="40" y="198" width="350" height="64" rx="14" fill="#6b5bd2"/><text x="215" y="238" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">What may you do?</text></g></svg>
+  </div>
+</section>
+
+<section class="block" id="start">
+  <div class="wrap">
+    <div class="section-head"><span class="num">START HERE</span><h2>What you will be able to do</h2></div>
+    <div class="fac faculty-only"><strong class="tag">Session roadmap (60 minutes)</strong><div class="roadmap"><span style="flex:8"><strong>8 min</strong><br>Outcomes, keywords</span><span style="flex:18"><strong>18 min</strong><br>Security and risk</span><span style="flex:16"><strong>16 min</strong><br>Authentication</span><span style="flex:12"><strong>12 min</strong><br>Access control</span><span style="flex:6"><strong>6 min</strong><br>Quiz</span></div><p style="margin:10px 0 0">Ask for a prediction before each demo. If time is short, set the keywords and study notes as reading before class.</p></div>
+    <ol class="outcomes"><li>Define cyber security and explain confidentiality, integrity and availability</li><li>Separate a threat, a vulnerability, an attack and harm in a real situation</li><li>Classify controls and choose one with a cost-benefit test</li><li>Compare the three factors of authentication and their weak points</li><li>Explain why password length matters more than complexity</li><li>Compare four models of access control and apply least privilege</li></ol>
+    <h3 class="sub-h">Before you begin: three small questions</h3>
+    <div class="pre"><details><summary>What is an information system?</summary><div>People, process, data, hardware, software and networks working together. You met this in Unit 1.</div></details><details><summary>What is probability?</summary><div>How likely something is, from 0 to 1. A 15% chance in a year is 0.15.</div></details><details><summary>What is expected value?</summary><div>Probability × amount. A 15% chance of losing ₹8,00,000 has an expected loss of ₹1,20,000.</div></details></div>
+  </div>
+</section>
+
+<section class="block" id="words">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="num">1 · KEYWORDS</span><h2>Words you need first</h2><p>Click a word to see its simple meaning, a comparison from daily life and the technical meaning.</p></div>
+    <div class="two"><div id="kw"></div><div class="card kw-card" id="kwCard" aria-live="polite" style="position:sticky;top:80px"></div></div>
+  </div>
+</section>
+
+<section class="block" id="risk">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="num">2 · SECURITY AND RISK</span><h2>What can go wrong, and what do we do about it?</h2></div>
+    <div class="easy"><strong class="tag">Start here: everyday example</strong>You live in a hostel. A <strong>thief</strong> is in the area. Your room has a <strong>broken lock</strong>. One night the thief <strong>walks in</strong> and your <strong>laptop is gone</strong>. A <strong>new lock</strong> would have stopped it. These are the five ideas of this topic: threat, vulnerability, attack, harm and control.</div>
+
+    <h3 class="sub-h">A. What are we protecting? Three goals</h3>
+    <div class="table-scroll"><table class="nice"><tr><th>Goal</th><th>Question</th><th>When it fails</th></tr><tr><td><strong>Confidentiality</strong></td><td>Can only the right people see it?</td><td>Exam papers leak before the exam</td></tr><tr><td><strong>Integrity</strong></td><td>Is it correct and unchanged?</td><td>Someone changes a mark from 38 to 83</td></tr><tr><td><strong>Availability</strong></td><td>Can the right people use it when needed?</td><td>The result website is down on result day</td></tr></table></div>
+    <p>Together they are called the <strong>CIA triad</strong>. Decide which goal is broken in each case:</p>
+    <div class="demo" id="ciaGame"></div>
+
+    <h3 class="sub-h">B. The chain from threat to harm</h3>
+    <p>A threat alone does no harm. It needs a <strong>vulnerability</strong> (a weak point). Pick a situation, then press <strong>Next</strong>.</p>
+    <div class="demo"><div class="pill-select" id="chPick"></div><div class="flow" id="chFlow"></div><div class="step-out" id="chOut" aria-live="polite"></div><div class="btn-row" id="chBtns"></div></div>
+    <div class="callout"><strong class="tag">Remember</strong>We usually cannot remove the <strong>threat</strong>: criminals will exist. We can reduce the <strong>vulnerability</strong> and the <strong>harm</strong>.</div>
+
+    <h3 class="sub-h">C. Where threats come from</h3>
+    <div class="table-scroll"><table class="nice"><tr><th>Source</th><th>On purpose?</th><th>Example</th></tr><tr><td><strong>Outsider</strong></td><td>Yes</td><td>A gang sends ransomware</td></tr><tr><td><strong>Insider</strong></td><td>Yes</td><td>A clerk sells customer data</td></tr><tr><td><strong>Human mistake</strong></td><td>No</td><td>A salary file goes to the wrong person</td></tr><tr><td><strong>Technical failure</strong></td><td>No</td><td>A hard disk stops working</td></tr><tr><td><strong>Nature</strong></td><td>No</td><td>A flood enters the server room</td></tr></table></div>
+    <p>Notice that three of the five have <strong>no criminal at all</strong>. Security is wider than crime.</p>
+
+    <h3 class="sub-h">D. Controls: what we do about it</h3>
+    <div class="table-scroll"><table class="nice"><tr><th>Kind of control</th><th>What it does</th><th>In a house</th><th>In a computer system</th></tr><tr><td><strong>Preventive</strong></td><td>Stops the event</td><td>Lock</td><td>Two-step login, encryption</td></tr><tr><td><strong>Detective</strong></td><td>Notices the event</td><td>CCTV</td><td>Alerts for unusual logins, activity logs</td></tr><tr><td><strong>Corrective</strong></td><td>Reduces the damage after it</td><td>Repairing the door</td><td>Restoring a backup</td></tr><tr><td><strong>Deterrent</strong></td><td>Discourages the attempt</td><td>"Beware of dog" sign</td><td>Warning banner, legal penalty</td></tr></table></div>
+    <p>Using several layers, so that one failure is not the end, is called <strong>defence in depth</strong>.</p>
+    <div class="demo" id="ctlGame"></div>
+
+    <h3 class="sub-h">E. Is the control worth its price?</h3>
+    <p>GullyKart, a made-up online shop, may buy a two-step login system. Move the sliders.</p>
+    <p class="formula">Net benefit = loss × (chance before − chance after) − cost of the control</p>
+    <div class="demo"><div class="two"><div id="cbIn"></div><div id="cbOut" aria-live="polite"></div></div></div>
+    <div class="callout econ"><strong class="tag">Economic view</strong><ul class="pts"><li><strong>Perfect security is not the goal.</strong> Stop spending when one more rupee saves less than one rupee.</li><li><strong>Negative externality:</strong> when a firm leaks data, its customers also suffer. The firm ignores that part, so it spends too little.</li><li>This is one reason for rules, fines and minimum standards.</li></ul></div>
+  </div>
+</section>
+
+<section class="block" id="auth">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="num">3 · AUTHENTICATION</span><h2>Who are you, and can you prove it?</h2></div>
+    <div class="easy"><strong class="tag">Start here: everyday example</strong>At the exam hall you say your name. That is only a <strong>claim</strong>. Then you show your ID card. That is <strong>proof</strong>. The seating list says which room you may enter. That is <strong>permission</strong>. The attendance sheet is the <strong>record</strong>.</div>
+
+    <h3 class="sub-h">A. Four steps of every login</h3>
+    <div class="demo"><div class="flow" id="lgFlow"></div><div class="step-out" id="lgOut" aria-live="polite"></div><div class="btn-row" id="lgBtns"></div></div>
+
+    <h3 class="sub-h">B. Three kinds of proof</h3>
+    <div class="table-scroll"><table class="nice"><tr><th>Factor</th><th>Examples</th><th>Strong point</th><th>Weak point</th></tr><tr><td><strong>Something you know</strong></td><td>Password, PIN</td><td>Free and easy</td><td>Can be guessed, reused or told to a scammer</td></tr><tr><td><strong>Something you have</strong></td><td>Phone, bank card, security key</td><td>A distant thief does not have it</td><td>Can be lost; a SIM can be swapped</td></tr><tr><td><strong>Something you are</strong></td><td>Fingerprint, face</td><td>Nothing to remember</td><td>Cannot be changed if copied; can make errors</td></tr></table></div>
+    <p><strong>Multi-factor authentication (MFA)</strong> uses two or more <em>different</em> kinds. A password plus a PIN is <strong>not</strong> MFA, because both are things you know.</p>
+    <div class="demo" id="mfaGame"></div>
+
+    <h3 class="sub-h">C. Why long passwords win</h3>
+    <p>A computer can try every possible password. Each extra letter <strong>multiplies</strong> the work. Never type a real password in a demo like this; just choose its shape.</p>
+    <p class="formula">Possible passwords = (number of characters to choose from) <sup>length</sup></p>
+    <div class="demo"><div class="two"><div><div id="pwIn"></div><p style="margin:14px 0 6px"><strong>Characters used</strong></p><div class="pill-select" id="pwSet"></div><p style="margin:6px 0"><strong>How the thief guesses</strong></p><div class="pill-select" id="pwHow"></div></div><div id="pwOut" aria-live="polite"></div></div></div>
+    <p>This is true only for <strong>random</strong> passwords. <em>Password@123</em> is long and mixed, but it is among the first guesses.</p>
+    <div class="callout"><strong class="tag">What experts now advise</strong>The US standards body NIST (2025) asks for at least <strong>15 characters</strong> when a password is used alone. Websites should <strong>not</strong> force symbols and capitals, and should <strong>not</strong> force regular changes. They should block commonly used and leaked passwords.</div>
+
+    <h3 class="sub-h">D. Which login stops which attack?</h3>
+    <p>Choose a login method and see what still gets through.</p>
+    <div class="demo"><div class="pill-select" id="mfPick"></div><div id="mfOut" aria-live="polite"></div></div>
+
+    <h3 class="sub-h">E. A real case: one password, one pipeline</h3>
+    <p>In May 2021 ransomware hit Colonial Pipeline, a large fuel pipeline company in the US, which then shut its pipeline down. Its chief executive told the US Senate that the attackers entered through an <strong>old remote-access account</strong> that was not meant to be in use. The password was complicated, but there was <strong>no second factor</strong>. The company paid about <strong>$4.4 million</strong>; US authorities later recovered about $2.3 million.</p>
+    <p class="ask"><strong>Discuss:</strong> which was the vulnerability: the password, the missing second factor or the forgotten account?</p>
+    <div class="callout econ"><strong class="tag">Economic view</strong><ul class="pts"><li><strong>Security has a time cost.</strong> Ten extra seconds per login, across lakhs of users, is a real cost.</li><li><strong>If security is too tiring, people avoid it</strong>: they write passwords down or share them.</li><li>Good design asks for more proof only when the risk is higher, such as a new device or a large payment.</li></ul></div>
+  </div>
+</section>
+
+<section class="block" id="access">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="num">4 · ACCESS CONTROL</span><h2>What are you allowed to do?</h2></div>
+    <div class="easy"><strong class="tag">Start here: everyday example</strong>A hotel key card opens <strong>your</strong> room and the gym. It does not open other rooms or the cash office. The cleaner's card opens many rooms, but only in the morning. <strong>Access control decides who can do what, to which thing, and when.</strong></div>
+
+    <h3 class="sub-h">A. Four models</h3>
+    <div class="table-scroll"><table class="nice"><tr><th>Model</th><th>Who decides?</th><th>Example</th><th>Limit</th></tr><tr><td><strong>DAC</strong> (discretionary)</td><td>The owner of the file</td><td>You share a Google Doc with a friend</td><td>Owners share too much</td></tr><tr><td><strong>MAC</strong> (mandatory)</td><td>A central rule based on labels</td><td>"Secret" files need "Secret" clearance</td><td>Strict and costly to run</td></tr><tr><td><strong>RBAC</strong> (role-based)</td><td>Your job</td><td>Every cashier gets the cashier's rights</td><td>Too many roles can grow over time</td></tr><tr><td><strong>ABAC</strong> (attribute-based)</td><td>Conditions: who, where, when, which device</td><td>Salary file opens only from the office, in work hours</td><td>Rules are complex to write</td></tr></table></div>
+    <div class="demo" id="acGame"></div>
+
+    <h3 class="sub-h">B. Three rules of good access</h3>
+    <div class="grid g3"><div class="card"><h3>Least privilege</h3><p>Give only the access needed for the job, and nothing more.</p></div><div class="card"><h3>Separation of duties</h3><p>One person prepares a payment; another approves it.</p></div><div class="card"><h3>Remove on time</h3><p>Close access on the day someone leaves or changes job.</p></div></div>
+
+    <h3 class="sub-h">C. One account is hacked. How far can the thief go?</h3>
+    <p>Choose the shop's rule and the employee whose account is stolen.</p>
+    <div class="demo"><p style="margin:0 0 6px"><strong>Access rule at GullyKart</strong></p><div class="pill-select" id="lpRule"></div><p style="margin:6px 0"><strong>Stolen account</strong></p><div class="pill-select" id="lpWho"></div><div id="lpOut" aria-live="polite"></div></div>
+
+    <h3 class="sub-h">D. A real case: Punjab National Bank, 2018</h3>
+    <p>In 2018 the bank reported a very large fraud at one Mumbai branch, of more than ₹11,000 crore. Staff there had sent guarantee messages to other banks through the <strong>SWIFT</strong> message system. These messages were not recorded in the bank's main accounting system, because the two systems were <strong>not connected</strong>. The normal checks therefore did not notice them. The government then asked banks to connect the two systems and rotate staff.</p>
+    <p class="ask"><strong>Discuss:</strong> which rule failed here? Which detective control could have found it earlier?</p>
+    <div class="callout econ"><strong class="tag">Economic view</strong><ul class="pts"><li>This is a <strong>principal-agent problem</strong>: the employee (agent) knows more than the employer (principal) and may have different interests.</li><li>Access limits and activity logs reduce this <strong>information gap</strong>.</li><li>Too little access also has a cost: work stops while people wait for permission.</li></ul></div>
+
+    <h3 class="sub-h">E. Where AI fits</h3>
+    <div class="two"><div class="card"><h3>Helps the defender</h3><ul class="pts"><li>Learns your normal login place, time and device</li><li>Asks for more proof when a login looks unusual</li><li>Finds employees who have access they never use</li></ul></div><div class="card"><h3>Helps the attacker</h3><ul class="pts"><li>Copies a voice or face to fool a check</li><li>Writes convincing messages that ask for an OTP</li><li>Guesses passwords from patterns in leaked ones</li></ul></div></div>
+    <p style="margin-top:16px">AI also makes mistakes. A face system that fails more often for one group of people is <strong>unfair</strong>, so there must be another way to log in.</p>
+
+    <h3 class="sub-h">F. Indian law and rules</h3>
+    <div class="table-scroll"><table class="nice"><tr><th>Rule</th><th>What it says, in short</th></tr><tr><td><strong>IT Act 2(1)(nb)</strong></td><td>Defines cyber security: protecting information, devices and computers from unauthorised access, use, disclosure, disruption, modification or destruction</td></tr><tr><td><strong>IT Act 43 and 66</strong></td><td>Access without permission: compensation. If done dishonestly or fraudulently: up to 3 years, or fine up to ₹5 lakh, or both</td></tr><tr><td><strong>IT Act 66C</strong></td><td>Dishonestly using another person's password or electronic signature: up to 3 years and fine up to ₹1 lakh</td></tr><tr><td><strong>RBI Directions, 2025</strong></td><td>From 1 April 2026, digital payments need at least two different factors, unless exempted. Except for card-present payments, one factor must be new for each transaction</td></tr><tr><td><strong>DPDP Act, 2023 and Rules, 2025</strong></td><td>Firms must use reasonable safeguards, including access control. This duty starts in May 2027. Penalty up to ₹250 crore</td></tr></table></div>
+  </div>
+</section>
+
+<section class="block" id="notes">
+  <div class="wrap">
+    <div class="section-head"><span class="num">5 · SUMMARY</span><h2>The session in seven lines</h2></div>
+    <div class="card"><ul class="pts"><li><strong>CIA:</strong> keep information secret, correct and available.</li><li><strong>Chain:</strong> threat + vulnerability → attack → harm. Controls break the chain.</li><li><strong>Controls:</strong> preventive, detective, corrective, deterrent. Use layers.</li><li><strong>Buy a control</strong> only if the loss it saves is more than its cost.</li><li><strong>Authentication</strong> proves who you are: know, have, are. MFA mixes different kinds.</li><li><strong>Access control</strong> decides what you may do: DAC, MAC, RBAC, ABAC.</li><li><strong>Least privilege</strong> limits the damage when an account is stolen.</li></ul></div>
+    <p style="margin-top:20px"><a class="btn" href="security-basics-notes.html">Open the full study notes ▶</a></p>
+  </div>
+</section>
+
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head"><span class="num">6 · REVISION</span><h2>Exam practice and quick quiz</h2></div>
+    <div class="card"><h3>Exam practice</h3><ol><li>Distinguish between a threat and a vulnerability with one example. <em>(5 marks)</em></li><li>Explain the CIA triad with examples from a college. <em>(5 marks)</em></li><li>What are the three factors of authentication? Why is MFA stronger than a password? <em>(10 marks)</em></li><li>Compare DAC, MAC, RBAC and ABAC. Which would you choose for a bank branch, and why? <em>(10 marks)</em></li><li>A control costs ₹60,000 and reduces the yearly chance of a ₹10,00,000 loss from 12% to 4%. Should the firm buy it? Show your work. <em>(5 marks)</em></li></ol></div>
+    <h3 style="margin-top:36px">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+    <div class="quiz-score" id="quizScore"></div>
+    <p style="margin-top:26px"><button type="button" class="markbtn" data-mark="security-basics">Mark this part as done</button> <small>Saved only in this browser.</small></p>
+    <div class="pager" style="margin-top:30px">
+      <a class="btn ghost" href="index.html">◀ All topics</a>
+      <a class="btn" href="security-basics-notes.html">Next: Study notes ▶</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Learning material for BSc Economics, T3831 Fundamentals of Cyber Security, Unit 3. GullyKart and its numbers are made up. Laws are summarised for teaching (December 2026); this is not legal advice.</div>
+</footer>
+
+<script>
+window.QUIZ = [
+ { q: "A shop's computer has not been updated for a year. This is a:", options: ["threat", "vulnerability", "harm", "control"], answer: 1, why: "It is a <strong>weak point</strong>. The threat is the person or event that may use it." },
+ { q: "A student changes a mark in the college database. Which goal is broken first?", options: ["Confidentiality", "Integrity", "Availability", "Anonymity"], answer: 1, why: "The data is no longer <strong>correct</strong>." },
+ { q: "Restoring files from a backup is mainly a:", options: ["preventive control", "deterrent control", "corrective control", "detective control"], answer: 2, why: "It reduces the damage <strong>after</strong> the event." },
+ { q: "A control costs ₹30,000. It cuts the yearly chance of a ₹5,00,000 loss from 10% to 5%. The firm should:", options: ["buy it: net benefit ₹20,000", "not buy it: net benefit −₹5,000", "buy it: net benefit ₹5,000", "not buy it: net benefit −₹30,000"], answer: 1, why: "It saves 5,00,000 × 0.05 = ₹25,000, which is <strong>₹5,000 less</strong> than its cost." },
+ { q: "Typing your user name is:", options: ["identification", "authentication", "authorisation", "accountability"], answer: 0, why: "It is only a <strong>claim</strong>. The password or OTP is the proof." },
+ { q: "Which pair is true multi-factor authentication?", options: ["Password + PIN", "Fingerprint + face", "Bank card + PIN", "Password + security question"], answer: 2, why: "The card is something you <strong>have</strong>; the PIN is something you <strong>know</strong>." },
+ { q: "Which random password is hardest to guess by trying every possibility?", options: ["8 mixed characters", "12 small letters", "10 digits", "8 small letters"], answer: 1, why: "26<sup>12</sup> is larger than 94<sup>8</sup>. <strong>Length wins.</strong>" },
+ { q: "All cashiers get the same rights because they are cashiers. This is:", options: ["DAC", "MAC", "RBAC", "ABAC"], answer: 2, why: "Rights come from the <strong>role</strong>." },
+ { q: "One clerk creates a payment and another approves it. This is:", options: ["least privilege", "separation of duties", "encryption", "availability"], answer: 1, why: "No single person can complete the risky action alone." },
+ { q: "A firm spends too little on security because its customers bear part of the loss. This is a:", options: ["negative externality", "price ceiling", "comparative advantage", "budget surplus"], answer: 0, why: "The cost falls on people <strong>outside</strong> the firm's decision." }
+];
+</script>
+<script src="js/common.js?v=8"></script>
+<script src="js/unit2.js?v=1"></script>
+<script src="js/module.js?v=1"></script>
+<script src="js/security-words.js?v=1"></script>
+<script src="js/security-basics.js?v=1"></script>
+</body>
+</html>

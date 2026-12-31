@@ -6,7 +6,7 @@
 <title>Economic Simulations and AI | Hidden Messages and Deception</title>
 <meta name="description" content="Eight interactive economic simulators and two AI demonstrations on cyber deception.">
 <link rel="stylesheet" href="css/style.css?v=8">
-<link rel="stylesheet" href="css/unit2.css?v=3">
+<link rel="stylesheet" href="css/unit2.css?v=4">
 </head>
 <body class="">
 
@@ -28,6 +28,7 @@
 </section>
 <section class="block " id="ai">
   <div class="wrap"><div class="section-head"><span class="num">2 · ARTIFICIAL INTELLIGENCE</span><h2>How AI helps, and where it fails</h2><p>AI does not "know" that a message is fraud. It finds patterns in past examples and gives a score.</p></div><div class="table-scroll"><table class="nice"><tr><th>Topic</th><th>What the model looks at</th><th>What it predicts</th><th>Application</th></tr><tr><td><strong>Steganography</strong></td><td>Pixel statistics of an image</td><td>Clean or altered?</td><td>Automated steganalysis</td></tr><tr><td><strong>Spoofing</strong></td><td>Sending server, time, writing style</td><td>Normal for this sender?</td><td>Behavioural anomaly detection</td></tr><tr><td><strong>Social engineering</strong></td><td>Words and tone of a message</td><td>Risk score</td><td>NLP message classification</td></tr><tr><td><strong>Financial fraud</strong></td><td>Amount, payee, device, time</td><td>Chance of fraud</td><td>Transaction monitoring</td></tr><tr><td><strong>Deepfakes</strong></td><td>Face edges, lighting, voice rhythm</td><td>Real or synthetic?</td><td>Synthetic media detection</td></tr><tr><td><strong>Email security</strong></td><td>Links, headers, text</td><td>Spam, phishing or normal</td><td>Email filtering</td></tr><tr><td><strong>Risk management</strong></td><td>Past incidents, controls</td><td>Expected number of incidents</td><td>Predictive risk modelling</td></tr></table></div>
+<div class="demo" id="vzSort"></div>
 <h3 class="sub-h">A. How a text model reads a message</h3>
 <p><strong>Message → words become numbers → numbers are added → score → decision → human check.</strong> Choose an example or write your own. Do not paste real private messages.</p>
 <div class="lab-box"><div class="pill-select" id="nlpEx"></div><label class="f" for="nlpText">Message</label><textarea id="nlpText" rows="3"></textarea><div class="two" style="margin-top:14px"><div><div class="out" id="nlpView"></div><div class="verdict" id="nlpOut" aria-live="polite"></div></div><div class="table-scroll"><table class="nice" id="nlpWords"></table></div></div>
@@ -47,5 +48,6 @@
 <script src="js/unit2.js?v=1"></script>
 <script src="js/module.js?v=1"></script>
 <script src="js/deception-simulators.js?v=1"></script>
+<script src="js/deception-visuals.js?v=1"></script>
 </body>
 </html>

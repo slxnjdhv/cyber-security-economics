@@ -116,3 +116,30 @@ article.lab-box, details.note, #glossary, #references { scroll-margin-top: 80px;
 @media (max-width: 560px) { .rgbrow { grid-template-columns: 50px 1fr 40px; } .rgbrow code { grid-column: 2 / 4; } .mailbox dl { grid-template-columns: 1fr; } .mailbox dt { margin-top: 4px; } .roadmap { flex-direction: column; } .roadmap span { flex-basis: auto !important; } }
 @media print { .modnav, .tip, .markbtn, .fac { display: none !important; } .printall section.block { display: block !important; padding: 10px 0; } details.note { break-inside: auto !important; } }
 @media print { .note-body h4 { break-after: avoid; } .note-body tr, .note-body li { break-inside: avoid; } #notes { background: #fff !important; } details.note { border: 0; } .note-body { padding: 8px 0; } }
+
+/* ===== Pictures and animations ===== */
+.picrow { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; } .picrow .step-out { min-height: 230px; } .picbox { min-height: 260px; display: grid; align-items: center; }
+.ph { margin: 0; } .ph img { width: 100%; height: auto; max-height: 340px; object-fit: contain; display: block; border-radius: 10px; background: #f3f8fc; } .ph figcaption { font-size: .78rem; color: var(--ink-soft); margin-top: 5px; }
+.planebar { display: grid; grid-template-columns: auto 1fr 190px; gap: 14px; align-items: center; margin: 14px 0; }
+.pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+.pics figure, .comic figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pic { display: block; width: 100%; height: auto; background: #eef6fb; } .pics figcaption, .comic figcaption { padding: 9px 12px 11px; font-size: .92rem; line-height: 1.4; } .pics figcaption strong, .comic figcaption strong { display: block; }
+.comic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 26px; }
+.comic .c0 { border-top: 5px solid var(--amber); } .comic .c1 { border-top: 5px solid var(--red); } .comic .c2 { border-top: 5px solid var(--green); }
+.comic .c0 .pic { background: #fff8ea; } .comic .c1 .pic { background: #fdf1f1; } .comic .c2 .pic { background: #edf8f1; }
+.comic.play figure { animation: fadeUp .6s both; } .comic.play .c1 { animation-delay: .7s; } .comic.play .c2 { animation-delay: 1.4s; }
+.notefig { margin: 14px 0; break-inside: avoid; } .notefig svg { max-width: 640px; } .notefig figcaption { font-size: .88rem; color: var(--ink-soft); margin-top: 5px; }
+svg .ring, svg .pop, svg .floaty, svg .glitch, svg .flame { transform-box: fill-box; transform-origin: center; }
+svg .ring { animation: vring 1.6s infinite; } svg .pop { animation: vpop 2.4s ease-in-out infinite; } svg .blink { animation: vblink 1.8s infinite; } svg .d1 { animation-delay: .3s; } svg .d2 { animation-delay: .6s; }
+svg .vbar { transform-box: fill-box; transform-origin: center; animation: vbar .9s ease-in-out infinite alternate; } svg .coins { animation: vcoin 2.2s ease-in infinite; } svg .sweat { animation: vsweat 1.8s infinite; }
+svg .dashed { stroke-dasharray: 7 5; animation: dash 1.4s linear infinite; } svg .glitch { animation: vglitch 2.5s steps(1) infinite; } svg .flame { animation: vpop 1s infinite; } svg .appear { animation: vappear 6s infinite; }
+svg .look { animation: vlook 5s ease-in-out infinite alternate; } svg .slide { animation: vlook 4s ease-in-out infinite alternate; } svg .fly { animation: vfly 4s ease-in-out infinite alternate; } svg .drawline { stroke-dasharray: 100; animation: vdraw 4s infinite; }
+svg .spin { transform-origin: 80px 52px; animation: spinSlow 4s linear infinite; } svg .tilt { transform-origin: 80px 32px; animation: vtilt 3s ease-in-out infinite alternate; }
+@keyframes vring { 0%, 40%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-3deg); } 20% { transform: rotate(3deg); } }
+@keyframes vpop { 50% { transform: scale(1.12); } } @keyframes vblink { 50% { opacity: .35; } } @keyframes vbar { from { transform: scaleY(.5); } }
+@keyframes vcoin { from { transform: translateX(-16px); opacity: 0; } 30%, 80% { opacity: 1; } to { transform: translateX(34px); opacity: 0; } }
+@keyframes vsweat { from { transform: none; opacity: 1; } to { transform: translateY(12px); opacity: 0; } } @keyframes vglitch { 0%, 80%, 100% { transform: none; opacity: 1; } 84% { transform: translateX(6px) skewX(12deg); opacity: .6; } 90% { transform: translateX(-5px); } }
+@keyframes vappear { 0%, 25% { opacity: 0; } 60%, 100% { opacity: 1; } } @keyframes vlook { to { transform: translateX(42px); } } @keyframes vfly { to { transform: translate(18px, -8px); } } @keyframes vdraw { from { stroke-dashoffset: 100; } 60%, to { stroke-dashoffset: 0; } } @keyframes vtilt { from { transform: rotate(-3deg); } to { transform: rotate(-12deg); } }
+body.still svg *, body.still .floaty, body.still .comic figure { animation: none !important; }
+@media (max-width: 760px) { .picrow, .comic { grid-template-columns: 1fr; } .picrow .step-out { min-height: 0; } .planebar { grid-template-columns: auto 1fr; } .planebar strong:last-child { grid-column: 1 / 3; } .pics { grid-template-columns: 1fr 1fr; } }
+@media print { svg *, .comic figure { animation: none !important; } .comic, .pics figure { break-inside: avoid; } }
