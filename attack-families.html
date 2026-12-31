@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Hacking to Phishing | Cyber Security for Economics</title>
+<meta name="description" content="Hacking, denial of service, viruses and bombs, data diddling, salami attacks and phishing, explained for economics students.">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/unit2.css?v=4">
+<link rel="stylesheet" href="css/standard.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav"><a href="#objectives">Objectives</a><a href="#intro">Idea</a><a href="#detail">Explanation</a><a href="#economy">Economics</a><a href="#practice">Practice</a><a href="#cases">Cases</a><a href="#quiz-sec">Assessment</a><a href="#summary">Summary</a></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 2 · Theory session 2 (Session 11)</span>
+      <h1>From Hacking to Phishing</h1>
+      <ul class="pts"><li>Ten attack names in the syllabus become <strong>five simple families</strong>.</li><li>Each attack harms <strong>secrecy, correctness or availability</strong>.</li><li>You will practise spotting <strong>false messages, websites and payment requests</strong>.</li></ul>
+      <div class="chips"><span class="chip">60 minutes</span><span class="chip">5 families</span><span class="chip">9 interactive demos</span><span class="chip">Safe phishing exercise</span><span class="chip">Cases and assessment</span></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 500 300" role="img" aria-label="Break in or block. Hide or change. Trick a person"><g class="floaty" style="animation-delay:-0.0s"><rect x="40" y="30" width="360" height="64" rx="14" fill="#0e8a87"/><text x="220" y="70" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Break in or block</text></g><g class="floaty" style="animation-delay:-1.1s"><rect x="100" y="114" width="360" height="64" rx="14" fill="#1f5a86"/><text x="280" y="154" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Hide or change</text></g><g class="floaty" style="animation-delay:-2.2s"><rect x="40" y="198" width="360" height="64" rx="14" fill="#6b5bd2"/><text x="220" y="238" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Trick a person</text></g></svg>
+  </div>
+</section>
+
+
+<section class="block" id="objectives">
+  <div class="wrap">
+    <div class="section-head"><span class="num">1 · LEARNING OBJECTIVES</span><h2>What you will be able to do</h2><p>Each objective shows its thinking level (Bloom) and course outcome. See the <a href="course-map.html">course map</a>.</p></div>
+<ul class="std-obj"><li>Group common attacks into five families<br><span class="std-tag">Understand</span><span class="std-tag co">CO1</span></li><li>Explain denial of service with capacity and demand<br><span class="std-tag">Apply</span><span class="std-tag co">CO2</span></li><li>Calculate the total loss of a salami attack<br><span class="std-tag">Apply</span><span class="std-tag co">CO2</span></li><li>Identify a false message and a false web address<br><span class="std-tag">Apply</span><span class="std-tag co">CO3</span></li><li>Analyse why cheap attacks can be very profitable<br><span class="std-tag">Analyse</span><span class="std-tag co">CO2</span></li><li>Decide what to do in the first hour of an incident<br><span class="std-tag">Evaluate</span><span class="std-tag co">CO3</span></li></ul>
+  </div>
+</section>
+
+<section class="block" id="intro">
+  <div class="wrap">
+    <div class="section-head"><span class="num">2 · CONCEPTUAL INTRODUCTION</span><h2>Five ways to rob a shop</h2></div>
+<div class="easy"><strong class="tag">Start here: everyday example</strong>A shop can be harmed in five ways. Someone <strong>breaks in</strong>. A crowd <strong>blocks the door</strong>. A person <strong>hides inside</strong> until night. A clerk <strong>changes the bill</strong>. Or a caller <strong>tricks</strong> the owner into sending money. Computer attacks follow the same five ideas.</div><div class="table-scroll"><table class="nice"><tr><th>Family</th><th>Attacks in the syllabus</th><th>What is harmed first</th></tr><tr><td><strong>Break in</strong></td><td>Hacking, cracking</td><td>Confidentiality</td></tr><tr><td><strong>Block</strong></td><td>DoS, email bombing</td><td>Availability</td></tr><tr><td><strong>Hide and wait</strong></td><td>Virus, logic bomb, time bomb</td><td>Integrity and availability</td></tr><tr><td><strong>Change data</strong></td><td>Data diddling, salami attack</td><td>Integrity</td></tr><tr><td><strong>Trick a person</strong></td><td>Phishing</td><td>Confidentiality, then money</td></tr></table></div><p>Now sort five cases:</p><div class="demo" id="fam"></div>
+  </div>
+</section>
+
+<section class="block" id="detail">
+  <div class="wrap">
+    <div class="section-head"><span class="num">3 · DETAILED EXPLANATION</span><h2>The attacks, one family at a time</h2></div>
+<h3 class="sub-h">A. Hacking and cracking</h3><p><strong>Hacking</strong> once meant clever use of computers. Today it often means entering a system. <strong>Permission</strong> decides if it is legal. An <strong>ethical hacker</strong> has written permission and reports the weakness. <strong>Cracking</strong> means breaking in, or breaking a password or software lock, for harm or gain.</p><div class="table-scroll"><table class="nice"><tr><th>Name</th><th>Permission?</th><th>Aim</th></tr><tr><td><strong>White hat</strong></td><td>Yes</td><td>Find and fix weaknesses</td></tr><tr><td><strong>Grey hat</strong></td><td>No</td><td>May report the weakness, but still breaks the rule</td></tr><tr><td><strong>Black hat (cracker)</strong></td><td>No</td><td>Theft, damage or fame</td></tr></table></div><p>Long and different passwords stop many break-ins. Try the <a href="security-basics.html#auth">password strength demo</a> in Unit 3.</p><h3 class="sub-h">B. Denial of service (DoS): a problem of capacity</h3><p>A server can answer only so many requests. False requests use up the capacity, so real users wait. When many captured devices attack together, it is a <strong>distributed</strong> attack (DDoS). Move the sliders to compare two defences: more capacity, or a better filter.</p><div class="demo"><div class="two"><div id="dosIn"></div><div id="dosOut" aria-live="polite"></div></div></div><h3 class="sub-h">C. Viruses and bombs: what is the trigger?</h3><div class="demo"><div class="pill-select" id="bmPick"></div><div id="bmOut" aria-live="polite"></div></div><h3 class="sub-h">D. Data diddling: change it before it enters</h3><p><strong>Data diddling</strong> means changing data before or during entry. The computer then calculates correctly with a wrong number.</p><div class="demo" id="ddBox"></div><h3 class="sub-h">E. Salami attack: many thin slices</h3><p>Each slice is so small that nobody complains. Together the slices are large.</p><p class="formula">Total taken = amount from each account × number of accounts × months</p><div class="demo"><div class="two"><div id="slIn"></div><div id="slOut" aria-live="polite"></div></div></div><h3 class="sub-h">F. Phishing: attack the person</h3><p><strong>Phishing</strong> is a false message that makes you give a secret, open a file or send money.</p><div class="table-scroll"><table class="nice"><tr><th>Type</th><th>Route</th></tr><tr><td><strong>Spear phishing</strong></td><td>A message written for one chosen person</td></tr><tr><td><strong>Whaling</strong></td><td>Aimed at a senior person</td></tr><tr><td><strong>Smishing</strong></td><td>SMS or chat message</td></tr><tr><td><strong>Vishing</strong></td><td>Voice call</td></tr><tr><td><strong>Quishing</strong></td><td>A false QR code</td></tr></table></div><p>AI now writes clean messages in any language, so <strong>bad spelling is no longer a reliable clue</strong>. Look at four things: <strong>who</strong> really sent it, <strong>what</strong> it asks for, <strong>why</strong> the hurry, and <strong>how</strong> you can check by another route.</p>
+  </div>
+</section>
+
+<section class="block" id="economy">
+  <div class="wrap">
+    <div class="section-head"><span class="num">4 · ECONOMIC AND FINANCIAL APPLICATION</span><h2>Why phishing pays</h2></div>
+<p>Sending one more message costs almost nothing. So a very small success rate is enough. This is the same idea as the salami attack: <strong>small × many = large</strong>.</p><div class="demo"><div class="two"><div id="pcIn"></div><div id="pcOut" aria-live="polite"></div></div></div><div class="callout econ"><strong class="tag">Economic view</strong><ul class="pts"><li><strong>Marginal cost</strong> of one more message is near zero.</li><li><strong>Information asymmetry:</strong> the sender knows the message is false; the receiver does not.</li><li><strong>Signals</strong> reduce this gap. Banks regulated by RBI were told to move to addresses ending in <strong>.bank.in</strong> by 31 October 2025. A criminal cannot easily buy such an address.</li><li><strong>DoS is a common-resource problem:</strong> attackers use up capacity that others have paid for.</li></ul></div>
+  </div>
+</section>
+
+<section class="block" id="practice">
+  <div class="wrap">
+    <div class="section-head"><span class="num">5 · PRACTICAL DEMONSTRATION</span><h2>Spot it, check it, act on it</h2></div>
+<div class="callout"><strong class="tag">Safe lab rule</strong>Every exercise here runs inside this page. No real website, message or system is used. Never test these ideas on another person's account, device or network. Without permission it is an offence.</div><h3 class="sub-h">Exercise 1. Phishing or genuine?</h3><div class="demo" id="phish"></div><h3 class="sub-h">Exercise 2. Is this the bank's website?</h3><p>Read the address <strong>from the first single slash, backwards</strong>. The last part before it shows the owner.</p><div class="demo" id="site"></div><h3 class="sub-h">Exercise 3. The first hour at Kaveri Traders</h3><p>You make three decisions. Each mistake has a price.</p><div class="demo" id="sim"></div>
+  </div>
+</section>
+
+<section class="block" id="cases">
+  <div class="wrap">
+    <div class="section-head"><span class="num">6 · CASE STUDIES</span><h2>Indian and international cases</h2></div>
+<div class="std-cases"><article class="std-case"><span class="std-kind">India</span><h3>C-Edge Technologies, 2024</h3><dl><dt>What happened</dt><dd>Ransomware hit a technology supplier used by many co-operative and rural banks. The payments body NPCI disconnected it to protect the wider network.</dd><dt>Economic impact</dt><dd>Reports say that about 300 small banks lost UPI, ATM and other retail payment services for a short time. The banks themselves were not broken into.</dd><dt>Prevention</dt><dd>Separate suppliers from the core network, keep tested backups and prepare a second route.</dd><dt>Lesson</dt><dd>One shared supplier can stop hundreds of firms. This is <strong>concentration risk</strong>.</dd></dl></article><article class="std-case intl"><span class="std-kind">International</span><h3>UBS PaineWebber logic bomb, 2002</h3><dl><dt>What happened</dt><dd>An unhappy system administrator hid code that deleted files on more than 1,000 computers. He had also bet that the share price would fall.</dd><dt>Economic impact</dt><dd>Repairs cost more than US$3 million. The price did not fall, and he lost his bet. He was sentenced to 97 months in prison.</dd><dt>Prevention</dt><dd>A second person reviews changes, access is limited and backups are tested.</dd><dt>Lesson</dt><dd>The attacker may be an <strong>insider</strong> with a financial motive.</dd></dl></article></div>
+  </div>
+</section>
+
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head"><span class="num">7 · KNOWLEDGE ASSESSMENT</span><h2>Check what you have learned</h2></div>
+<h3 class="sub-h">Multiple-choice questions</h3><div class="quiz" id="quiz"></div><div class="quiz-score" id="quizScore"></div><h3 class="sub-h">Conceptual questions</h3><ul class="std-q"><li>Distinguish between a virus, a logic bomb and a time bomb.<br><span class="std-tag">Understand</span><span class="std-tag co">CO1</span><span class="std-tag mk">5 marks</span></li><li>Explain a DoS attack using demand and capacity. Draw a flowchart.<br><span class="std-tag">Apply</span><span class="std-tag co">CO2</span><span class="std-tag mk">5 marks</span></li><li>Why is reading the web address better than looking for spelling mistakes?<br><span class="std-tag">Analyse</span><span class="std-tag co">CO3</span><span class="std-tag mk">5 marks</span></li></ul><h3 class="sub-h">Case-based exercise</h3><ul class="std-q"><li>UBS: the attacker had bet that the share price would fall. Identify the motive, the attack family and two controls that separate an insider's power from the damage.<br><span class="std-tag">Analyse</span><span class="std-tag co">CO2</span><span class="std-tag mk">10 marks</span></li></ul><h3 class="sub-h">Practical assignment</h3><ul class="std-q"><li>Collect three suspicious messages that you or your family received. Hide personal details, do not click any link, and mark the clues with the who, what, why and how questions.<br><span class="std-tag">Apply</span><span class="std-tag co">CO3</span><span class="std-tag mk">10 marks</span></li></ul>
+  </div>
+</section>
+
+<section class="block" id="summary">
+  <div class="wrap">
+    <div class="section-head"><span class="num">8 · SUMMARY AND REFERENCES</span><h2>Key takeaways</h2></div>
+<div class="card"><ul class="pts"><li>Five families: break in, block, hide and wait, change data, trick a person.</li><li><strong>Permission</strong> separates ethical hacking from crime.</li><li>DoS harms availability. It can be studied as a capacity problem.</li><li>Salami and phishing both use <strong>small × many</strong>.</li><li>The owner of a site is the last part before the first single slash.</li><li>When in doubt, <strong>check by another route</strong>. After a loss, call the bank and 1930 at once.</li></ul></div><h3 class="sub-h">References</h3><ul class="std-refs"><li>Information Technology Act, 2000, and Bharatiya Nyaya Sanhita, 2023. <a href="https://www.indiacode.nic.in/">India Code</a>.</li><li>Business Standard (2025). <a href="https://www.business-standard.com/finance/news/rbi-asks-banks-to-complete-migration-to-bank-in-domain-by-october-31-2025-125042201515_1.html">RBI asks banks to move to the .bank.in domain</a>.</li><li>NIST (2025). <em>SP 800-63B-4</em>, Digital identity guidelines. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">pages.nist.gov</a>.</li><li>Ministry of Home Affairs. <a href="https://cybercrime.gov.in">National Cyber Crime Reporting Portal</a>, helpline 1930.</li><li>Anderson, R., and others (2013). Measuring the cost of cybercrime. In <em>The Economics of Information Security and Privacy</em>. Springer.</li><li>Syllabus book: Bagad, V. S., Dhotre, I. A., and Khodaskar, M. (2019). <em>Information and Cyber Security</em>. Technical Publications.</li><li>NPCI (2024). <a href="https://www.npci.org.in/PDF/npci/press-releases/2024/NPCI-Press-Release-NPCI-connectivity-with-C-Edge-Technologies-re-established.pdf">Connectivity with C-Edge Technologies re-established</a>. Press release, 1 August 2024.</li><li>CSO Online (2024). <a href="https://www.csoonline.com/article/3480250/over-300-indian-banks-suffer-payment-disruption-from-ransomware-attack.html">Over 300 Indian banks suffer payment disruption</a>.</li><li>US Department of Justice (2006). <a href="https://www.justice.gov/archive/usao/nj/Press/files/pdffiles/Older/duro1213rel.pdf">Former UBS administrator sentenced</a>.</li></ul><div class="pager" style="margin-top:30px"><a class="btn ghost" href="organised-crime.html">◀ Previous: Organised Crime</a><a class="btn" href="hidden-deception.html">Next: Lab Session 1 ▶</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Learning material for BSc Economics (AI specialisation), T3831 Fundamentals of Cyber Security. Firms, people, addresses and numbers in the exercises are made up. Laws are summarised for teaching (December 2026); this is not legal advice.</div>
+</footer>
+
+<script>
+window.QUIZ = [
+ {
+  "q": "What makes hacking legal?",
+  "options": [
+   "Good intention",
+   "Written permission",
+   "A foreign computer",
+   "No damage"
+  ],
+  "answer": 1,
+  "why": "<strong>Permission</strong> decides. Good intention is not enough."
+ },
+ {
+  "q": "A DoS attack mainly harms:",
+  "options": [
+   "confidentiality",
+   "integrity",
+   "availability",
+   "copyright"
+  ],
+  "answer": 2,
+  "why": "Real users <strong>cannot use</strong> the service."
+ },
+ {
+  "q": "Code deletes files when an employee's name leaves the salary list. This is a:",
+  "options": [
+   "logic bomb",
+   "email bomb",
+   "salami attack",
+   "DoS attack"
+  ],
+  "answer": 0,
+  "why": "The trigger is a <strong>condition</strong>."
+ },
+ {
+  "q": "₹0.40 is taken from 5,00,000 accounts every month for 6 months. The total is:",
+  "options": [
+   "₹2,00,000",
+   "₹20,00,000",
+   "₹1,20,000",
+   "₹12,00,000"
+  ],
+  "answer": 3,
+  "why": "0.40 × 5,00,000 × 6 = <strong>₹12,00,000</strong>."
+ },
+ {
+  "q": "A clerk types ₹1,200 in place of ₹2,100 on purpose. This is:",
+  "options": [
+   "phishing",
+   "data diddling",
+   "cracking",
+   "a virus"
+  ],
+  "answer": 1,
+  "why": "The data is changed <strong>at entry</strong>."
+ },
+ {
+  "q": "Who owns https://mybank.example.pay-now.test/ ?",
+  "options": [
+   "mybank.example",
+   "The bank's branch",
+   "pay-now.test",
+   "The browser"
+  ],
+  "answer": 2,
+  "why": "Read the last part before the first single slash."
+ },
+ {
+  "q": "The lock sign in a browser proves that:",
+  "options": [
+   "the owner is honest",
+   "the connection is encrypted",
+   "the bank approved the site",
+   "your money is insured"
+  ],
+  "answer": 1,
+  "why": "A false website can also have a lock."
+ },
+ {
+  "q": "Phishing remains profitable at a very low success rate because:",
+  "options": [
+   "the marginal cost is almost zero",
+   "victims are always rich",
+   "it is legal",
+   "banks return every loss"
+  ],
+  "answer": 0,
+  "why": "Many cheap messages need only a few victims."
+ }
+];
+</script>
+<script src="js/common.js?v=8"></script>
+<script src="js/unit2.js?v=1"></script>
+<script src="js/kit.js?v=1"></script>
+<script src="js/attack-families.js?v=1"></script>
+</body>
+</html>
