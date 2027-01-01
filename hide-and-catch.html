@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1: Hide a Message, Then Catch a Fake | Cyber Security for Economics</title>
+<meta name="description" content="A guided 60-minute lab for economics students: hide a message in a photo, test sender checks, and stop a false payment request.">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/unit2.css?v=4">
+<link rel="stylesheet" href="css/standard.css?v=1">
+<link rel="stylesheet" href="css/organised.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav"><a href="#objectives">Objectives</a><a href="#words">Keywords</a><a href="#intro">Idea</a><a href="#detail">Explanation</a><a href="#economy">Economics</a><a href="#practice">Lab</a><a href="#cases">Cases</a><a href="#quiz-sec">Assessment</a><a href="#summary">Summary</a></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+<nav class="modnav" aria-label="Module: Hidden Messages and Deception"><div class="wrap"><a href="index.html">Home</a><a href="index.html#syllabus">Syllabus</a><a href="hide-and-catch.html" data-part="hide-and-catch" aria-current="page">Class and lab</a><a href="hidden-deception.html">Full theory</a><a href="deception-simulators.html">Simulations and AI</a><a href="deception-cases.html">More cases</a><a href="deception-notes.html">Study notes</a><a href="deception-practice.html">Question bank</a><span class="right"><span id="modProg"></span><button id="modeBtn" type="button" aria-pressed="false">Faculty mode: off</button></span></div></nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 2 · Lab session 1 (Session 12)</span>
+      <h1>Hide a Message, Then Catch a Fake</h1>
+      <ul class="pts"><li>Criminals can hide <strong>a message, an identity or an intention</strong>.</li><li>In this lab you hide a secret in a photo, and then try to <strong>break</strong> it.</li><li>You catch false emails, and you find the <strong>cheapest</strong> way to check.</li></ul>
+      <div class="chips"><span class="chip">60 minutes</span><span class="chip">5 lab missions</span><span class="chip">Work in pairs</span><span class="chip">17 keywords</span><span class="chip">7 picture explainers</span><span class="chip">4 cases</span><span class="chip">Lab record and quiz</span></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 500 300" role="img" aria-label="A hidden message, a hidden identity and a hidden intention"><g class="floaty"><rect x="40" y="30" width="360" height="64" rx="14" fill="#0e8a87"/><text x="220" y="70" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Hidden message</text></g><g class="floaty" style="animation-delay:-1.1s"><rect x="100" y="114" width="360" height="64" rx="14" fill="#1f5a86"/><text x="280" y="154" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Hidden identity</text></g><g class="floaty" style="animation-delay:-2.2s"><rect x="40" y="198" width="360" height="64" rx="14" fill="#6b5bd2"/><text x="220" y="238" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Hidden intention</text></g></svg>
+  </div>
+</section>
+
+<section class="block" id="objectives">
+  <div class="wrap">
+    <div class="section-head"><span class="num">1 · LEARNING OBJECTIVES</span><h2>What you will be able to do</h2><p>Each objective shows its thinking level (Bloom) and course outcome. See the <a href="course-map.html">course map</a>.</p></div>
+<div class="fac faculty-only"><strong class="tag">Session roadmap (60 minutes)</strong><div class="roadmap"><span style="flex:5"><strong>5 min</strong><br>Recap, objectives</span><span style="flex:10"><strong>10 min</strong><br>Three disguises</span><span style="flex:15"><strong>15 min</strong><br>Missions 1 to 3</span><span style="flex:12"><strong>12 min</strong><br>Mission 4</span><span style="flex:6"><strong>6 min</strong><br>Mission 5</span><span style="flex:7"><strong>7 min</strong><br>Cost of checking, one case</span><span style="flex:5"><strong>5 min</strong><br>Record, quiz</span></div><p style="margin:10px 0 0">Students work in pairs. Before class, open this page on one lab computer. For the swap, use pen drives or email attachments, because chat apps may compress the photo. If time is short, keep missions 1, 2 and 4, and give the decoder game, mission 5, the cases and the quiz as homework.</p><p style="margin:10px 0 4px"><strong>Mission timer</strong></p><div id="hvTimer"></div></div><ul class="std-obj"><li>Distinguish between steganography, spoofing and social engineering<br><span class="std-tag">Understand</span><span class="std-tag co">CO1</span></li><li>Hide and recover a message in a photo in a safe lab<br><span class="std-tag">Apply</span><span class="std-tag co">CO3</span></li><li>Test when a hidden message survives, and explain why<br><span class="std-tag">Analyse</span><span class="std-tag co">CO3</span></li><li>Classify an email with sender checks and with the request itself<br><span class="std-tag">Analyse</span><span class="std-tag co">CO3</span></li><li>Compare the cost of checking with the expected loss<br><span class="std-tag">Evaluate</span><span class="std-tag co">CO4</span></li><li>Stop a false payment request by using another route<br><span class="std-tag">Apply</span><span class="std-tag co">CO3</span></li></ul>
+  </div>
+</section>
+
+<section class="block" id="words">
+  <div class="wrap">
+    <div class="section-head"><span class="num">KEYWORDS</span><h2>Words you need first</h2><p>Click a word to see its simple meaning, a comparison from daily life and the technical meaning.</p></div>
+    <div class="two"><div id="kw"></div><div class="card kw-card" id="kwCard" aria-live="polite" style="position:sticky;top:80px"></div></div>
+  </div>
+</section>
+
+<section class="block" id="intro">
+  <div class="wrap">
+    <div class="section-head"><span class="num">2 · CONCEPTUAL INTRODUCTION</span><h2>Three things a criminal can hide</h2></div>
+<h3 class="sub-h">Two-minute recap of Session 11</h3><div class="pre"><details><summary>What are the five attack families?</summary><div>Break in, block, hide and wait, change data, and trick a person.</div></details><details><summary>Which part of a web address shows the owner?</summary><div>The last part before the first single slash. Today you use the same skill on email addresses.</div></details></div><div class="easy" style="margin-top:20px"><strong class="tag">Start here: everyday example</strong>A man wants to enter a wedding without an invitation. He <strong>hides a camera</strong> in a gift box. He wears a <strong>false name badge</strong>. He says, "<strong>I am here to help</strong> the family." He has hidden a thing, an identity and an intention.</div><div id="hvMask"></div><p>All three create <strong>information asymmetry</strong>: the criminal knows something that you do not know.</p><p class="ask"><strong>Ask your partner:</strong> which of the three is the easiest to discover, and which is the hardest?</p>
+  </div>
+</section>
+
+<section class="block" id="detail">
+  <div class="wrap">
+    <div class="section-head"><span class="num">3 · DETAILED EXPLANATION</span><h2>How each disguise works</h2></div>
+<h3 class="sub-h">A. Hide a message: steganography</h3><p>A locked box tells everybody that something valuable is inside. A hidden note tells nobody.</p><div class="pics" id="hvBox"></div><div class="demo" id="hvPix"></div><p style="margin-top:16px"><strong>Your turn. Be the decoder:</strong></p><div class="demo" id="decode"></div><p class="formula">Letters a photo can hide ≈ width × height × 3 ÷ 8</p><div class="callout"><strong class="tag">Is it a crime?</strong>Hiding a message is not a crime by itself. Artists and firms hide marks in pictures to prove ownership (a <strong>watermark</strong>). It becomes part of a crime when it is used to steal data, cheat or carry harmful code.</div><h3 class="sub-h">B. Hide an identity: spoofing</h3><div class="demo" id="hvPost"></div><h3 class="sub-h">C. Hide an intention: social engineering</h3><div class="demo" id="hvFour"></div><p style="margin-top:16px">Want more detail? The <a href="hidden-deception.html">full theory page</a> has more demos on each topic.</p>
+  </div>
+</section>
+
+<section class="block" id="economy">
+  <div class="wrap">
+    <div class="section-head"><span class="num">4 · ECONOMIC AND FINANCIAL APPLICATION</span><h2>How much checking is enough?</h2></div>
+<p>Checking takes time, and time costs money. A college office can check <strong>nothing</strong>, <strong>every email</strong>, or only <strong>risky requests</strong>: a payment, a password or new bank details.</p><p class="formula">Yearly cost of a rule = cost of staff time + expected loss that remains</p><div class="demo"><div class="ov-box" id="hvCost"></div><div class="two"><div id="costIn"></div><div id="costOut" aria-live="polite"></div></div><p><small>Made-up teaching values: staff cost ₹180 an hour, 250 working days, 8% of emails contain a risky request. Checking everything stops 95% of frauds. Checking risky requests stops 85%.</small></p></div><div class="fac faculty-only"><strong class="tag">Teaching tip</strong>Ask for a guess first. Then ask the class to make "check nothing" the cheapest rule. They must make the fraud chance and the loss small. This shows that perfect safety is not always the best choice.</div><div class="callout econ"><strong class="tag">Economic view</strong><ul class="pts"><li><strong>Verification cost</strong> is a transaction cost. Every false email makes honest business slower.</li><li><strong>Marginal thinking:</strong> check one more email only if the expected loss avoided is larger than the cost of checking it.</li><li><strong>Signalling:</strong> a voice, a logo or a photo was once hard to copy. AI makes copying cheap, so these signals lose value.</li><li><strong>Least-cost avoider:</strong> one filter at a telecom firm can be cheaper than care by crores of users.</li></ul></div><div class="callout"><strong class="tag">What research found</strong><strong>Why do people ignore security advice?</strong> Herley (2009) says that it can be a <strong>rational</strong> choice. Take his example: an attack hits 1% of users a year, and each victim loses 10 hours. The average loss is 0.1 hour, or 6 minutes, a year. This is about <strong>one second a day</strong>. Advice that takes longer than that each day costs users more time than it saves.</div><p class="ask"><strong>Discuss:</strong> your bank asks you to read a two-page safety notice before every payment. Use the idea of verification cost to suggest a better rule.</p>
+  </div>
+</section>
+
+<section class="block lab" id="practice">
+  <div class="wrap">
+    <div class="section-head"><span class="num">5 · PRACTICAL DEMONSTRATION</span><h2>Lab 1: five missions</h2></div>
+<div class="callout warn"><strong class="tag">Rules of the lab</strong>Use only this page, the sample picture, your own photo and the made-up emails. Do not send false messages to real people. Do not test real accounts, numbers or websites.</div><ol class="missions"><li><a href="#m1"><strong>1. Hide</strong><small>Put a secret in a photo</small></a></li><li><a href="#m1"><strong>2. Break</strong><small>Send it as JPEG</small></a></li><li><a href="#m1"><strong>3. Swap</strong><small>Read your partner's photo</small></a></li><li><a href="#m4"><strong>4. Catch</strong><small>Six emails, five possible answers</small></a></li><li><a href="#m5"><strong>5. Call back</strong><small>Stop a false payment</small></a></li></ol><div class="lab-box" id="m1"><h3>Missions 1 to 3. Hide it, break it, swap it (15 minutes)</h3><p><strong>First write your guesses</strong> in the <a href="#recordBox">lab record</a>.</p>
+<ol class="steps"><li><strong>Hide.</strong> Type a message of 10 to 30 letters and press <strong>Hide the message</strong>. Compare the two pictures. Then press <strong>Reveal</strong>.</li><li><strong>Break.</strong> Press <strong>Send as JPEG, then reveal</strong>. This copies what many chat apps do to photos.</li><li><strong>Swap.</strong> Press <strong>Save picture (PNG)</strong>. Give the file to your partner by pen drive, or by email as an attachment. Open your partner's file under "Read a saved picture".</li></ol><p><small>You may use your own photo. Files stay on your computer. Do not use a photo of another person without permission.</small></p>
+<div class="two"><div><label class="f" for="fCover">Choose your own cover photo (optional)</label><input type="file" id="fCover" accept="image/*"> <button class="btn small ghost" id="bSample">Use sample</button></div>
+<div><label class="f" for="secret">Secret message</label><textarea id="secret" rows="2">Meet at the library at 5 pm.</textarea></div></div>
+<div class="btn-row"><button class="btn" id="bHide">Hide the message</button><button class="btn ghost" id="bReveal">Reveal</button><button class="btn ghost" id="bJpeg">Send as JPEG, then reveal</button><button class="btn ghost" id="bSave">Save picture (PNG)</button></div>
+<div class="canv"><div><canvas id="cCover"></canvas><small>Original</small></div><div><canvas id="cStego"></canvas><small>With the hidden message</small></div><div><canvas id="cDiff"></canvas><small>Where pixels changed (amber, enlarged)</small></div></div>
+<div class="out" id="stegoOut" aria-live="polite"></div>
+<label class="f" for="fStego">Read a saved picture from your partner</label><input type="file" id="fStego" accept="image/png">
+<div class="out" id="revealOut" aria-live="polite">The revealed message appears here.</div></div><div class="lab-box" id="m4"><h3>Mission 4. Email detective (12 minutes)</h3><p>Read the sender lines first, then the checks, and last the <strong>request</strong>. "Insufficient information" can be the right answer.</p><div id="mailGame"></div></div><div class="lab-box" id="m5"><h3>Mission 5. The call at 4:50 pm (6 minutes)</h3><p>You work in the accounts office. Make three decisions. Each mistake has a price.</p><div id="callGame"></div></div><div class="lab-box"><h3>Extra. Which feeling is being used?</h3><div id="seGame"></div></div><div class="lab-box" id="recordBox"><h3>Lab record</h3><p>Choose your guesses <strong>before</strong> each mission. The results fill in as you work.</p><div id="record"></div></div>
+  </div>
+</section>
+
+<section class="block" id="cases">
+  <div class="wrap">
+    <div class="section-head"><span class="num">6 · CASE STUDIES</span><h2>Indian and international cases</h2></div>
+<h3 class="sub-h">Main case: secrets inside a sunset</h3><div class="demo" id="hvSun"></div><div class="std-cases" style="margin-top:22px"><article class="std-case intl"><span class="std-kind">International</span><h3>The GE sunset photo</h3><dl><dt>What happened</dt><dd>An engineer at GE Power in the United States hid files about turbine technology inside a digital photo of a sunset, and emailed it to himself.</dd><dt>Economic impact</dt><dd>The files were trade secrets. The aim, prosecutors said, was to benefit China. A rival can then save years of research cost.</dd><dt>Prevention</dt><dd>Limit who can copy secret files. Look for unusual sending, and not only for secret words.</dd><dt>Lesson</dt><dd>Steganography hides the data, but not the <strong>behaviour</strong> of the person.</dd></dl></article><article class="std-case"><span class="std-kind">India</span><h3>False Indian numbers from abroad, 2024</h3><dl><dt>What happened</dt><dd>Callers in other countries showed Indian +91 numbers on the phone screen. In October 2024 the government and telecom firms started a central system that blocks such calls.</dd><dt>Economic impact</dt><dd>In its first 24 hours it blocked about 1.35 crore calls, about 90% of all incoming international calls. By a later government release, this had fallen to about 4 lakh a day.</dd><dt>Prevention</dt><dd>A filter at the network, before the call reaches the user. Users can report calls on Sanchar Saathi.</dd><dt>Lesson</dt><dd>One filter protected crores of users. The telecom network was the <strong>least-cost avoider</strong>.</dd></dl></article><article class="std-case"><span class="std-kind">India</span><h3>"One photo stole ₹2 lakh", Jabalpur, 2025</h3><dl><dt>What happened</dt><dd>News sites reported that a man lost about ₹2 lakh after he opened a WhatsApp picture from a stranger, who had also called him several times. Many reports blamed steganography.</dd><dt>Economic impact</dt><dd>A loss of about ₹2 lakh for one person. Fear of all pictures also has a cost, because it can hide the real warning signs.</dd><dt>Prevention</dt><dd>Turn off automatic downloads. Never install an app or give a permission because a stranger asks.</dd><dt>Lesson</dt><dd>Experts told the fact-check site BOOM that opening a picture alone should not be enough. The victim normally has to do <strong>something more</strong>. Check the claim before you share it.</dd></dl></article><article class="std-case intl"><span class="std-kind">International</span><h3>The deepfake meeting at Arup, 2024</h3><dl><dt>What happened</dt><dd>An employee in Hong Kong joined a video call. The finance chief and the colleagues in the call were AI fakes.</dd><dt>Economic impact</dt><dd>15 transfers, HK$200 million in total (about US$25 million).</dd><dt>Prevention</dt><dd>A second person approves, and the employee calls back on a known number.</dd><dt>Lesson</dt><dd>The employee had doubts about the first email. The <strong>crowd</strong> in the video call removed them.</dd></dl></article></div><p>More cases, such as digital arrest and false KYC messages, are on the <a href="deception-cases.html">case studies page</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="law">
+  <div class="wrap">
+    <div class="section-head"><span class="num">INDIAN LAW</span><h2>Which law covers which disguise?</h2></div>
+<div class="table-scroll"><table class="nice"><tr><th>Act</th><th>Law to look at</th></tr><tr><td><strong>Steganography</strong></td><td>No separate offence. The use decides: for example, copying data without permission, IT Act sections 43(b) and 66</td></tr><tr><td><strong>False sender, number or website</strong></td><td>IT Act 66D, cheating by personation using a computer resource; Telecommunications Act 2023, section 42</td></tr><tr><td><strong>Using another person's password or digital identity</strong></td><td>IT Act 66C, identity theft</td></tr><tr><td><strong>Tricking a person into paying</strong></td><td>BNS 318, cheating, and 319, cheating by personation</td></tr></table></div><p class="ask"><strong>Discuss:</strong> a student hides a birthday greeting in a photo. An employee hides a customer list in a photo. The method is the same. What makes the second one unlawful?</p>
+  </div>
+</section>
+
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head"><span class="num">7 · KNOWLEDGE ASSESSMENT</span><h2>Check what you have learned</h2></div>
+<h3 class="sub-h">Multiple-choice questions</h3><div class="quiz" id="quiz"></div><div class="quiz-score" id="quizScore"></div><h3 class="sub-h">Conceptual questions</h3><ul class="std-q"><li>Distinguish between steganography, spoofing and social engineering with one example of each.<br><span class="std-tag">Understand</span><span class="std-tag co">CO1</span><span class="std-tag mk">5 marks</span></li><li>Explain SPF, DKIM and DMARC by using the example of a letter. What can they not prove?<br><span class="std-tag">Analyse</span><span class="std-tag co">CO3</span><span class="std-tag mk">5 marks</span></li><li>Why can checking every email be a poor choice for a small office?<br><span class="std-tag">Evaluate</span><span class="std-tag co">CO4</span><span class="std-tag mk">5 marks</span></li></ul><h3 class="sub-h">Case-based exercise</h3><ul class="std-q"><li>GE: a filter that searches for secret words did not see the files in the photo. Suggest two controls that watch behaviour, and give one cost of each control for honest employees.<br><span class="std-tag">Evaluate</span><span class="std-tag co">CO4</span><span class="std-tag mk">10 marks</span></li></ul><h3 class="sub-h">Practical assignment</h3><ul class="std-q"><li>Complete the lab record. Then repeat mission 1 with a message twice as long. Compare the number of changed pixels, and explain the result in four sentences.<br><span class="std-tag">Analyse</span><span class="std-tag co">CO3</span><span class="std-tag mk">10 marks</span></li></ul><p>More questions are in the <a href="deception-practice.html">question bank</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="summary">
+  <div class="wrap">
+    <div class="section-head"><span class="num">8 · SUMMARY AND REFERENCES</span><h2>Key takeaways</h2></div>
+<div class="card"><ul class="pts"><li>Criminals hide a <strong>message</strong>, an <strong>identity</strong> or an <strong>intention</strong>.</li><li>The last bit of a colour can carry a secret, because your eye cannot see a change of 1 in 255.</li><li>SPF, DKIM and DMARC prove the <strong>domain</strong>. They do not prove honesty.</li><li>Look at the <strong>request</strong>: money, a password, new bank details or hurry.</li><li>Check risky requests by <strong>another route</strong>. This is often cheaper than checking everything.</li><li>After a loss, call the bank and <strong>1930</strong> at once.</li></ul></div><h3 class="sub-h">References</h3><ul class="std-refs"><li>US Department of Justice. <a href="https://www.justice.gov/usao-ndny/pr/former-ge-power-engineer-sentenced-conspiracy-commit-economic-espionage">Former GE Power engineer sentenced for conspiracy to commit economic espionage</a>, and <a href="https://www.justice.gov/archives/opa/pr/new-york-man-charged-theft-trade-secrets">the 2018 charge</a>.</li><li>Press Information Bureau (2024 and 2025). <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2067113">International Incoming Spoofed Calls Prevention System</a> and <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2095917">later figures</a>.</li><li>BOOM (2025). <a href="https://www.boomlive.in/decode/it-wasnt-just-a-whatsapp-image-that-stole-rs-2-lakhs-theres-more-to-it-28351">It wasn't just a WhatsApp image that stole ₹2 lakh</a>.</li><li>South China Morning Post and Fortune (17 May 2024) on the Arup case.</li><li>Herley, C. (2009). <a href="https://www.microsoft.com/en-us/research/?p=157417">So long, and no thanks for the externalities: the rational rejection of security advice by users</a>. <em>New Security Paradigms Workshop</em>.</li><li>Johnson, N. F., and Jajodia, S. (1998). Exploring steganography: Seeing the unseen. <em>Computer</em>, 31(2), 26–34. <a href="https://doi.org/10.1109/MC.1998.4655281">doi.org</a>.</li><li>Sender checks: <a href="https://www.rfc-editor.org/rfc/rfc7208">RFC 7208</a> (SPF), <a href="https://www.rfc-editor.org/rfc/rfc6376">RFC 6376</a> (DKIM) and <a href="https://www.rfc-editor.org/rfc/rfc9989">RFC 9989</a> (DMARC).</li><li>Information Technology Act, 2000; Bharatiya Nyaya Sanhita, 2023; Telecommunications Act, 2023. <a href="https://www.indiacode.nic.in/">India Code</a>.</li><li>Syllabus book: Bagad, V. S., Dhotre, I. A., and Khodaskar, M. (2019). <em>Information and Cyber Security</em>. Technical Publications.</li></ul><p style="margin-top:26px"><button type="button" class="markbtn" data-mark="hide-and-catch">Mark this part as done</button> <small>Saved only in this browser.</small></p><div class="pager" style="margin-top:30px"><a class="btn ghost" href="attack-families.html">◀ Previous: From Hacking to Phishing</a><a class="btn" href="deception-notes.html">Next: Study notes ▶</a><a class="btn ghost" href="online-harms.html">Lab Session 2 ▶</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Learning material for BSc Economics (AI specialisation), T3831 Fundamentals of Cyber Security. Firms, people, addresses and numbers in the exercises are made up. Laws are summarised for teaching (December 2026); this is not legal advice.</div>
+</footer>
+
+<script>
+window.QUIZ = [
+ {
+  "q": "A locked box and a note hidden in a cake are used in this lesson to show:",
+  "options": [
+   "SPF and DKIM",
+   "PNG and JPEG",
+   "cryptography and steganography",
+   "spoofing and phishing"
+  ],
+  "answer": 2,
+  "why": "The box hides the <strong>meaning</strong>. The cake hides the <strong>existence</strong>."
+ },
+ {
+  "q": "The last bit of a colour number is 1. The number is:",
+  "options": [
+   "odd",
+   "even",
+   "zero",
+   "more than 128"
+  ],
+  "answer": 0,
+  "why": "The last bit is worth 1, so the number is <strong>odd</strong>."
+ },
+ {
+  "q": "A photo is 200 × 100 pixels. About how many letters can it hide?",
+  "options": [
+   "2,500",
+   "20,000",
+   "60,000",
+   "7,500"
+  ],
+  "answer": 3,
+  "why": "200 × 100 × 3 ÷ 8 = <strong>7,500</strong>."
+ },
+ {
+  "q": "You want the hidden message to survive. How should you send the picture?",
+  "options": [
+   "As a JPEG with small size",
+   "As a PNG file attachment",
+   "As a screenshot of the picture",
+   "As a printed copy"
+  ],
+  "answer": 1,
+  "why": "PNG keeps <strong>every pixel value</strong>. The other ways change the last bits."
+ },
+ {
+  "q": "Which check compares the verified domain with the From name that you see?",
+  "options": [
+   "SPF",
+   "DKIM",
+   "DMARC",
+   "OTP"
+  ],
+  "answer": 2,
+  "why": "<strong>DMARC</strong> needs the names to match."
+ },
+ {
+  "q": "A known supplier's real mailbox passes all checks and sends new bank details. The best step is to:",
+  "options": [
+   "phone the supplier on the number in your old records",
+   "pay, because all checks pass",
+   "reply to the email and ask if it is true",
+   "send half of the money"
+  ],
+  "answer": 0,
+  "why": "The mailbox may be captured. Use <strong>another route</strong>."
+ },
+ {
+  "q": "An attack hits 2% of users a year, and each victim loses 5 hours. The average loss for each user is:",
+  "options": [
+   "5 hours",
+   "1 hour",
+   "30 minutes",
+   "6 minutes"
+  ],
+  "answer": 3,
+  "why": "0.02 × 5 hours = 0.1 hour = <strong>6 minutes</strong> a year."
+ },
+ {
+  "q": "A clerk checks only emails about payments, passwords or bank details. This is:",
+  "options": [
+   "a price ceiling",
+   "a risk-based check",
+   "a sunk cost",
+   "a monopoly"
+  ],
+  "answer": 1,
+  "why": "Effort goes where the <strong>expected loss</strong> is highest."
+ },
+ {
+  "q": "On its first day the Indian system blocked about 1.35 crore calls, which was 90% of incoming international calls. The total was about:",
+  "options": [
+   "1.5 crore",
+   "1.2 crore",
+   "2.7 crore",
+   "90 lakh"
+  ],
+  "answer": 0,
+  "why": "1.35 ÷ 0.90 = <strong>1.5 crore</strong>."
+ },
+ {
+  "q": "AI can now copy a voice at a low cost. In economic terms, the voice has become:",
+  "options": [
+   "a public good",
+   "a fixed cost",
+   "a weaker signal",
+   "a perfect substitute for money"
+  ],
+  "answer": 2,
+  "why": "A signal works only when it is <strong>costly to copy</strong>."
+ }
+];
+</script>
+<script src="js/common.js?v=8"></script>
+<script src="js/unit2.js?v=1"></script>
+<script src="js/module.js?v=1"></script>
+<script src="js/kit.js?v=1"></script>
+<script src="js/scene.js?v=2"></script>
+<script src="js/words.js?v=1"></script>
+<script src="js/hidden-deception.js?v=3"></script>
+<script src="js/hide-and-catch.js?v=1"></script>
+</body>
+</html>
