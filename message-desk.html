@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1: The Message Desk | Cyber Security for Economics</title>
+<meta name="description" content="A 60-minute job-based lab: sort suspicious messages at a bank, train a small fraud model, count the cost of its mistakes and advise the bank.">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/unit2.css?v=4">
+<link rel="stylesheet" href="css/standard.css?v=1">
+<link rel="stylesheet" href="css/message-desk.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="full">Cyber Security for Economics</span></a>
+    <nav class="nav"><a href="#objectives">Objectives</a><a href="#intro">Your job</a><a href="#detail">Explanation</a><a href="#economy">Economics</a><a href="#practice">Lab</a><a href="#cases">Cases</a><a href="#quiz-sec">Assessment</a><a href="#summary">Summary</a></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+<nav class="modnav" aria-label="Lab 1"><div class="wrap"><a href="index.html">Home</a><a href="index.html#syllabus">Syllabus</a><a href="message-desk.html" data-part="message-desk" aria-current="page">Lab 1: Message desk</a><a href="hidden-deception.html">Full theory</a><a href="deception-cases.html">More cases</a><a href="deception-practice.html">Question bank</a><span class="right"><span id="modProg"></span><button id="modeBtn" type="button" aria-pressed="false">Faculty mode: off</button></span></div></nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Unit 2 · Lab 1 · Cyber-risk team</span>
+      <h1>The Message Desk</h1>
+      <ul class="pts"><li>Today you work in the cyber-risk team of <strong>Tarang Bank</strong>, a made-up Indian bank.</li><li>You sort suspicious messages by hand. Then you <strong>train a computer</strong> to help you.</li><li>At the end you advise the bank: should it use the model?</li></ul>
+      <div class="chips"><span class="chip">60 minutes</span><span class="chip">5 steps</span><span class="chip">Work in pairs</span><span class="chip">No coding</span><span class="chip">Lab record</span></div>
+    </div>
+    <div class="card" style="color:var(--ink)"><h3>Job ticket 001</h3><p><strong>From:</strong> Head of Cyber Risk<br><strong>To:</strong> New analysts</p><p>Customers and staff send us hundreds of suspicious messages. We cannot read them all in time. Some are fraud, but most are honest.</p><p><strong>Please find out:</strong> can a model help us, at what cost, and who checks its mistakes?</p></div>
+  </div>
+</section>
+
+<section class="block" id="objectives">
+  <div class="wrap">
+    <div class="section-head"><span class="num">1 · LEARNING OBJECTIVES</span><h2>What you will be able to do</h2><p>Each objective shows its thinking level (Bloom) and course outcome. See the <a href="course-map.html">course map</a>.</p></div>
+<div class="fac faculty-only"><strong class="tag">Session roadmap (60 minutes)</strong><div class="roadmap"><span style="flex:5"><strong>5 min</strong><br>Ticket and roles</span><span style="flex:12"><strong>12 min</strong><br>Step 1: by hand</span><span style="flex:10"><strong>10 min</strong><br>Step 2: train</span><span style="flex:12"><strong>12 min</strong><br>Step 3: cost</span><span style="flex:8"><strong>8 min</strong><br>Step 4: December</span><span style="flex:8"><strong>8 min</strong><br>Step 5: note</span><span style="flex:5"><strong>5 min</strong><br>Discussion</span></div><p style="margin:10px 0 0">Students work in pairs on one computer. Give sections 2 to 4 as reading before class, and the cases and quiz as homework. If time is short, stop after step 3 and give steps 4 and 5 as homework. Students must download the lab record before they close the page, because the page does not store their answers.</p></div><ul class="std-obj"><li>Classify a message as honest, fraud or "needs checking", and name the clue<br><span class="std-tag">Analyse</span><span class="std-tag co">CO3</span></li><li>Explain in simple words how a model learns from past cases<br><span class="std-tag">Understand</span><span class="std-tag co">CO6</span></li><li>Choose a cut-off by comparing the cost of checking with the cost of missed fraud<br><span class="std-tag">Evaluate</span><span class="std-tag co">CO4</span></li><li>Show why a model becomes weaker when criminals change their methods<br><span class="std-tag">Analyse</span><span class="std-tag co">CO2</span></li><li>Write a short recommendation for a bank, with evidence<br><span class="std-tag">Create</span><span class="std-tag co">CO4</span></li></ul>
+  </div>
+</section>
+
+<section class="block" id="intro">
+  <div class="wrap">
+    <div class="section-head"><span class="num">2 · CONCEPTUAL INTRODUCTION</span><h2>Your job at the bank</h2></div>
+<div class="callout"><strong class="tag">Start here: everyday example</strong>A guard at a housing society meets 400 visitors a day. He cannot question everybody. He looks for a few signs, lets most people in, and phones the flat when he is not sure. The message desk does the same with emails and SMS.</div><p>In this lab you do small parts of real jobs:</p><div class="table-scroll"><table class="nice"><tr><th>Step</th><th>What you do</th><th>Who does this at work</th></tr><tr><td>1. Investigate</td><td>Sort ten messages by hand</td><td>Security operations (SOC) analyst</td></tr><tr><td>2. Use a model</td><td>Train it on past cases and read what it learned</td><td>Data or fraud analyst</td></tr><tr><td>3. Count the cost</td><td>Choose a cut-off in rupees</td><td>Fraud-risk manager</td></tr><tr><td>4. Test again</td><td>See what happens when criminals change</td><td>Model-risk reviewer</td></tr><tr><td>5. Decide</td><td>Write a note with evidence</td><td>Risk or policy adviser, in a bank or a regulator</td></tr></table></div><p class="ask"><strong>Ask your partner:</strong> which mistake is worse: to release a fraud message, or to block an honest one? Does your answer change for a hospital?</p>
+  </div>
+</section>
+
+<section class="block" id="detail">
+  <div class="wrap">
+    <div class="section-head"><span class="num">3 · DETAILED EXPLANATION</span><h2>How people and models read a message</h2></div>
+<h3 class="sub-h">A. What an analyst reads</h3><div class="table-scroll"><table class="nice"><tr><th>Clue</th><th>What to look for</th><th>Limit</th></tr><tr><td>Sender</td><td>Indian banks use web addresses that end in <strong>.bank.in</strong>. Business SMS in India come from a name such as TARANG-S and not from a personal number. The last letter shows the type: P promotion, S service, T transaction, G government.</td><td>A real mailbox can be captured by a criminal.</td></tr><tr><td>Link</td><td>Read the address from the right, before the first single slash. <em>tarang.bank.in.update-kyc.example</em> belongs to update-kyc.example.</td><td>Many honest firms also use links.</td></tr><tr><td>Request</td><td>Money, a password, an OTP, new bank details</td><td>Honest invoices also ask for money.</td></tr><tr><td>Pressure</td><td>"Today", "immediately", "keep it secret"</td><td>Honest deadlines also exist.</td></tr></table></div><p class="md-small">In this lab, made-up addresses end in <strong>.example</strong>, because nobody can own such an address. This ending is not a clue.</p>
+<h3 class="sub-h">B. How the model learns</h3><div class="grid g3"><div class="card"><h3>1. Past cases</h3><p>We show the model old messages. Each one already has a label: <strong>fraud</strong> or <strong>honest</strong>.</p></div><div class="card"><h3>2. Points</h3><p>It gives points to each word and clue. Words that are common in fraud get plus points. Words that are common in honest messages get minus points.</p></div><div class="card"><h3>3. Score</h3><p>For a new message it adds the points and gives a score from <strong>0 to 100</strong>. Above the <strong>cut-off</strong>, the message is flagged.</p></div></div><p>This method is called <strong>logistic regression</strong>. You may meet it in econometrics, where it explains yes-or-no results. The model does not understand the message. It only counts clues.</p>
+  </div>
+</section>
+
+<section class="block" id="economy">
+  <div class="wrap">
+    <div class="section-head"><span class="num">4 · ECONOMIC AND FINANCIAL APPLICATION</span><h2>A good model is a cheap model</h2></div>
+<div class="keyline">Total cost = messages checked × cost of a check + honest messages delayed × cost of delay + frauds missed × average loss</div><div class="two"><div class="card"><h3>Two kinds of mistake</h3><ul class="pts"><li><strong>False alarm</strong> (Type I error): an honest message is flagged. Staff lose time and the sender waits.</li><li><strong>Missed fraud</strong> (Type II error): a fraud message passes, and somebody may lose money.</li><li>A lower cut-off gives fewer missed frauds but more false alarms.</li></ul></div><div class="card"><h3>Why accuracy can cheat you</h3><p>The desk gets 400 messages, and 40 are fraud. A lazy model that flags <strong>nothing</strong> is right 360 times. Its accuracy is <strong>90%</strong>, but it catches no fraud at all.</p><ul class="pts"><li><strong>Precision:</strong> of the flagged messages, how many were really fraud?</li><li><strong>Recall:</strong> of all frauds, how many did we catch?</li></ul></div></div><div class="callout econ"><strong class="tag">Economic view</strong>A criminal reacts to the filter, as a firm reacts to a tax. When one method stops paying, the criminal moves to another. So the filter needs money every year, and not only once.</div>
+  </div>
+</section>
+
+<section class="block" id="practice">
+  <div class="wrap">
+    <div class="section-head"><span class="num">5 · PRACTICAL DEMONSTRATION</span><h2>Lab 1: five steps at the message desk</h2></div>
+<div class="callout warn"><strong class="tag">Rules of the lab</strong>All messages, people and firms here are made up. Do not send false messages to real people. Do not paste real private messages into any tool.</div>
+<div class="callout"><strong class="tag">Same lab in Python</strong>You can also do this lab in Google Colab, with the tools that analysts use. You need a Google account, but no coding. Some numbers differ a little from this page.<div class="btn-row"><a class="btn small" href="https://colab.research.google.com/github/slxnjdhv/cyber-security-economics/blob/main/downloads/Lab1-message-desk.ipynb" target="_blank" rel="noopener">Open in Colab</a></div></div>
+<div class="lab-box md-step"><h3>Step 1. Investigate by hand (12 minutes)</h3><p>For each message choose a decision and the clue that mattered most. "Check by another route" means a call to a number that you <strong>already have</strong>. It is safe, but each check costs staff time.</p><div id="mdDesk"></div></div>
+<div class="lab-box md-step"><h3>Step 2. Train a model (10 minutes)</h3><ol class="steps"><li>Start with <strong>20 past cases</strong> and <strong>Words only</strong>. Press Train.</li><li>Change one thing at a time. Try at least four runs.</li><li>Look at the points. Which word surprises you?</li></ol><p class="md-q"><strong>How many past cases?</strong></p><div class="pill-select" id="mdSize"></div><p class="md-q"><strong>What may the model read?</strong></p><div class="pill-select" id="mdMode"></div><div class="btn-row"><button type="button" class="btn" id="mdTrain">Train and test on November</button></div><div id="mdRuns" class="table-scroll" aria-live="polite"></div><div id="mdWeights"></div><h3 class="sub-h">You and the model, side by side</h3><p>The model flags a message when its score is 50 or more. Steps 2 to 4 always use your <strong>last</strong> trained model.</p><div id="mdCompare" aria-live="polite"></div></div>
+<div class="lab-box md-step"><h3>Step 3. Choose the cut-off (12 minutes)</h3><p>November brought 400 new messages, and 40 are fraud. Every flagged message goes to a person, who needs about 10 minutes. Move the cut-off and find a <strong>low total cost</strong>. Write down your choice before you press the button.</p><div class="two"><div id="mdSliders"></div><div id="mdCost" aria-live="polite"></div></div><div class="btn-row"><button type="button" class="btn small ghost" id="mdShow">Show the cost of ten cut-offs</button></div><div id="mdCurve"></div><p class="ask"><strong>Try:</strong> set the check to ₹300, the delay to ₹500 and the loss from a missed fraud to ₹500. Then set the loss to ₹20,000. Which way does the best cut-off move, and why?</p><p class="md-small">The rupee values are made up for teaching.</p></div>
+<div class="lab-box md-step"><h3>Step 4. The criminals change (8 minutes)</h3><p>It is December. Many fraud messages are now polite and personal, and some come from captured mailboxes. <strong>Guess first:</strong> how many of the 40 frauds will your November model catch?</p><div class="btn-row"><button type="button" class="btn" id="mdDec">Open the December inbox</button><button type="button" class="btn ghost" id="mdRetrain">Add 60 newly checked cases and retrain</button></div><div id="mdDrift" aria-live="polite"></div></div>
+<div class="lab-box md-step md-form"><h3>Step 5. Advise the bank (8 minutes)</h3><p>Write to the Chief Risk Officer, who has one minute to read it. Use your own numbers.</p><div class="two"><div><label for="mdName">Name and PRN</label><input id="mdName" autocomplete="off"></div><div><label for="mdPartner">Partner</label><input id="mdPartner" autocomplete="off"></div></div><label for="mdRec">My recommendation</label><select id="mdRec"><option value="">Choose one</option><option>Use the model, and a person checks every flagged message</option><option>Use the model to block messages without a person</option><option>Test it for three more months first</option><option>Do not use it</option></select><label for="mdEv">Evidence: the two numbers that support my choice</label><textarea id="mdEv"></textarea><label for="mdHuman">Who checks the flagged messages? How can an honest sender complain?</label><textarea id="mdHuman"></textarea><label for="mdRisk">The main risk that remains, and when to train again</label><textarea id="mdRisk"></textarea><div class="btn-row"><button type="button" class="btn amber" id="mdSave">Download my lab record</button></div><p id="mdSaved" aria-live="polite"></p><p class="md-small">The page does not store your answers. Download the record before you close it.</p></div>
+<div class="callout"><strong class="tag">When it is real</strong><ul class="pts"><li>Money is lost: call your bank and <strong>1930</strong> at once, and report on <strong>cybercrime.gov.in</strong>.</li><li>A suspicious call or SMS, but no loss: report it on <strong>Chakshu</strong>, on the Sanchar Saathi website.</li><li>A company with a serious cyber incident may have to report it to <strong>CERT-In within 6 hours</strong> of noticing it.</li></ul></div>
+<p><strong>Extra, 5 minutes:</strong> no filter for words can read a secret inside a photo. See this in <a href="hide-and-catch.html#practice">Hide a message in a photo</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="cases">
+  <div class="wrap">
+    <div class="section-head"><span class="num">6 · CASE STUDIES</span><h2>Indian and international cases</h2></div>
+<div class="std-cases"><article class="std-case"><span class="std-kind">India</span><h3>A fraud score for phone numbers, 2025</h3><p><strong>What happened</strong><br>In May 2025 the Department of Telecommunications started the <strong>Financial Fraud Risk Indicator</strong>. It marks a mobile number as medium, high or very high risk. On 30 June 2025 the RBI advised banks to connect it to their systems.</p><p><strong>How it is used</strong><br>A bank can refuse or delay a payment, or warn the customer, when the number has a high risk.</p><p><strong>Link to this lab</strong><br>It is also a score with cut-offs. The bank must decide what to do at each level.</p><p><strong>Discuss</strong><br>A number is given to a new owner after the old owner misused it. What should the system do?</p></article><article class="std-case intl"><span class="std-kind">International</span><h3>False invoices to Google and Facebook, 2013 to 2015</h3><p><strong>What happened</strong><br>A Lithuanian man pretended to be a hardware supplier that both firms really used. He sent false invoices by email, and staff paid more than <strong>120 million dollars</strong>.</p><p><strong>Result</strong><br>In December 2019 a court in New York sentenced him to five years in prison.</p><p><strong>Link to this lab</strong><br>The emails looked like normal business. They are close to the polite December frauds, which are hard for a model that looks for loud words.</p><p><strong>Discuss</strong><br>Which costs less: a better filter, or a call to the supplier before each change of bank details?</p></article></div>
+  </div>
+</section>
+
+<section class="block" id="quiz-sec">
+  <div class="wrap">
+    <div class="section-head"><span class="num">7 · KNOWLEDGE ASSESSMENT</span><h2>Check what you have learned</h2></div>
+<h3 class="sub-h">Multiple-choice questions</h3><div class="quiz" id="quiz"></div><div class="quiz-score" id="quizScore"></div><h3 class="sub-h">Conceptual questions</h3><ul class="std-q"><li>Why is accuracy a poor measure when only 10% of messages are fraud?<br><span class="std-tag">Analyse</span><span class="std-tag co">CO4</span><span class="std-tag mk">5 marks</span></li><li>Explain with one example how a model learns from past cases.<br><span class="std-tag">Understand</span><span class="std-tag co">CO6</span><span class="std-tag mk">5 marks</span></li><li>Why does the best cut-off fall when the loss from a missed fraud rises?<br><span class="std-tag">Analyse</span><span class="std-tag co">CO4</span><span class="std-tag mk">5 marks</span></li></ul><h3 class="sub-h">Case-based exercise</h3><ul class="std-q"><li>A bank blocks all payments to phone numbers marked "very high risk", and only warns for "high risk". Give one benefit and one cost of each rule, and suggest how a wrongly marked person can complain.<br><span class="std-tag">Evaluate</span><span class="std-tag co">CO4</span><span class="std-tag mk">10 marks</span></li></ul><h3 class="sub-h">Practical assignment</h3><ul class="std-q"><li>Complete the lab record. Then write three polite fraud messages of your own <strong>on paper only</strong>, and name the clue that an analyst could still use in each one. Do not send them to anybody.<br><span class="std-tag">Create</span><span class="std-tag co">CO3</span><span class="std-tag mk">10 marks</span></li></ul>
+  </div>
+</section>
+
+<section class="block" id="summary">
+  <div class="wrap">
+    <div class="section-head"><span class="num">8 · SUMMARY AND REFERENCES</span><h2>Key takeaways</h2></div>
+<div class="card"><ul class="pts"><li>Read four clues: <strong>sender, link, request, pressure</strong>.</li><li>A model gives points to clues that it saw in <strong>past cases</strong>. It does not understand the message.</li><li>The best cut-off is the one with the <strong>lowest total cost</strong>, and not the highest accuracy.</li><li>Criminals adapt, so a model needs <strong>new cases</strong> and regular tests.</li><li>For money or new bank details, <strong>check by another route</strong>.</li></ul></div><h3 class="sub-h">References</h3><ul class="std-refs"><li>Reserve Bank of India (22 April 2025). <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12837">Migration to '.bank.in' domain</a>.</li><li>SCC Online (3 July 2025). <a href="https://www.scconline.com/blog/post/2025/07/03/dot-welcomes-rbi-adivsory-on-financial-fraud-risk-indicator/">RBI advises banks to integrate DoT's Financial Fraud Risk Indicator</a>.</li><li>US Department of Justice (2019). <a href="https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business">Lithuanian man sentenced to 5 years in prison for theft of over $120 million</a>.</li><li>Zee Business (2025). <a href="https://www.zeebiz.com/economy-infra/telecom/news-trai-sms-rules-2025-what-do-s-p-g-t-in-message-headers-really-mean-sms-trai-regulations-telecom-rules-avoid-sms-scams-369409">TRAI SMS rules 2025: what S, P, G and T mean</a>.</li><li>Linklaters (May 2022). <a href="https://www.linklaters.com/en/insights/blogs/digilinks/2022/may/india-new-and-onerous-cyber-security-framework-and-breach-reporting-obligations">India: cyber security framework and breach reporting</a>, on the CERT-In Directions of 28 April 2022.</li></ul><p><button type="button" class="btn small" data-mark="message-desk">Mark this part as done</button></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Learning material for BSc Economics (AI specialisation), T3831 Fundamentals of Cyber Security. Tarang Bank and all messages, firms, people and rupee values in the exercise are made up. Sources checked January 2027.</div>
+</footer>
+<script>
+window.QUIZ = [
+ {
+  "q": "Who owns the address tarang.bank.in.update-kyc.example/login ?",
+  "options": [
+   "Tarang Bank",
+   "The RBI",
+   "The owner of update-kyc.example",
+   "Nobody can know"
+  ],
+  "answer": 2,
+  "why": "Read from the right, before the first single slash."
+ },
+ {
+  "q": "A model flags nothing. 40 of 400 messages are fraud. Its accuracy is:",
+  "options": [
+   "0%",
+   "10%",
+   "40%",
+   "90%"
+  ],
+  "answer": 3,
+  "why": "360 of 400 are correct, but recall is 0%."
+ },
+ {
+  "q": "An honest salary email is flagged. This is:",
+  "options": [
+   "a false alarm",
+   "a missed fraud",
+   "a correct catch",
+   "a captured mailbox"
+  ],
+  "answer": 0,
+  "why": "It is also called a Type I error."
+ },
+ {
+  "q": "A model flags 50 messages and 35 are fraud. Precision is:",
+  "options": [
+   "35%",
+   "50%",
+   "70%",
+   "85%"
+  ],
+  "answer": 2,
+  "why": "35 ÷ 50 = 70%."
+ },
+ {
+  "q": "You lower the cut-off. What normally happens?",
+  "options": [
+   "Fewer checks and more missed fraud",
+   "More checks and fewer missed frauds",
+   "Nothing changes",
+   "Accuracy becomes 100%"
+  ],
+  "answer": 1,
+  "why": "More messages reach the lower limit."
+ },
+ {
+  "q": "A known supplier emails new bank details from the real mailbox. You should:",
+  "options": [
+   "pay, because the sender is real",
+   "reply to the email and ask",
+   "wait for a second email",
+   "call the number in your old records"
+  ],
+  "answer": 3,
+  "why": "The mailbox may be captured. Use another route."
+ },
+ {
+  "q": "The model was good in November and weaker in December because:",
+  "options": [
+   "computers become tired",
+   "criminals changed their messages",
+   "the bank had fewer customers",
+   "the cut-off changed by itself"
+  ],
+  "answer": 1,
+  "why": "The past cases no longer look like the new ones."
+ },
+ {
+  "q": "Which use of the model is the most careful?",
+  "options": [
+   "Flag, and let a person decide",
+   "Block everything with the word \"urgent\"",
+   "Delete flagged mail without a record",
+   "Trust every low score"
+  ],
+  "answer": 0,
+  "why": "A person can correct mistakes, and honest senders can complain."
+ }
+];
+</script>
+<script src="js/common.js?v=8"></script>
+<script src="js/unit2.js?v=1"></script>
+<script src="js/module.js?v=1"></script>
+<script src="js/kit.js?v=1"></script>
+<script src="js/message-desk-data.js?v=1"></script>
+<script src="js/message-desk.js?v=1"></script>
+</body>
+</html>
