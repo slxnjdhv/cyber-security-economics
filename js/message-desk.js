@@ -143,6 +143,11 @@ window.DESKLAB = (function () {
     save('Lab1-message-desk-record.txt', '\ufeff' + L.join('\r\n'));
     $('mdSaved').textContent = 'Record saved in your Downloads folder.';
   };
+  $('mdGuides').onclick = (e) => {
+    const open = e.target.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('.md-guide').forEach((d) => { d.open = open; });
+    e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Close all guides' : 'Open all guides';
+  };
   desk(); compare();
   return { train, count, costOf, score, CASES, D };
 })();
